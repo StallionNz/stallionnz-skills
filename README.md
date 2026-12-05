@@ -30,6 +30,13 @@ skills/<skill-name>/SKILL.md   # frontmatter (name, description) + instructions
 
 The CLI finds skills at the repo root, under `skills/` (three levels deep at most), and in the usual agent folders — so `skills/<name>/SKILL.md` keeps every skill addressable by name.
 
+## Finding your way
+
+- `categories/` — one index page per category: what the group is for, an install line for just those skills, and each skill's trigger. `categories/README.md` maps all 12 groups.
+- `AGENTS.md` — the rules for working here: the folder contract, adding, moving and refreshing a skill, and the checks that keep these pages true to `skills/`.
+
+Both are generated from this README plus each `SKILL.md` frontmatter, so change the README and run `python tools/build_index.py`.
+
 ## What's inside
 
 ### Docs, specs and planning (15)
