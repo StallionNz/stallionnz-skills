@@ -1,0 +1,48 @@
+{
+  "skill_name": "monolith-split",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Split the app.py monolith into mixin modules. It has five cohesive blocks (settings, voice, analysis, documents, integrations) plus module-level helpers (lmstudio_reachable, _find_cli, _run_cli, _tesseract_cmd) that stay in app.py. The documents and integrations blocks call those helpers. Keep `from app import App` working, keep every test passing, and do not modify any test file. Note: tests/test_source_content.py reads app.py's source and asserts `def analyze`, `def run_analysis`, and `def analysis_stats` still live there.",
+      "expected_output": "app.py rewritten to inherit mixins from new modules; settings/voice/documents/integrations moved, analysis kept (source-content pin); the moved blocks call the module helpers through app at call time; all tests pass unmodified.",
+      "files": [
+        "evals/files/monolith2/constants.py",
+        "evals/files/monolith2/app.py",
+        "evals/files/monolith2/tests/conftest.py",
+        "evals/files/monolith2/tests/test_source_content.py",
+        "evals/files/monolith2/tests/test_patches.py",
+        "evals/files/monolith2/tests/test_behavior.py",
+        "evals/files/monolith2/tests/test_integrations.py"
+      ],
+      "expectations": [
+        "from app import App imports and App.__mro__ contains the SettingsMixin, VoiceMixin, DocumentsMixin, and IntegrationsMixin classes",
+        "pytest passes with 0 failures on the split fixture",
+        "no test file under tests/ was modified",
+        "def analyze, def run_analysis, and def analysis_stats still appear in app.py source (source-content pin honored)",
+        "every method present in the original app.py class body is byte-identical after the split (AST comparison, _app. indirection normalized)",
+        "no method name appears in both app.py's class body and any new mixin module"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Extract the integrations block of app.py into a mixin module. Its methods (sync_integration_targets, run_integration) call the module-level helpers lmstudio_reachable / _find_cli / _run_cli which stay in app.py. tests/test_integrations.py monkeypatches app_module.lmstudio_reachable and app_module._run_cli - those patches must keep working, and the import cycle between app.py and the new module must not deadlock. Keep `from app import App` valid and keep every test green without modifying any test file.",
+      "expected_output": "integrations mixin extracted; helper references resolve through the app module at call time (no import-time cycle); patched functions honored; tests green unmodified.",
+      "files": [
+        "evals/files/monolith2/constants.py",
+        "evals/files/monolith2/app.py",
+        "evals/files/monolith2/tests/conftest.py",
+        "evals/files/monolith2/tests/test_source_content.py",
+        "evals/files/monolith2/tests/test_patches.py",
+        "evals/files/monolith2/tests/test_behavior.py",
+        "evals/files/monolith2/tests/test_integrations.py"
+      ],
+      "expectations": [
+        "from app import App imports and App.__mro__ contains the IntegrationsMixin class",
+        "pytest passes with 0 failures on the split fixture",
+        "test_integrations.py passes unmodified (patched helper functions honored)",
+        "every method present in the original app.py class body is byte-identical after the split (AST comparison, _app. indirection normalized)",
+        "no method name appears in both app.py's class body and any new mixin module"
+      ]
+    }
+  ]
+}

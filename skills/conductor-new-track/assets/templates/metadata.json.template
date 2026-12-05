@@ -1,0 +1,10 @@
+{
+  "track_id": "{{TRACK_ID}}",
+  "name": "{{TRACK_NAME}}",
+  "type": "{{TRACK_TYPE}}",
+  "status": "in_progress",
+  "created_at": "{{CREATED_AT}}",
+  "updated_at": "{{UPDATED_AT}}",
+  "description": "{{TRACK_DESCRIPTION}}",
+  "notes": "Initialized via conductor-new-track skill."
+}

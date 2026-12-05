@@ -1,0 +1,44 @@
+# Initial Concept
+{{PROJECT_NAME}} is an application designed to {{PROJECT_ONE_LINER}}.
+
+# Product Vision
+To build a reliable, high-performance, and user-centric solution that {{PRODUCT_VISION}}.
+
+# Target Users
+- Developers and technical professionals
+- End users requiring intuitive and responsive interaction
+- System administrators and operators
+
+# Core Goals
+- Deliver modular, maintainable, and well-tested architecture
+- Minimize latency, resource consumption, and external dependencies
+- Provide clear, accessible, and responsive user feedback
+- Maintain privacy, security, and data integrity by default
+
+# Key Features
+- Core functional processing pipeline
+- Robust error handling and graceful degradation
+- Configuration management with persistent settings
+- Comprehensive automated test coverage and diagnostic telemetry
+
+# Technology Approach
+- Primary language & runtime: {{PRIMARY_LANGUAGE}}
+- Core framework / architecture: {{CORE_FRAMEWORK}}
+- Local-first and modular architecture with clean component boundaries
+- Strict separation of business logic, presentation, and data persistence
+
+# Non-Functional Requirements
+- Performance: Fast startup and responsive interactive loops
+- Reliability: Bounded retry mechanisms, graceful exception fallbacks
+- Security: Secure local storage, input sanitization, least-privilege operations
+- Maintainability: Minimum 80% test coverage across core modules
+
+# Project Status
+
+Track progress is tracked in `conductor/tracks.md`; each track has its own plan/spec under `conductor/tracks/` (active) or `conductor/archive/` (archived).
+
+## Archived Tracks
+*(No tracks archived yet)*
+
+## Active Tracks
+*(No active tracks yet. Use `conductor-new-track` to create the first track)*

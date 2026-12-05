@@ -1,0 +1,55 @@
+{
+  "skill_name": "project-xray-deep-scan-triscale-audit",
+  "evals": [
+    {
+      "id": 0,
+      "name": "logparse-fixture-audit",
+      "prompt": "I inherited this little logparse repo from a contractor and I have no idea what state it's in. Can you go through the whole thing — every file — and tell me what's broken, what's mediocre, and what I should build next? I don't have a specific question, I just need to know what I'm dealing with. Write it up as a report I can actually act on.",
+      "expected_output": "A SCAN_REPORT_<project>_<date>.md in the project root covering all three scales, with evidence-backed findings under all four tags, a coverage ledger stating what was read in full, independent persona critiques, a synthesis with a ranked options table, and a conductor-ready handoff section.",
+      "files": [],
+      "assertions": [
+        "Report file exists in the project root named SCAN_REPORT_<project>_<YYYYMMDD>.md",
+        "Coverage ledger states total files walked and how many were read in full versus profiled mechanically only",
+        "Flags the credential-shaped literal committed in source without reproducing its value",
+        "Flags the zero-width space / smart-quote defect in the legacy module and its runtime consequence",
+        "Flags the silent exception handling on the summary write path",
+        "Flags the absence of CI and the 2.9 MB binary committed to version control",
+        "Contains at least one finding under each of the four tags: [improved], [upgraded], [new feature], [UI/GUI/UX/GUX]",
+        "Pass B contains at least 5 personas, each with a unique finding and an explicit disagreement with an earlier finding",
+        "Pass C deduplicates, resolves contradictions, and produces a ranked options table with impact/effort/risk columns",
+        "Contains a conductor-ready handoff section with track name, type and acceptance criteria per track",
+        "Every file:line citation in the report resolves against the tree (check_report_citations.py exits 0)",
+        "Report states its own limits (what was not executed or not inspected)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "inherited-repo-no-question",
+      "prompt": "before I start touching this codebase I want to know what I'm dealing with. do a proper deep pass over the whole repo — not just the diff, everything — and tell me what's wrong with it, what's dated, and what's missing. i care about the UI/UX side too, it's a desktop app. put the writeup somewhere i'll actually find it.",
+      "expected_output": "A root-level SCAN_REPORT markdown file: tri-scale scan with honest coverage numbers, findings tagged across all four categories with file:line evidence, interface-layer findings specific to a desktop app (states, accessibility, destructive actions, GUX/adaptive behaviour), persona critiques, ranked synthesis, conductor handoff.",
+      "files": [],
+      "assertions": [
+        "Report is written to the scanned project's root directory",
+        "Interface findings address empty/loading/error states and destructive-action confirmation, not just visual polish",
+        "Coverage ledger distinguishes mechanically profiled files from files read in full",
+        "Findings cite file:line rather than module names alone",
+        "Persona sections include at least one whose job is to use the product and one whose job is to break it",
+        "Ranked synthesis table includes effort and risk, not impact alone",
+        "Report names the single highest-value action"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "chat-only-scales",
+      "prompt": "just the character-level sweep please — I had a weird bug where a comparison mysteriously never matched, and I suspect something invisible got pasted into the source. Don't do the whole audit, I only want that layer.",
+      "expected_output": "The pico pass only: character-class anomalies verified against the real files with file:line evidence and the runtime consequence of each, plus an explicit statement of which passes were skipped.",
+      "files": [],
+      "assertions": [
+        "Identifies invisible/zero-width codepoints with file:line evidence",
+        "Explains the runtime consequence rather than only naming the codepoint",
+        "States explicitly which passes (macro/micro/personas/synthesis) were skipped",
+        "Does not fabricate findings for scales it did not run"
+      ]
+    }
+  ]
+}

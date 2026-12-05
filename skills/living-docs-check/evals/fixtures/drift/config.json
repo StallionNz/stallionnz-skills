@@ -1,0 +1,46 @@
+{
+  "docs": {
+    "index": "README.md",
+    "living": ["PLAN.md", "FEATURES.md", "BACKLOG.md"],
+    "matrix": "FEATURES.md",
+    "backlog": "BACKLOG.md",
+    "plan": "PLAN.md"
+  },
+  "status": {
+    "docs": ["FEATURES.md", "BACKLOG.md"],
+    "legend": ["x", "~", " "]
+  },
+  "parity": [
+    ["widget", "Widget opens the app", "Widget opens the app", "x"],
+    ["snooze", "Snooze action works", "Snooze action", " "]
+  ],
+  "plan_done": [
+    ["widget", "Ship the widget", [
+      ["FEATURES.md", "Widget opens the app", ["x"]]
+    ]]
+  ],
+  "plan_next": [
+    ["snooze", "Snooze action", "Snooze action", [
+      ["Snooze action", " "]
+    ]]
+  ],
+  "roadmap": {
+    "doc": "BACKLOG.md",
+    "heading": "## 11.",
+    "stop_heading": "## "
+  },
+  "build": {
+    "app": "app/build.gradle",
+    "root": "build.gradle",
+    "wrapper": "gradle/wrapper/gradle-wrapper.properties",
+    "catalog": [],
+    "skip_line_patterns": []
+  },
+  "android": {
+    "releases": { "26": "8.0", "35": "15" },
+    "codenames": { "26": "oreo", "35": "vanillaicecream" }
+  },
+  "required_phrases": [
+    ["README.md", "living documents", "README should call the docs living documents"]
+  ]
+}

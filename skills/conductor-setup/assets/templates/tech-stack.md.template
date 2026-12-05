@@ -1,0 +1,20 @@
+# Technology Stack
+
+## Programming Language & Runtime
+- {{PRIMARY_LANGUAGE}}
+
+## Core Frameworks & Libraries
+- {{CORE_FRAMEWORK}}
+
+## Testing Framework & Tooling
+- {{TEST_FRAMEWORK}}
+- Automated unit and integration test suites
+- Test coverage targeting >= 80%
+
+## Storage & Persistence
+- {{STORAGE_TECH}}
+
+## Build, Packaging & System Integration
+- {{BUILD_TOOL}}
+- Continuous integration and automated test validation
+- Cross-platform considerations & environment dependencies documented in README.md

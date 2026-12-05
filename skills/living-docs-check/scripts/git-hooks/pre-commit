@@ -1,0 +1,54 @@
+#!/bin/sh
+# Runs the living-docs check before every commit.
+# Install with: sh scripts/install_git_hooks.sh  (sets core.hooksPath)
+# Bypass a false positive with: git commit --no-verify
+
+set -u
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$root" || exit 0
+
+checker=""
+for candidate in tools/check_docs.py scripts/check_docs.py; do
+    if [ -f "$candidate" ]; then
+        checker=$candidate
+        break
+    fi
+done
+if [ -z "$checker" ]; then
+    echo "pre-commit: no check_docs.py found; skipping doc check" >&2
+    exit 0
+fi
+
+config=""
+for candidate in tools/docs_check.json .docs_check.json; do
+    if [ -f "$candidate" ]; then
+        config=$candidate
+        break
+    fi
+done
+
+python_bin=""
+for candidate in python python3 py; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+        python_bin=$candidate
+        break
+    fi
+done
+if [ -z "$python_bin" ]; then
+    echo "pre-commit: python not found; skipping doc check" >&2
+    exit 0
+fi
+
+echo "pre-commit: checking living docs..."
+if [ -n "$config" ]; then
+    "$python_bin" "$checker" --config "$config" || status=$?
+else
+    "$python_bin" "$checker" || status=$?
+fi
+if [ "${status:-0}" -ne 0 ]; then
+    echo "pre-commit: documentation check failed." >&2
+    echo "pre-commit: fix the docs, or bypass once with 'git commit --no-verify'." >&2
+    exit 1
+fi
+exit 0
