@@ -32,10 +32,10 @@ The CLI finds skills at the repo root, under `skills/` (three levels deep at mos
 
 ## Finding your way
 
-- `categories/` — one index page per category: what the group is for, an install line for just those skills, and each skill's trigger. `categories/README.md` maps all 12 groups.
-- `AGENTS.md` — the rules for working here: the folder contract, adding, moving and refreshing a skill, and the checks that keep these pages true to `skills/`.
+- [`categories/`](categories/README.md) — one index page per category: what the group is for, an install line for just those skills, and each skill's trigger.
+- [`AGENTS.md`](AGENTS.md) — the rules for working here: the folder contract, adding, moving and refreshing a skill, and the checks that keep these pages true to `skills/`.
 
-Both are generated from this README plus each `SKILL.md` frontmatter, so change the README and run `python tools/build_index.py`.
+The category pages are generated from the tables below plus each `SKILL.md` frontmatter: change this README, then run `python tools/build_index.py`.
 
 ## What's inside
 
