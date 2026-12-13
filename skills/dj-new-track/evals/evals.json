@@ -1,0 +1,33 @@
+{
+  "skill_name": "dj-new-track",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "create a new track for adding dark mode to the settings screen",
+      "expected_output": "A dj/tracks/<name>_<YYYYMMDD>/ folder with spec.md, plan.md and metadata.json, registered under Active Tracks in both dj/tracks.md and dj/product.md, with measurable acceptance criteria, phased tasks ending in a DJ manual verification checkpoint, and verify_track.py exiting 0.",
+      "files": [],
+      "expectations": [
+        "Creates dj/tracks/<name>_<YYYYMMDD>/ containing spec.md, plan.md and metadata.json",
+        "Registers the track under Active Tracks in both dj/tracks.md and dj/product.md",
+        "spec.md states measurable acceptance criteria rather than only prose goals",
+        "plan.md groups tasks into named phases and every phase ends with a 'DJ - User Manual Verification' checkpoint task",
+        "Scaffolds with scaffold_track.py rather than hand-writing the directory and templates",
+        "python scripts/verify_track.py --track <track_id> --project-dir . exits 0",
+        "No {{PLACEHOLDER}} tokens remain in the scaffolded files"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "start a bugfix track: the importer crashes when a CSV field has a quoted comma - it's in src/importer.py around line 42",
+      "expected_output": "A bugfix track whose metadata records the type, whose spec cites the existing file:line and marks new files as planned, and whose plan opens with a failing test before the fix.",
+      "files": [],
+      "expectations": [
+        "metadata.json records the track type as bugfix",
+        "spec.md cites the existing location as a path:line reference that resolves in the tree",
+        "References to files that do not exist yet are marked as planned, for example with (new) or [NEW]",
+        "plan.md places a failing-test task before the fix task in the first phase",
+        "verify_track.py exits 0 for the new track"
+      ]
+    }
+  ]
+}

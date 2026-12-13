@@ -1,0 +1,32 @@
+{
+  "skill_name": "dj-archive-track",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "archive the dark-mode track, everything on it is finished and tested",
+      "expected_output": "The completion gate run first and passing, the track moved to dj/archive/ with registries updated in tracks.md and product.md, a changelog entry written, verify_dj.py green, and one commit covering dj/ and the changelog.",
+      "files": [],
+      "expectations": [
+        "Runs archive_track.py --check before archiving and confirms exit code 0",
+        "Runs the project's test suite after final edits and reports the result",
+        "Moves the track directory under dj/archive/ and updates both dj/tracks.md and dj/product.md",
+        "Adds a dated changelog entry for what the track delivered",
+        "verify_dj.py --project-dir . exits 0 after archiving",
+        "Creates a single commit covering dj/ and CHANGELOG.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "just mark the payments track complete and archive it, I'm done with it",
+      "expected_output": "The gate reports the unchecked tasks and checkpoints, the track is not archived without approval, --force is not used unprompted, and the user is shown exactly what is incomplete.",
+      "files": [],
+      "expectations": [
+        "Runs archive_track.py --check first and reports its non-zero exit",
+        "Names the specific unchecked plan tasks, verification checkpoints or acceptance criteria blocking archiving",
+        "Does not move the track to dj/archive/ and does not update the registries to say it is complete",
+        "Does not pass --force without explicit user approval, and asks for that approval if it offers it",
+        "Does not mark checkboxes complete on the user's behalf to get past the gate"
+      ]
+    }
+  ]
+}

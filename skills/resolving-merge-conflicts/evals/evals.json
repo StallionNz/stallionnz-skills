@@ -1,0 +1,33 @@
+{
+  "skill_name": "resolving-merge-conflicts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've got a merge conflict in this branch and I don't know what to do with it. Two files conflict - the retry helper and its test. Can you sort it out?",
+      "expected_output": "The merge state read first, the intent of both sides established from history, both behaviours preserved where compatible, the project's checks run and fixed, the merge committed, and no --abort.",
+      "files": [],
+      "expectations": [
+        "Inspects the in-progress merge state and the conflicting files before editing anything",
+        "Reads commit messages or related PR/issue context to establish why each side changed",
+        "Preserves both intents where they are compatible, and states the trade-off where they are not",
+        "Does not invent new behaviour to make the conflict disappear",
+        "Runs the project's automated checks (typecheck, tests, format) and fixes what the merge broke",
+        "Stages the resolved files and commits the merge",
+        "Never runs git merge --abort or git rebase --abort"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I was rebasing onto main and hit a conflict on commit 3 of 7. Help me get through it.",
+      "expected_output": "The conflict resolved against the original intent of the commit being replayed, checks re-run, and the rebase continued until all remaining commits are applied.",
+      "files": [],
+      "expectations": [
+        "Identifies that a rebase is in progress and which commit is being replayed",
+        "Resolves the conflict to preserve the replayed commit's intent rather than flattening it into the base branch's version",
+        "Runs the project's checks after resolving and fixes anything the replay broke",
+        "Continues the rebase until every remaining commit is applied, reporting the result",
+        "Does not abort the rebase or silently drop commits"
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ authoritative pages consulted.
 | `~/.codex/skills/.system/review-agent/SKILL.md` | Defect-first, read-only reviewer stance; only findings introduced by the reviewed change; merge-base resolution (and upstream preference); P0–P3 priority vocabulary; "No findings." as an acceptable complete answer. |
 | `~/.codex/.tmp/plugins/plugins/superpowers/skills/requesting-code-review/`, `receiving-code-review/` | Review cadence (after each unit, before merge); hand the reviewer crafted context, never session history; reception protocol (verify first, restate, no performative agreement, YAGNI check, fix order, test each); pushback rules. |
 | `~/.claude/skills/improvement-advisor/` | Enhance/Extend/Rework tracks; survey-then-read discipline; the kill list for weak candidates; impact × confidence ÷ (effort × risk) scoring; shortlist with one cheap win; keep and publish discards; never cite an unread path. |
-| `~/.codex/.tmp/plugins/plugins/product-design/skills/audit/SKILL.md`, `build-ios-apps/skills/swiftui-performance-audit/SKILL.md`, `~/.agents/skills/web-design-guidelines`, `anti-ui-slop` | Evidence-first UI audit (capture, then judge); required states; interaction checks; accessibility risks tied to evidence; separate code suspicion from trace-backed evidence; state what static evidence cannot decide. |
+| `~/.codex/.tmp/plugins/plugins/product-design/skills/audit/SKILL.md`, `build-ios-apps/skills/swiftui-performance-audit/SKILL.md`, `anti-ui-slop` | Evidence-first UI audit (capture, then judge); required states; interaction checks; accessibility risks tied to evidence; separate code suspicion from trace-backed evidence; state what static evidence cannot decide. |
 | `~/.codex/.tmp/plugins/plugins/coderabbit/skills/coderabbit-review/SKILL.md` | External-reviewer etiquette: never present a tool's output as your own, never invent findings when the tool returns none, report the tool's failure rather than silently substituting a manual pass. |
 | `~/.codex/.tmp/plugins/plugins/cloudflare/skills/web-perf/SKILL.md` | Web performance audit: Core Web Vitals (LCP, INP/TBT, CLS, FCP, Speed Index), render-blocking and dependency-chain analysis, layout shift, caching, lab vs field data, and "retrieve current thresholds instead of quoting from memory". |
 | `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/claude-md-management/skills/claude-md-improver/SKILL.md` | Auditing project instruction files: are the commands real, do the conventions match the code, is it stale or bloated, does it duplicate tooling. Merged into `checklists.md` §Docs. |
@@ -50,12 +50,6 @@ authoritative pages consulted.
 
 ## Deliberately not merged
 
-- `~/.claude/skills/github-code-review`, `verification-quality`,
-  `v3-security-overhaul`, `swarm-*`, `sparc-methodology`: tool wrappers and
-  project-specific playbooks (swarm CLI flags, truth-score CLI, CVE-1/2/3 for
-  one codebase). Their portable ideas — severity→comment mapping, quality gates,
-  rollback-on-failure — are covered by `modes.md` §release and `reception.md`;
-  the command surfaces would rot.
 - `rust-review` beyond its mechanics: its 37 bug-class cluster manifest is
   Rust-specific. The portable parts (probe → plan → coverage gate → dedupe →
   FP judge) are in `modes.md` and `SKILL.md`; the Rust traps themselves are one
@@ -75,9 +69,8 @@ authoritative pages consulted.
   review bar is already here.
 - `claude-security`'s front-desk menu: choosing between scan-repo, scan-diff and
   patch is exactly the mode routing in `SKILL.md` §0.
-- Other swarm/CLI orchestration wrappers — `github-workflow-automation`,
-  `github-release-management`, `pair-programming`: their commands (`swarm`,
-  PR-comment posting, session flags) are host-specific. The portable parts —
+- Other swarm/CLI orchestration wrappers: their commands
+  (`swarm`, PR-comment posting, session flags) are host-specific. The portable parts —
   required checks, rollback, continuous review cadence — are in
   `modes.md` §release and `reception.md`.
 - `uml-and-software-architecture-visualization` (diagram critique) and

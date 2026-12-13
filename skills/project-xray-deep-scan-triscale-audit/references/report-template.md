@@ -9,7 +9,7 @@
 | **Raw artifacts** | `_xray_scan/inventory.json`, `_xray_scan/digest.md`, `_xray_scan/files.tsv` |
 | **Scales run** | macro _(whole tree)_ · micro _(every file)_ · pico _(character level)_ |
 | **Passes run** | A critique · B persona critiques ({{PERSONA_COUNT}}) · C synthesis |
-| **Conductor** | {{CONDUCTOR_STATUS}} |
+| **DJ** | {{DJ_STATUS}} |
 
 <!--
 Fill every cell. "Unknown" is an acceptable value; a blank is not, because a blank
@@ -175,7 +175,7 @@ between "not applicable" and "not considered".
 - **Impact / Effort / Risk:** {{I}} / {{E}} / {{R}}
 - **Proposed change:** {{CONCRETE_CHANGE}}
 - **Verify with:** `{{COMMAND_OR_TEST}}`
-- **Conductor track:** `{{TRACK_SLUG}}` ({{TRACK_TYPE}})
+- **DJ track:** `{{TRACK_SLUG}}` ({{TRACK_TYPE}})
 
 <!-- Repeat per finding, grouped by tag. Aim for the findings that matter: ten
      evidence-backed items beat sixty observations. Cover all four tags or state
@@ -248,13 +248,13 @@ stated reason, so the next scan does not re-propose it.
 
 ---
 
-## 9. Conductor handoff
+## 9. DJ handoff
 
-{{CONDUCTOR_HANDOFF}}
+{{DJ_HANDOFF}}
 
 <!--
-For each approved track: the conductor-new-track invocation, the track name, type,
-goal, scope, acceptance criteria and a phase sketch. See references/conductor-bridge.md
+For each approved track: the dj-new-track invocation, the track name, type,
+goal, scope, acceptance criteria and a phase sketch. See references/dj-bridge.md
 for the mapping rules and the exact command form.
 -->
 

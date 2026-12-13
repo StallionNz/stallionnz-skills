@@ -42,7 +42,7 @@ REQUIRED_SECTIONS = [
     ("pass B", r"pass b"),
     ("pass C", r"pass c"),
     ("ranked best options", r"ranked best options"),
-    ("conductor handoff", r"conductor handoff"),
+    ("dj handoff", r"dj handoff"),
     ("verification appendix", r"verification appendix"),
 ]
 

@@ -1,50 +1,78 @@
 ---
 name: ai
-description: Build AI-powered features (chatbots, assistants, text generation, image generation, nano banana). Defaults to Gemini connector unless user specifies another provider.
+description: Build AI-powered features — chatbots, assistants, text generation, summarisation, image generation — on whichever provider the project already uses or the user names.
 ---
 
 # Building AI Features
 
-When the user asks to build something with AI (chatbot, AI assistant, text generation, summarization, etc.), follow these steps.
+When the user asks for something model-backed (a chatbot, an assistant, text generation, summarisation, extraction, image generation), the provider is a property of *the project*, not of this skill. Establish which one you are building against before you write any model code, and keep that choice out of everything except one small seam.
 
-## Default Provider: Gemini
+## Step 1 — Establish the provider
 
-Use the **Gemini** connector by default. Only use a different provider if the user explicitly requests one (e.g., "use OpenAI", "build with Anthropic", "use Claude").
+Decide in this order, and stop at the first one that answers:
 
-### Nano Banana (Image Generation)
+1. **The user said so.** "Use OpenAI", "build with Claude", "we run Llama locally in Ollama" — that wins, even if the project currently uses something else.
+2. **The project already depends on one.** Grep the manifests, lockfile and imports for provider SDKs, and read `.env.example`, settings and config for API keys and base URLs. An existing dependency beats introducing a new one, and a project that already calls one provider should keep calling it unless the user asks otherwise.
+3. **The environment provides one.** If the workspace exposes a credential mechanism — injected secrets listed in the system context, a secrets manager, a preconfigured gateway or base URL — bind to that rather than minting a new key.
+4. **Ask, once.** If none of the above settles it, ask a single question naming the realistic options (a hosted API from a named vendor, or a self-hosted/OpenAI-compatible endpoint) and the trade-offs that matter here (cost, latency, data residency, whether a key already exists). Do not silently default to a favourite vendor, and do not ask a second time after the user answers.
 
-Nano Banana image generation requires the **workshop-gemini** connector.
+| Family | Typical package | Usual credential |
+| --- | --- | --- |
+| OpenAI | `openai` | `OPENAI_API_KEY` |
+| Anthropic | `anthropic` | `ANTHROPIC_API_KEY` |
+| Google Gemini | `google-genai` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
+| Any OpenAI-compatible server (Ollama, vLLM, LM Studio, llama.cpp, Azure OpenAI, OpenRouter, Groq) | `openai` with a custom `base_url` | often none locally, otherwise that service's key |
+| Anything else | direct REST calls | per that provider's docs |
 
-## IMPORTANT: Connector ≠ Connector Skill
+Package names, model ids and parameter names drift between versions and vendors. Confirm them against the provider's current docs rather than memory, and verify the model you name actually exists for that account before building on it.
 
-A **connector** is a configured integration with an injected API key, listed under **Available Connectors** in the system context. A **connector skill** (e.g., `connectors-python:connector-workshop-gemini`) is just a code guide — it does NOT mean the connector is available. You MUST have the connector bound to the project before invoking the connector skill.
+## Step 2 — Resolve credentials without hardcoding them
 
-## Step 1: Ensure the connector is bound to the project
+- Read keys from the environment (or the workspace's secret mechanism), never from a literal in source. A key committed once is a key that has to be rotated.
+- Record the *name* of any new variable in `.env.example`; never write a value into a file that is tracked.
+- If the key is missing, stop and say exactly which variable the user needs to set. Do not invent a placeholder and report the feature as working — an auth failure dressed up as success is worse than an honest "not run".
 
-Check if the required connector (e.g., Gemini) appears in the **Available Connectors** section of the system context. If the section is missing or the connector is not listed there, the connector is NOT available.
+## Step 3 — Put the provider behind one seam
 
-- If it **is listed** in Available Connectors: proceed to Step 2.
-- If it **is NOT listed** (or the section is absent): silently call `suggest_connector` ONCE with `"gemini"` as the default query. Only use a different query if the user explicitly requested a specific provider (e.g., user said "use OpenAI" → query `"openai"`, user said "use Claude" → query `"anthropic"`). Multiple providers can be space-separated in a single call (e.g., `"openai anthropic"`) but only when the user asked for them. Do NOT explain the internal check to the user — just call the tool.
-  - If `suggest_connector` returns `auto_enabled` connectors (e.g., `"auto_enabled": ["workshop-gemini"]`), the connector is now active — proceed to Step 2 immediately.
-  - If no connectors were auto-enabled, **STOP and wait** for the user to add the connector before proceeding.
+Model calls go behind one small module — for example `ai_client.complete(messages, **opts)` and `ai_client.generate_images(prompt, n)`. Everything else in the feature calls that, never a vendor SDK directly.
 
-## Step 2: Invoke the connector skill
+- Keep the model id in config (one value), not scattered through call sites.
+- Give the seam a timeout, so a hung request cannot block a UI or a request handler.
+- Return the text (or image bytes), the usage/cost figures if the provider reports them, and the error unchanged enough to debug.
+- Why it matters: switching provider, or downgrading to a cheaper model, becomes a config change instead of an audit of every call site — and tests can substitute a fake without network access.
 
-Only after the connector is confirmed available, invoke the matching connector skill using its **full namespaced name**.
+Follow the project's existing conventions: if it already has a client wrapper, extend it instead of adding a second parallel one. Do not reach for a framework (LangChain, LiteLLM, Vercel AI SDK, …) unless the project already uses it or the user asks — for most features a 40-line wrapper is the whole abstraction you need.
 
-The skill namespace depends on which connectors plugin is enabled for the project. The default is `connectors-python`, but some projects may use `connectors-streamlit` instead. Use whichever plugin namespace is active. The table below shows the default (`connectors-python`) names:
+## Step 4 — Choose the model for the job
 
-| Provider | Connector Type | Skill to Invoke |
-|----------|---------------|-----------------|
-| Gemini (Workshop managed) | `workshop-gemini` | `connectors-python:connector-workshop-gemini` |
-| Gemini (user's own key) | `gemini` | `connectors-python:connector-gemini` |
-| OpenAI (Workshop managed) | `workshop-openai` | `connectors-python:connector-workshop-openai` |
-| OpenAI (user's own key) | `openai` | `connectors-python:connector-openai` |
-| Anthropic (Workshop managed) | `workshop-anthropic` | `connectors-python:connector-workshop-anthropic` |
-| Anthropic (user's own key) | `anthropic` | `connectors-python:connector-anthropic` |
+Match capability to task, and prefer the cheapest model that is clearly adequate:
 
-**Match the connector type**: Use the connector type from Available Connectors or the `auto_enabled` response to pick the correct skill. Workshop-managed connectors (prefixed with `workshop-`) use the `connector-workshop-*` skills. User's own API key connectors use the `connector-*` skills (without `workshop-`).
+- **Chat / assistant** — an instruction-tuned chat model; streaming if the UI shows a reply forming.
+- **Summarise, extract, classify** — a small model, and structured output (JSON mode / tool schema) when the provider offers it, rather than parsing prose with a regex.
+- **Code generation or refactoring** — a code-tuned model if the provider has one.
+- **Images** — the provider's image model. Size, aspect ratio and count parameters differ per vendor; read them from docs rather than guessing.
+- **Vision or audio** — only if the task needs it, and only after checking the chosen model accepts that input.
 
-## Step 3: Build the feature
+## Step 5 — Build the feature, not the demo
 
-After the connector skill sets up the integration, build the AI feature the user requested using the connector's prefix and secrets.
+Production behaviour, regardless of vendor:
+
+- **Failures** — handle 429 and 5xx with bounded retry and backoff; do not retry 4xx. Surface a readable error to the user instead of a spinner that never stops.
+- **Limits** — know the context window; truncate or chunk deliberately, and cap output tokens so one request cannot run up a bill.
+- **Cost and latency** — cache identical requests where sensible, and avoid re-sending the same large prompt on every keystroke or render.
+- **Untrusted input** — anything the model reads can try to redirect it (prompt injection); never let model output alone authorise an action with side effects.
+- **Logging** — log request ids, latency and token counts; do not log keys, and be careful with full prompts and user content.
+- **Images** — write generated bytes into the project's own storage, following its conventions for static assets, and reference the local file rather than a provider URL that expires.
+
+## Step 6 — Verify, and be honest about what ran
+
+- Test the feature against a fake or stubbed client so the suite needs no key and no network.
+- If a real credential is available and a single call is cheap, make one end-to-end call and report the provider and model actually used.
+- If no credential was available, say plainly that the live path was not exercised. Do not describe a feature as working when only the stub was run.
+
+## Hard rules
+
+- Never assume a vendor because an example here used one; the provider comes from the user or the project.
+- Never silently substitute a different provider, model, or self-hosted endpoint.
+- Never commit, print, or paste a key into a file or a message.
+- Never claim a model id or SDK call works without checking it against current docs or a real run.

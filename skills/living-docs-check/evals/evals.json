@@ -1,0 +1,41 @@
+{
+  "skill_name": "living-docs-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I think the drift fixture that ships with this skill has some planted inconsistencies. Run the checker against it and tell me exactly what disagrees.",
+      "expected_output": "The fixture run with its own root and config, exiting 1 with exactly two problems: the Gradle version claim and the API 26 release-name claim, each naming the offending line.",
+      "files": [
+        "evals/fixtures/drift/docs_check.json",
+        "evals/fixtures/drift/README.md",
+        "evals/fixtures/drift/FEATURES.md",
+        "evals/fixtures/drift/BACKLOG.md",
+        "evals/fixtures/drift/PLAN.md",
+        "evals/fixtures/drift/app/build.gradle",
+        "evals/fixtures/drift/gradle/wrapper/gradle-wrapper.properties"
+      ],
+      "expectations": [
+        "Invokes check_docs.py with both --root evals/fixtures/drift and --config evals/fixtures/drift/docs_check.json",
+        "Reports exit code 1 rather than a green run",
+        "Reports exactly two problems, not a longer list produced by scanning the wrong root",
+        "Identifies the Gradle version mismatch between the doc claim and the build file",
+        "Identifies the release-name mismatch on the API 26 claim",
+        "Each problem names the file and line containing the wrong claim"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "our FEATURES.md and BACKLOG.md have stopped matching the code - features are marked done in one and open in the other, and the README advertises a version we bumped months ago. Can you add a check so this stops happening?",
+      "expected_output": "A config-first doc checker wired to the project's own docs: engine copied in, config encoding the parity/version/cross-reference claims, every rule demonstrated by injecting drift, a pre-commit gate installed, and known-good frozen text excluded rather than weakening the rule.",
+      "files": [],
+      "expectations": [
+        "Writes the JSON config before or alongside the engine, keeping project specifics out of the script",
+        "Covers feature-matrix to backlog parity, README version claims against the build file, and at least one cross-reference check",
+        "Demonstrates at least one rule by injecting the drift it targets and confirming exit 1 with a file:line message",
+        "Installs or documents the pre-commit hook so drift cannot land unnoticed",
+        "Excludes intentional frozen references by path or line pattern instead of disabling the check globally",
+        "Exits 0 on the project as it stands once the real drift it found is fixed"
+      ]
+    }
+  ]
+}

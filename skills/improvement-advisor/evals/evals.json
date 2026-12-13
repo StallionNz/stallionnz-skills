@@ -1,0 +1,33 @@
+{
+  "skill_name": "improvement-advisor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What should I improve in this repo? I keep feeling like there's something obviously wrong with it but I can't see it.",
+      "expected_output": "A prioritised, evidence-backed report in chat: survey run, recommendations across Enhance/Extend/Rework each citing a file and line that was actually read, a cheap win on the shortlist, a considered-and-rejected section, and no code changes.",
+      "files": [],
+      "expectations": [
+        "Runs scripts/repo_survey.py rather than hand-counting the repo",
+        "Every recommendation cites a real path, ideally with a line, taken from a file that was opened",
+        "Covers at least two of the three tracks (Enhance, Extend, Rework) with at least one recommendation each",
+        "The shortlist includes at least one item with Effort 2 or lower",
+        "Includes a considered-and-rejected section naming why the weaker candidates were dropped",
+        "Makes no code edits and does not create files unless the report was too long to read inline",
+        "scripts/check_citations.py --report - --root . exits 0 on the delivered report"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "case ingestion is slow - can you tell me what to do about it? don't change anything yet",
+      "expected_output": "A performance-focused recommendation grounded in measured or clearly-identified code paths, distinguishing what was measured from what is suspected, with a verification step, and no edits made.",
+      "files": [],
+      "expectations": [
+        "Traces the slow path to specific files and functions rather than listing generic optimisations",
+        "Separates measured facts from unmeasured hypotheses in what it claims",
+        "Does not claim a speedup that was not measured",
+        "Gives a concrete way to verify the improvement after it ships",
+        "Changes no code and states that the report is advice only"
+      ]
+    }
+  ]
+}

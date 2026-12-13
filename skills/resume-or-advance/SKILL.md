@@ -65,8 +65,8 @@ validated — producing a response is not the bar, finishing the task is.
 
 1. **Find the next job** in order of authority:
    1. The user's next prompt, if one is queued.
-   2. The next open item in the project's tracked plan (for this repo:
-      `docs/REPORT_IMPROVEMENTS_PLAN.md`).
+   2. The next open item in the project's tracked plan — whatever document
+      holds it (`TODO.md`, a plan or roadmap file, an issue export).
    3. Open todos or followup suggestions left from the previous turn.
 2. **Announce the job** in one line — which item was picked up and why — then
    execute the full loop: implement, test, lint, update the tracker, commit.

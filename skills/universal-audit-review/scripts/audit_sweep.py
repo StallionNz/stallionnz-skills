@@ -307,15 +307,23 @@ def walk(
     include_bulk: set[str],
     excludes: tuple[str, ...],
     git_ignored: set[str] | None = None,
+    skip_paths: tuple[Path, ...] = (),
 ) -> tuple[list[Path], list[str]]:
     files: list[Path] = []
     bulk: list[str] = []
     ignored = git_ignored or set()
+    skip_resolved = {p.resolve() for p in skip_paths if p}
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         current = Path(dirpath)
         kept: list[str] = []
         for name in sorted(dirnames):
             full = current / name
+            if full.resolve() in skip_resolved:
+                # Never scan our own output: on a second run the first run's
+                # artifacts would be profiled as project content and inflate
+                # every number in the report. `--out` is an arbitrary path, so
+                # a name-based skip alone cannot catch it.
+                continue
             rel_dir = rel(full, root)
             if name in ALWAYS_SKIP or is_excluded(rel_dir, excludes):
                 continue
@@ -791,7 +799,9 @@ def main(argv: list[str] | None = None) -> int:
             target_files.update(explicit_paths)
 
     git_ignored = get_git_ignored(root)
-    files, bulk = walk(root, include_bulk, excludes, git_ignored=git_ignored)
+    files, bulk = walk(
+        root, include_bulk, excludes, git_ignored=git_ignored, skip_paths=(out_dir,)
+    )
 
     if target_files:
         filtered_files: list[Path] = []

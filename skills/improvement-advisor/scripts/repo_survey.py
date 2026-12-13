@@ -489,16 +489,30 @@ def git_churn(root: str, days: int):
     branch = run(["rev-parse", "--abbrev-ref", "HEAD"])
     if branch is None:
         return None
+    # --name-only prints paths relative to the repository top level even when
+    # `root` is a subdirectory, so resolve against that, not against root.
+    toplevel = run(["rev-parse", "--show-toplevel"])
+    if toplevel is None:
+        return None
+    repo_root = os.path.realpath(toplevel.strip())
     total = run(["rev-list", "--count", "HEAD"]) or "0"
     log = run(["log", f"--since={days}.days", "--name-only", "--pretty=format:"])
     if log is None:
         return None
 
     counts = Counter()
+    root_real = os.path.realpath(root)
     for line in log.splitlines():
         line = line.strip()
-        if line and not line.startswith("Merge "):
-            counts[line] += 1
+        if not line or line.startswith("Merge "):
+            continue
+        # History also lists renamed, deleted and out-of-root paths. Reporting
+        # those as churn sends the reader to files that no longer exist.
+        target = os.path.realpath(os.path.join(repo_root, line))
+        if not target.startswith(root_real + os.sep) or not os.path.isfile(target):
+            continue
+        # Report the path the caller's root is expressed in.
+        counts[os.path.relpath(target, root_real).replace(os.sep, "/")] += 1
     return {
         "branch": branch.strip(),
         "total_commits": int(total.strip() or 0),

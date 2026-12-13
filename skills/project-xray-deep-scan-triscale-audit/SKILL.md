@@ -1,13 +1,13 @@
 ---
 name: project-xray-deep-scan-triscale-audit
-description: Run a comprehensive multi-scale audit of a whole project — macro scan of the tree, micro scan of every file, pico scan of every character, symbol and number — then critique it three times (direct pass, independent persona passes, then a synthesis of the critiques) and write a conductor-ready SCAN_REPORT markdown file in the project root. Use whenever the user wants a whole-project audit, deep or comprehensive scan, end-to-end repo review, a what-to-improve/upgrade/add report, a UI-GUI-UX-GUX review, or a multi-persona critique of a codebase — including when they only say "x-ray this project", "scan everything", "audit this properly", "tell me what to fix and build next", or hand over a fresh or inherited repository with no specific question. Prefer it over a single-pass review when the request covers a whole project rather than a diff or one file.
+description: Run a comprehensive multi-scale audit of a whole project — macro scan of the tree, micro scan of every file, pico scan of every character, symbol and number — then critique it three times (direct pass, independent persona passes, then a synthesis of the critiques) and write a dj-ready SCAN_REPORT markdown file in the project root. Use whenever the user wants a whole-project audit, deep or comprehensive scan, end-to-end repo review, a what-to-improve/upgrade/add report, a UI-GUI-UX-GUX review, or a multi-persona critique of a codebase — including when they only say "x-ray this project", "scan everything", "audit this properly", "tell me what to fix and build next", or hand over a fresh or inherited repository with no specific question. Prefer it over a single-pass review when the request covers a whole project rather than a diff or one file.
 ---
 
 # Project X-Ray — tri-scale deep scan and audit
 
 Produce one artifact: `SCAN_REPORT_<PROJECT>_<YYYYMMDD>.md` in the scanned project's
 root — a scan that honestly covers every file and every character, three critique
-passes deep, and shaped so its findings can be turned into conductor tracks.
+passes deep, and shaped so its findings can be turned into dj tracks.
 
 ## 0. What makes this skill work
 
@@ -259,7 +259,7 @@ This is where the report earns its keep. Six moves, in order:
    evidence for each. Three personas noticing the same silent-except is one finding.
 2. **Find and resolve contradictions** — persona A recommends X, persona B says X is
    harmful. Resolve with evidence, the project's own constraints (its docs, style
-   guides, and any conductor `product-guidelines.md` / `tech-stack.md`), and cost —
+   guides, and any dj `product-guidelines.md` / `tech-stack.md`), and cost —
    not by compromise. Record the resolution and the reason; an unresolved
    contradiction in a report is worse than either position.
 3. **Blind-spot sweep** — check the mechanical surfaces against the findings: are the
@@ -313,14 +313,14 @@ evidence cannot be resolved is a finding that has not been verified.
 
 ---
 
-## 9. Phase 8 — conductor handoff
+## 9. Phase 8 — dj handoff
 
-Read `references/conductor-bridge.md`. Detect the conductor installation, decide the
-`{{CONDUCTOR_STATUS}}`, and write §9 in the portable track table either way.
+Read `references/dj-bridge.md`. Detect the dj installation, decide the
+`{{DJ_STATUS}}`, and write §9 in the portable track table either way.
 
 Then **ask the user** which findings should become tracks, and scaffold only those.
-Creating tracks is a change to the project's own registry (`conductor/tracks.md`,
-`conductor/product.md`) — an unrequested track is pollution, so permission comes
+Creating tracks is a change to the project's own registry (`dj/tracks.md`,
+`dj/product.md`) — an unrequested track is pollution, so permission comes
 first. When scaffolding, fill `spec.md` and `plan.md` from the findings as the bridge
 file describes, including the manual-verification checkpoint line each phase needs.
 
@@ -343,7 +343,7 @@ is what usually produces the ranking.
 - `references/scan-taxonomy.md` — what to look for at macro, micro and pico scale
 - `references/personas.md` — the Pass B roster, how to run personas independently
 - `references/report-template.md` — the exact report skeleton and finding record shape
-- `references/conductor-bridge.md` — tag→track mapping, scaffold command, how to fill
+- `references/dj-bridge.md` — tag→track mapping, scaffold command, how to fill
   the generated spec and plan
 - `scripts/xray_sweep.py` — the deterministic multi-scale sweep (read-only)
 - `scripts/check_report_citations.py` — validates the finished report's citations and

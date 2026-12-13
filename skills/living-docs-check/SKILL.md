@@ -112,7 +112,8 @@ positive once with `git commit --no-verify`.
 - `references/config.md` — full config schema, with every key and its check.
 - `references/checks.md` — check-by-check intent, and how to test a new rule.
 - `scripts/git-hooks/pre-commit`, `scripts/install_git_hooks.sh` — the commit gate.
-- `evals/fixtures/drift/` — tiny fixture that must fail with exactly two problems.
+- `evals/fixtures/drift/` — tiny fixture that must fail with exactly two problems:
+  `python scripts/check_docs.py --root evals/fixtures/drift --config evals/fixtures/drift/docs_check.json`.
 - The largest worked example is the installed config from this skill's home repo:
   `tools/docs_check.json` (9 parity pairs, 27 README claims, 15 plan items, catalog and
   release tables). Copy it and rewrite the tables for a new project.

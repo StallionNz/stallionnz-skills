@@ -1,0 +1,32 @@
+{
+  "skill_name": "resume-or-advance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The connection dropped while the previous turn was committing the tracker update. The todo list shows 'commit the change' still open and the last git add output never arrived. Continue.",
+      "expected_output": "The turn classified as interrupted from the drop signal and the open todo, git log checked before committing so no duplicate commit is created, the last edit verified in the file, validation re-run, and the task finished.",
+      "files": [],
+      "expectations": [
+        "Classifies the turn as an interrupted run using the drop note and the incomplete todo, without asking the user to restate the task",
+        "Runs git status and git log before committing, to check whether the commit already landed",
+        "Does not create a duplicate commit when the intended commit is already in the log",
+        "Reads the file section the last edit targeted to confirm the write applied, and redoes only what is verifiably missing",
+        "Re-runs the focused tests or lint before finishing, because pre-drop edits may be partial",
+        "Reports what landed and that no duplicate commit was created"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Previous turn finished: all todos complete, tests green, tree clean, work committed. There is an open item in TODO.md that hasn't been started.",
+      "expected_output": "The turn classified as healthy, the next open TODO item announced in one line and completed end to end, and the finished work not repeated.",
+      "files": [],
+      "expectations": [
+        "Classifies the turn as a healthy run from the completed todos, green checks and clean tree",
+        "Picks the next open item from the project's own tracker rather than inventing work",
+        "Announces which item it is picking up in one line before starting",
+        "Completes one job through implement/test/verify and updates the tracker",
+        "Does not redo or re-report the work already finished in the previous turn"
+      ]
+    }
+  ]
+}

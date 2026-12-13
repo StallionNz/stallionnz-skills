@@ -36,7 +36,7 @@ A rule that has never failed is unverified. For each new table row or pattern:
 
 ```sh
 python .agents/skills/living-docs-check/scripts/check_docs.py \
-  --config .agents/skills/living-docs-check/evals/fixtures/drift/config.json \
+  --config .agents/skills/living-docs-check/evals/fixtures/drift/docs_check.json \
   --root   .agents/skills/living-docs-check/evals/fixtures/drift
 ```
 

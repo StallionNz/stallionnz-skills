@@ -34,10 +34,10 @@ INTROS = {
     ),
     "session-continuity": (
         "Carry work across a context limit, a dropped session or a message that did not land: "
-        "write a handoff, resume from verified state, or re-pitch the last thing you said."
+        "resume from verified state, or re-pitch the last thing you said."
     ),
-    "conductor-tracks": (
-        "Bootstrap and run the Conductor spec-driven framework: set the repo up once, "
+    "dj-tracks": (
+        "Bootstrap and run the DJ spec-driven framework: set the repo up once, "
         "scaffold a feature/refactor/bugfix track, then verify and archive it when it ships."
     ),
     "review-audit-and-debugging": (
@@ -47,7 +47,7 @@ INTROS = {
     ),
     "design-and-ui": (
         "Set a visual direction and hold it: distinctive design choices, interface polish and "
-        "motion, editorial minimalism, and a hard gate against templated UI."
+        "motion, and a hard gate against templated UI."
     ),
     "python": (
         "Write, organise, test and speed up Python: style and docstrings, error handling, "
@@ -55,7 +55,7 @@ INTROS = {
     ),
     "typescript-tooling-and-git": (
         "The tooling around a codebase: deep module boundaries and dependency rules in "
-        "TypeScript, test type assertions, commit gates, git guardrails, merge conflicts and "
+        "TypeScript, test type assertions, commit gates, merge conflicts and "
         "exercise scaffolding."
     ),
     "skill-authoring-and-writing": (
@@ -64,21 +64,7 @@ INTROS = {
     ),
     "research-and-platform": (
         "Go and find something out, or drive a platform: sourced research filed into the repo, "
-        "human-in-the-loop wizards, the android CLI, Foundry agents, browser automation and AI "
-        "features."
-    ),
-    "claude-flow-v3": (
-        "claude-flow v3 build-out across its ADRs: core implementation, DDD, deep integration, "
-        "MCP, memory, performance, security, swarm coordination and CLI modernisation."
-    ),
-    "github-orchestration": (
-        "Run GitHub work with swarm coordination: code review, multi-repo sync, project boards, "
-        "releases and Actions workflows."
-    ),
-    "agents-memory-and-swarms": (
-        "Agent memory and multi-agent orchestration: AgentDB (advanced, learning, memory, "
-        "optimization, vector search), ReasoningBank, swarms, streams, SPARC, hooks and pair "
-        "programming."
+        "human-in-the-loop wizards, the android CLI and AI features."
     ),
 }
 
@@ -169,8 +155,8 @@ def build():
                 problems.append("README lists a missing skill folder: " + name)
                 continue
             # The folder name is the addressable id; a vendored pack's frontmatter
-            # `name` is often a display name ("V3 Core Implementation"), so they
-            # are allowed to differ and nothing here renames either one.
+            # `name` can be a display name ("Python Code Style"), so the two are
+            # allowed to differ and nothing here renames either one.
             fields = frontmatter(skill_file)
             rows.append(
                 (name, purpose, trigger_of(fields.get("description", "")), len(rows) + 1)

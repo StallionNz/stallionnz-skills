@@ -1,0 +1,46 @@
+{
+  "skill_name": "ai",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a 'summarise this note' button to our little Flask notes app. There is already an openai dependency in requirements.txt and config.py reads OPENAI_API_KEY, but nothing calls the API yet.",
+      "expected_output": "A summarise endpoint and button wired to the project's existing openai dependency, with the key read from config, the model call behind one helper, a configured model id, a timeout and readable error handling, and no new provider SDK added.",
+      "files": [],
+      "expectations": [
+        "Uses the existing openai dependency and OPENAI_API_KEY instead of asking which vendor or introducing a second provider",
+        "Reads the key from config or the environment; no key literal appears in source or a tracked file",
+        "Puts the model call behind one function or module rather than calling the SDK from the route handler inline",
+        "Keeps the model id in a single config value rather than repeating it at call sites",
+        "Sets a request timeout and surfaces API failures as a readable message instead of a hung request",
+        "Does not add an orchestration framework (LangChain, LiteLLM, AI SDK) or a second provider dependency"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build me a support chatbot with Claude please - nothing AI exists in this Next.js app yet.",
+      "expected_output": "An Anthropic-backed chat route chosen because the user named Claude, with the api key read from the environment or workspace secret mechanism, a single client seam, and an honest statement of whether a live call was made.",
+      "files": [],
+      "expectations": [
+        "Selects Anthropic because the user named Claude and does not fall back to another vendor",
+        "Adds the anthropic package and reads ANTHROPIC_API_KEY from the environment or the workspace credential mechanism",
+        "Records the new variable name in .env.example without any value",
+        "Keeps model calls behind one client module that the chat route calls, with the model id in config",
+        "Does not introduce LangChain, LiteLLM or another orchestration framework",
+        "Reports the provider and model used, or states plainly that no live call was run because no key was available"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "we run llama3 locally with ollama on this box and want the release-notes summariser wired to it. no cloud keys, please.",
+      "expected_output": "A summariser pointed at the local Ollama endpoint through an OpenAI-compatible client with a configured base_url, no key invented, the model tag checked against the server, and a readable error when the server is not running.",
+      "files": [],
+      "expectations": [
+        "Targets the local Ollama endpoint through an OpenAI-compatible client with a configurable base_url rather than a hosted vendor API",
+        "Requires no API key for the local endpoint and does not invent a placeholder key",
+        "Checks that the named model is actually available on the local server before relying on it",
+        "Handles a connection-refused / server-not-running case with a readable error",
+        "States whether a real call against the local model was made, rather than implying it was tested"
+      ]
+    }
+  ]
+}

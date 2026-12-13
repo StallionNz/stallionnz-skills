@@ -201,14 +201,14 @@ resolve and the diff confirmed non-empty before any analysis starts.
 
 **Axis 1 — Standards.** Find what the repo itself documents: `AGENTS.md`,
 `CLAUDE.md`, `CONTRIBUTING.md`, lint and format config, architecture docs,
-`conductor/product-guidelines.md`. A documented standard always beats a generic
+`dj/product-guidelines.md`. A documented standard always beats a generic
 smell. Then apply the code-smell baseline in `checklists.md` §Lean as labelled
 heuristics ("possible Feature Envy"), never as violations. Skip anything tooling
 enforces.
 
 **Axis 2 — Spec.** Locate the originating spec: issue reference in commit
 messages, a path the user gave, a spec/plan file matching the branch, the
-conductor track for this work. If none exists and the user says there is none,
+dj track for this work. If none exists and the user says there is none,
 skip this axis and say so — do not invent a spec from the diff. Report missing
 or partial requirements, behaviour nobody asked for (scope creep), and
 requirements that look implemented but are implemented wrongly. Quote the spec

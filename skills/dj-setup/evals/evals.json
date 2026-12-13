@@ -1,0 +1,32 @@
+{
+  "skill_name": "dj-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "init dj in this Python repo",
+      "expected_output": "A complete dj/ directory with the six markdown files, setup_state.json, tracks/ and archive/, a root AGENTS.md pointing at dj/tool_use_rules.md, no unfilled placeholders, a tech stack and test command taken from the repo, and verify_dj.py exiting 0.",
+      "files": [],
+      "expectations": [
+        "Creates dj/ containing product.md, product-guidelines.md, tech-stack.md, workflow.md, tool_use_rules.md, tracks.md, setup_state.json, tracks/ and archive/",
+        "Creates or updates the root AGENTS.md so it references dj/tool_use_rules.md",
+        "Leaves no {{PLACEHOLDER}} tokens in dj/*.md or AGENTS.md",
+        "python scripts/verify_dj.py --project-dir . exits 0",
+        "tech-stack.md names the language, test command and storage layer actually present in the repo rather than generic filler",
+        "Runs the bundled init script rather than hand-writing the scaffold"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "set up dj here - we already have an AGENTS.md with our own house conventions and a docs/ folder, so don't clobber them",
+      "expected_output": "DJ scaffolded non-destructively: the existing AGENTS.md content survives with the DJ pointer added, docs/ is untouched, skipped files are reported, and verification still passes.",
+      "files": [],
+      "expectations": [
+        "Preserves the existing AGENTS.md content and adds the DJ reference rather than replacing the file",
+        "Does not overwrite files under docs/",
+        "Reports which existing files were skipped as already present instead of silently skipping them",
+        "verify_dj.py exits 0 after the merge",
+        "Does not pass --force without the user asking for it"
+      ]
+    }
+  ]
+}
