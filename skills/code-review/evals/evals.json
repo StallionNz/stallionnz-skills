@@ -1,0 +1,27 @@
+{
+  "skill_name": "code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review my branch against main. The originating issue is #42 and the repo has a CONTRIBUTING.md with the standards.",
+      "expected_output": "Pins fixed point main, runs Standards and Spec axes separately (parallel sub-agents if available), cites file:line evidence, reports both axes side by side, states what was not reviewed. Does not edit files.",
+      "expectations": [
+        "Uses three-dot diff against main and confirms the ref and non-empty diff",
+        "Reviews Standards against repo docs and Spec against issue #42 separately",
+        "Reports findings side by side with evidence and no invented findings",
+        "Stays read-only and states coverage/limits"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Just review my uncommitted changes. Nothing is committed yet and I don't have an issue number.",
+      "expected_output": "Fails or asks for the fixed point/scope rather than reviewing an empty range. Explains what fixed point or diff scope is needed and how to proceed.",
+      "expectations": [
+        "Does not fabricate a fixed point or spec source",
+        "Asks for the fixed point or confirms the reviewed range",
+        "States that the spec axis cannot be fully evaluated without an originating spec/issue",
+        "Stays within review-only guardrails"
+      ]
+    }
+  ]
+}

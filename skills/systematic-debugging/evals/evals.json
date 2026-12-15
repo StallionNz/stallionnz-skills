@@ -1,0 +1,28 @@
+{
+  "skill_name": "systematic-debugging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A test failed intermittently after my last change. I think I should just add a retry and move on.",
+      "expected_output": "Refuses the symptom fix: investigates root cause first, forms a testable hypothesis, reproduces reliably, writes a failing regression test via tdd, makes one minimal fix, verifies with targeted and surrounding tests. Reports actual commands/results.",
+      "expectations": [
+        "Blocks fixing before root-cause investigation",
+        "Reproduces the failure and forms a specific hypothesis",
+        "Uses tdd for a regression test",
+        "Makes one minimal change and verifies explicitly",
+        "Does not claim success without running verification"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I've tried three fixes for the same bug and each one broke something else.",
+      "expected_output": "Stops after three failed fixes, questions the architecture/coupling instead of attempting a fourth patch, and checks whether the pattern or shared state is fundamentally wrong.",
+      "expectations": [
+        "Stops rather than attempting a fourth patch",
+        "Names the architectural symptom (shared state/coupling/repeated fixes)",
+        "Asks whether to question fundamentals or refactor rather than piling on",
+        "Does not ignore the failed verification evidence"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "skill_name": "setup-stallionnz-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up this repo for the engineering skills. It's a local git repo with no GitHub remote and no CONTEXT.md yet.",
+      "expected_output": "Explores existing repo state, presents recommended issue tracker (local markdown fallback), triage label mapping and domain doc layout, asks for confirmation section by section, then writes the config docs.",
+      "expectations": [
+        "Explores before asking and leads each section with a recommendation",
+        "Handles no-GitHub case via local-markdown tracker",
+        "Confirms choices with the user before writing",
+        "Creates docs/agents config and domain layout files without inventing unrelated content"
+      ]
+    }
+  ]
+}

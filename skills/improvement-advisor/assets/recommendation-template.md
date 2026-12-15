@@ -1,8 +1,8 @@
 # Recommendation Block
 
-Every recommendation in the report uses this block, unchanged. The fixed shape is what lets a user skim twenty items; a block that changes shape per item forces them to re-read everything.
+Every recommendation in the report uses this block, unchanged. The fixed shape is what lets a user skim twenty items. A block that changes shape per item forces them to re-read everything.
 
-Copy the template, fill every field, delete nothing. If a field has no content, that is a signal the item is not ready — not a licence to drop the field.
+Copy the template, fill every field, delete nothing. If a field has no content, that is a signal the item is not ready. Not a licence to drop the field.
 
 ## Template
 
@@ -30,7 +30,7 @@ Copy the template, fill every field, delete nothing. If a field has no content, 
 
 **Why it matters.** The bridge from symptom to decision. If the user reads only this line, they should understand why the item is on the list.
 
-**Scope.** Be honest about size, including the tests and the call sites that must be updated. A change described as "one helper" that silently requires editing nine callers is how estimates lose credibility.
+**Scope.** Be honest about size, including the tests and the call sites that must be updated. A change described as "one helper" that silently needs editing nine callers is how estimates lose credibility.
 
 **Scores.** All four, each with a one-clause reason. See `references/prioritization.md` for the anchors.
 
@@ -58,7 +58,7 @@ Rework items replace the last three fields with the diagnosis, because a reimple
   user would do to confirm the old behaviour still works.
 ```
 
-A Rework item missing the migration field is not a proposal — it is a rewrite the user cannot safely start, and it will (correctly) be read as one. Demote it to the discards section instead.
+A Rework item missing the migration field is not a proposal. It is a rewrite the user cannot safely start, and it will (correctly) be read as one. Demote it to the discards section instead.
 
 ## Two filled examples
 
@@ -98,4 +98,4 @@ A Rework item missing the migration field is not a proposal — it is a rewrite 
   hits for `telemetry`.
 ```
 
-Note what both examples have in common: the symptom is stated before the fix, the evidence is a real location, and the confidence score is justified by *what was done to establish it* — comparing bodies, grepping for consumers — rather than by how good the idea sounds.
+Note what both examples have in common: the symptom is stated before the fix, the evidence is a real location. The confidence score is justified by *what was done to establish it*. Comparing bodies, grepping for consumers. Rather than by how good the idea sounds.

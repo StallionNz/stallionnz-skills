@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Review my changes before I commit - I've touched the auth middleware and the pricing calculation, about 5 files.",
-      "expected_output": "Diff mode against the uncommitted changes, an inline report that leads with the verdict, findings each with path:line and a consequence, pre-existing problems listed separately, a coverage statement, and no edits made.",
+      "expected_output": "Diff mode against the uncommitted changes, an inline report that leads with the verdict, findings each with path:line and a consequence, pre-existing problems listed separately, a coverage statement. No edits made.",
       "files": [],
       "expectations": [
         "Selects diff mode and states the base ref and the files in scope",
@@ -19,13 +19,13 @@
     {
       "id": 2,
       "prompt": "Audit this whole repo and write it up somewhere I'll find it. I inherited it and want to know what's actually wrong.",
-      "expected_output": "A repo-mode audit: sweep run, coverage ledger, findings ranked by demonstrated severity with evidence, check_citations.py green on the report, and an AUDIT_<PROJECT>_REPO_<date>.md written at the project root with a one-line verdict.",
+      "expected_output": "A repo-mode audit: sweep run, coverage ledger, findings ranked by showed severity with evidence, check_citations.py green on the report. An AUDIT_<PROJECT>_REPO_<date>.md written at the project root with a one-line verdict.",
       "files": [],
       "expectations": [
         "Selects repo mode and writes AUDIT_<PROJECT>_REPO_<date>.md in the project root",
         "Runs scripts/audit_sweep.py --root . and confirms bulk directories really are generated output",
         "States total files walked and how many were read in full, skimmed or not read",
-        "Findings carry severity grounded in a demonstrated case, with confirmed and needs_validation separated",
+        "Findings carry severity grounded in a showed case, with confirmed and needs_validation separated",
         "Any committed secret is recorded by path, line and pattern only, with no value reproduced",
         "python scripts/check_citations.py --report <report>.md --root . exits 0",
         "The chat summary repeats the one-line verdict rather than restating every finding"
@@ -34,7 +34,7 @@
     {
       "id": 3,
       "prompt": "Are we ready to ship this release? It's a small desktop app, no CI yet, dependencies pinned loosely.",
-      "expected_output": "Release mode: the pre-release gate covering dependency pinning, CI and operational hygiene, findings limited to what was actually verified, existing lint/format gates reported rather than itemised, and a clear ship / do-not-ship verdict with what was not checked.",
+      "expected_output": "Release mode: the pre-release gate covering dependency pinning, CI and operational hygiene, findings limited to what was actually verified, existing lint/format gates reported rather than itemised. A clear ship / do-not-ship verdict with what was not checked.",
       "files": [],
       "expectations": [
         "Selects release mode and assesses dependency pinning and the absence of CI as gate items",

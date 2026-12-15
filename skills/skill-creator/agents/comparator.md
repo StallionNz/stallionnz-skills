@@ -10,7 +10,7 @@ Your judgment is based purely on output quality and task completion.
 
 ## Inputs
 
-You receive these parameters in your prompt:
+You receive these settings in your prompt:
 
 - **output_a_path**: Path to the first output file or directory
 - **output_b_path**: Path to the second output file or directory
@@ -29,7 +29,7 @@ You receive these parameters in your prompt:
 ### Step 2: Understand the Task
 
 1. Read the eval_prompt carefully
-2. Identify what the task requires:
+2. Identify what the task needs:
    - What should be produced?
    - What qualities matter (accuracy, completeness, format)?
    - What would distinguish a good output from a poor one?

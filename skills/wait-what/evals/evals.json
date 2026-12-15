@@ -1,0 +1,16 @@
+{
+  "skill_name": "wait-what",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "That last explanation was full of jargon and I still don't get what changed. Re-pitch it.",
+      "expected_output": "Re-pitches the previous message in plain English using the project's vocabulary, adds the missing context, and does not start new work or blame the user.",
+      "expectations": [
+        "Re-explains the prior message concisely in plain English",
+        "Uses shared/domain vocabulary correctly",
+        "Does not continue executing the interrupted task",
+        "Asks if the re-pitch landed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/StallionNz/stallionnz-skills/schemas/skill-frontmatter.schema.json",
+  "title": "SKILL.md frontmatter",
+  "description": "Frontmatter fields accepted by skills in this repository.",
+  "type": "object",
+  "required": ["name", "description"],
+  "additionalProperties": true,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Skill id; matches the folder name."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Single-line description with an explicit trigger clause (Use when/whenever/for)."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX licence identifier; MIT for all skills in this repo."
+    },
+    "compatibility": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "disable-model-invocation": {
+      "type": "boolean",
+      "description": "When true, the skill is invoked explicitly and is not auto-loaded by model selection."
+    },
+    "argument-hint": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Pack-specific metadata; nested keys are allowed."
+    }
+  }
+}

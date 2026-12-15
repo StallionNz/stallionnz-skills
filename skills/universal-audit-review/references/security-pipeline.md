@@ -48,7 +48,7 @@ Rules that keep the ledger honest:
 - Candidate discovery is about **plausibility**, not severity. Do not calibrate
   severity here, and do not suppress in discovery.
 - Trust the code path over the commit message, the PR description, or the
-  ticket. Narratives are commonly incomplete.
+  ticket. Narratives are often incomplete.
 - Stay anchored: in a diff scan, follow the change into the files it needs, but
   do not drift into an unrelated repository sweep.
 - Carry forward any advisory/CVE seed row until local code evidence closes it.
@@ -100,7 +100,7 @@ your own finding, field by field:
 
 - Is it in scope for the threat model, and does it belong to a product surface
   or production workflow?
-- What identity is required, and is that identity actually lower-trust?
+- What identity is needed, and is that identity actually lower-trust?
 - Is it exposed, or internal-only / admin-only / test-only?
 - Does it cross a boundary, or is the "attacker" the same principal as the
   victim?
@@ -116,7 +116,7 @@ Record the counterevidence and why it is or is not dispositive. Rules:
 - Deprecated, opt-in or "documented as dangerous" APIs still count when the
   shipped code contains a bypassable control and a plausible cross-boundary
   source. State the precondition; do not suppress.
-- Suppression requires exact containment evidence, not absence of a known
+- Suppression needs exact containment evidence, not absence of a known
   exploit: caller-side recovery, equivalent prevalidation, or a genuinely
   non-security boundary.
 
@@ -124,12 +124,12 @@ Record the counterevidence and why it is or is not dispositive. Rules:
 
 Calibrate from the attack path, mechanically, once the facts are set:
 
-1. **Impact** — what the attacker gains or destroys, at the demonstrated
+1. **Impact** — what the attacker gains or destroys, at the showed
    privilege.
 2. **Likelihood** — exposure, preconditions, and whether the capability is
    common in this deployment.
 3. **Severity** — apply the anchors in `finding-standard.md`; never exceed
-   demonstrated impact.
+   showed impact.
 4. **Policy** — the project or the user may cap severity or exclude a class
    (accepted risk, out-of-scope component, test-only code). Apply that
    separately and record the decision; do not re-argue severity afterwards.

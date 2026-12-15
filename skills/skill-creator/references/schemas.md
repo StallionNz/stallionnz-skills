@@ -151,7 +151,7 @@ Output from the grader agent. Located at `<run-dir>/grading.json`.
 
 **Fields:**
 - `expectations[]`: Graded expectations with evidence
-- `summary`: Aggregate pass/fail counts
+- `summary`: Combine pass/fail counts
 - `execution_metrics`: Tool usage and output size (from executor's metrics.json)
 - `timing`: Wall clock timing (from timing.json)
 - `claims`: Extracted and verified claims from the output

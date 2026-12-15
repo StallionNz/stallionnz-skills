@@ -1,0 +1,16 @@
+{
+  "skill_name": "wizard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Walk me through creating a Stripe account, getting API keys, and storing them as GitHub secrets.",
+      "expected_output": "Generates/uses an interactive bash wizard that explains each human step, opens the right URLs, captures values safely into .env and GitHub secrets, verifies. Avoids printing secrets.",
+      "expectations": [
+        "Produces a runnable interactive bash wizard",
+        "Walks human-only steps with URLs and prompts",
+        "Stores secrets safely without echoing values",
+        "Verifies steps and documents rerun/cleanup"
+      ]
+    }
+  ]
+}

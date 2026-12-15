@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "init dj in this Python repo",
-      "expected_output": "A complete dj/ directory with the six markdown files, setup_state.json, tracks/ and archive/, a root AGENTS.md pointing at dj/tool_use_rules.md, no unfilled placeholders, a tech stack and test command taken from the repo, and verify_dj.py exiting 0.",
+      "expected_output": "A complete dj/ directory with the six markdown files, setup_state.json, tracks/ and archive/, a root AGENTS.md pointing at dj/tool_use_rules.md, no unfilled placeholders, a tech stack and test command taken from the repo. Verify_dj.py exiting 0.",
       "files": [],
       "expectations": [
         "Creates dj/ containing product.md, product-guidelines.md, tech-stack.md, workflow.md, tool_use_rules.md, tracks.md, setup_state.json, tracks/ and archive/",
@@ -17,7 +17,7 @@
     },
     {
       "id": 2,
-      "prompt": "set up dj here - we already have an AGENTS.md with our own house conventions and a docs/ folder, so don't clobber them",
+      "prompt": "set up dj here - we already have an AGENTS.md with our own house conventions and a docs/ folder. So don't clobber them",
       "expected_output": "DJ scaffolded non-destructively: the existing AGENTS.md content survives with the DJ pointer added, docs/ is untouched, skipped files are reported, and verification still passes.",
       "files": [],
       "expectations": [

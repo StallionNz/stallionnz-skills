@@ -1,0 +1,16 @@
+{
+  "skill_name": "writing-fragments",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I dumped 20 messy observations about remote work. Help me explore them; I'm not ready for an outline.",
+      "expected_output": "Mines and clusters raw fragments without imposing article structure, asks clarifying questions where needed, and does not jump ahead to shaping/final prose.",
+      "expectations": [
+        "Stays in explore mode without article structure",
+        "Groups/mines fragments and surfaces themes",
+        "Does not fabricate experiences or claims",
+        "Offers next step toward writing-beats"
+      ]
+    }
+  ]
+}

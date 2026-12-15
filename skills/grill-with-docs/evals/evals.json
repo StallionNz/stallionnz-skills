@@ -1,0 +1,16 @@
+{
+  "skill_name": "grill-with-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Grill me on the plan for multi-tenant billing in this repo and capture decisions as we go.",
+      "expected_output": "Runs the grilling interview, reads existing CONTEXT.md/ADRs, writes/updates ADRs and glossary entries as decisions settle, and does not touch product code.",
+      "expectations": [
+        "Runs grilling rounds with recommended answers",
+        "Captures glossary terms in CONTEXT.md and decisions as ADRs",
+        "Respects existing ADRs/domain language",
+        "Does not modify product code"
+      ]
+    }
+  ]
+}

@@ -32,12 +32,18 @@ The CLI finds skills at the repo root, under `skills/` (three levels deep at mos
 
 ## Finding your way
 
+- [`docs/choosing-a-skill.md`](docs/choosing-a-skill.md) — situation-to-skill routing and disambiguation for overlapping skills.
 - [`categories/`](categories/README.md) — one index page per category: what the group is for, an install line for just those skills, and each skill's trigger.
-- `skills/<name>/README.md` — a plain-English summary beside every skill: what it does, when to load it, the install line and what else is in the folder.
-- [`LICENCES.md`](LICENCES.md) — which skills ship a licence document, which only declare one, and which have none.
-- [`AGENTS.md`](AGENTS.md) — the rules for working here: the folder contract, adding, moving and refreshing a skill, and the checks that keep these pages true to `skills/`.
+- `skills/<name>/README.md` — a plain-English summary beside every skill: what it does, when to load it, the install line, licence/source, related skills and what else is in the folder.
+- [`docs/recipes.md`](docs/recipes.md) — worked chains of skills (idea → ship, bug → fix, inherited repo, writing pipeline).
+- [`docs/glossary.md`](docs/glossary.md) · [`docs/compatibility.md`](docs/compatibility.md) · [`docs/EVALS.md`](docs/EVALS.md) · [`docs/HEALTH.md`](docs/HEALTH.md) · [`docs/smoke-test.md`](docs/smoke-test.md) — terms, harness notes, eval coverage, skill health table and the offline smoke test.
+- [`catalog.json`](catalog.json) — machine-readable catalogue generated from this README plus frontmatter.
+- [`LICENCES.md`](LICENCES.md) · [`PROVENANCE.md`](PROVENANCE.md) — licence sources and recorded local modifications; root tooling/docs are MIT ([`LICENSE`](LICENSE)), skill folders keep their own licences.
+- [`AGENTS.md`](AGENTS.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) — rules for working here, adding/moving/refreshing a skill, and the checks that keep these pages true to `skills/`.
+- [`docs/REFRESHING.md`](docs/REFRESHING.md) · [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) · [`docs/DEPRECATIONS.md`](docs/DEPRECATIONS.md) · [`TESTED.md`](TESTED.md) — refresh/retire policy, quarterly checklist, rename history and what has actually been verified.
+- [`CHANGELOG.md`](CHANGELOG.md) · [`SECURITY.md`](SECURITY.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
-The category pages are generated from the tables below plus each `SKILL.md` frontmatter: change this README, then run `python tools/build_index.py`.
+The category pages and `catalog.json` are generated from the tables below plus each `SKILL.md` frontmatter: change this README, then run `python tools/build_index.py`. Run `make check` (or CI) before committing: it validates structure, links, scripts, evals and generated files.
 
 ## What's inside
 
@@ -54,7 +60,7 @@ The category pages are generated from the tables below plus each `SKILL.md` fron
 | `grilling` | Stress-test a plan, decision or idea by being grilled about it relentlessly. |
 | `grill-me` | A relentless interview to sharpen a plan or design. |
 | `grill-with-docs` | The same interview, but it writes ADRs and a glossary as it goes. |
-| `ask-matt` | Router skill: asks which skill or flow fits the situation, across this repo. |
+| `ask-stallionnz` | Router skill: asks which skill or flow fits the situation, across this repo. |
 | `triage` | Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, write agent-ready briefs. |
 | `prototype` | Build a throwaway prototype to answer a design question — whether a state model feels right, or what a UI should look like. |
 | `domain-modeling` | Pin down domain terminology and a ubiquitous language, record architectural decisions, keep the model current. |
@@ -76,14 +82,14 @@ The category pages are generated from the tables below plus each `SKILL.md` fron
 | `dj-new-track` | Scaffold a new feature, refactor, bugfix or architecture track with `spec.md` and `plan.md`. |
 | `dj-archive-track` | Verify, finish and archive a completed track. |
 
-### Review, audit and debugging (9)
+### Review, testing and debugging (9)
 
 | Skill | Purpose |
 | --- | --- |
 | `code-review` | Review changes since a fixed point on two axes — Standards (repo conventions) and Spec (matches the originating issue) — in parallel sub-agents, reported side by side. |
 | `universal-audit-review` | Evidence-backed, severity-ranked findings with an explicit coverage statement for a diff, branch, repo, security boundary, spec, API, migration, performance path or UI. Merges OWASP secure-code review, Google eng-practices and OpenSSF Scorecard practice. |
-| `project-xray-deep-scan-triscale-audit` | Whole-project audit at three scales — macro tree, micro file, pico character — then critiqued three times into a DJ-ready `SCAN_REPORT.md`. |
-| `improvement-advisor` | Prioritized, evidence-backed recommendations: fixes to existing code, features worth building, features that have outgrown their design. |
+| `project-xray-deep-scan-triscale-audit` | Whole-project audit at three scales — macro tree, micro file, pico character — then critiqued three times into a DJ-ready `SCAN_REPORT_<PROJECT>_<YYYYMMDD>.md`. |
+| `improvement-advisor` | Prioritised, evidence-backed recommendations: fixes to existing code, features worth building, features that have outgrown their design. |
 | `improve-codebase-architecture` | Scan for deepening opportunities, present them as a visual HTML report, then grill through the one I pick. |
 | `codebase-design` | Vocabulary for designing deep modules: interfaces, seams, testability, AI-navigability. |
 | `diagnosing-bugs` | Diagnosis loop for hard bugs and performance regressions. |
@@ -104,8 +110,8 @@ The category pages are generated from the tables below plus each `SKILL.md` fron
 | --- | --- |
 | `python-code-style` | Style, linting, formatting, naming conventions and docstring/documentation standards. |
 | `python-error-handling` | Input validation, exception hierarchies, partial-failure and batch-failure handling. |
-| `python-performance-optimization` | Profile and optimize with cProfile and memory profilers; find real bottlenecks. |
-| `python-project-structure` | Project organization, module architecture, public API design with `__all__`, directory layout. |
+| `python-performance-optimization` | Profile and optimise with cProfile and memory profilers; find real bottlenecks. |
+| `python-project-structure` | Project organisation, module architecture, public API design with `__all__`, directory layout. |
 | `python-testing-patterns` | pytest, fixtures, mocking, TDD. |
 | `monolith-split` | Split an oversized single-file Python module into cohesive mixin modules without breaking imports, tests or behaviour. |
 
@@ -118,7 +124,7 @@ The category pages are generated from the tables below plus each `SKILL.md` fron
 | `setup-pre-commit` | Husky plus lint-staged (Prettier), type checking and tests on every commit. |
 | `resolving-merge-conflicts` | Work through an in-progress merge or rebase conflict. |
 | `scaffold-exercises` | Exercise directory structures — sections, problems, solutions, explainers — that pass linting. |
-| `setup-matt-pocock-skills` | One-time setup for the engineering skills: issue tracker, triage label vocabulary, domain doc layout. |
+| `setup-stallionnz-skills` | One-time setup for the engineering skills: issue tracker, triage label vocabulary, domain doc layout. |
 
 ### Skill authoring and writing (5)
 
@@ -141,8 +147,21 @@ The category pages are generated from the tables below plus each `SKILL.md` fron
 
 ## Provenance and maintenance
 
-- Skills are stored exactly as installed; each folder keeps its own licence and attribution where the pack shipped one. Nothing has been relicensed here, and [`LICENCES.md`](LICENCES.md) records the source of every licence.
+- All 53 skills use the StallionNz MIT licence. Every folder has the same `LICENSE` file, and [`LICENCES.md`](LICENCES.md) records it.
 - Several skills existed in two places on my machine (`~/.agents/skills` and `~/.claude/skills`). True duplicates are stored once; `skill-creator` keeps the `~/.agents` copy (the `~/.claude` copy differed only in line endings).
-- `living-docs-check`, the `dj-*` track skills and a handful of others are written for this org; the rest come from public packs including Vercel Labs, Anthropic, matt-pocock and UIZZE.
+- All 53 skills are maintained in-house by StallionNz under the MIT licence and written in plain English.
 
-To refresh a skill: copy the updated folder over `skills/<name>/`, commit, push.
+To refresh a skill: copy the updated folder over `skills/<name>/`, record the source revision and any local edits in `provenance.json`/`PROVENANCE.md`, run `make check`, commit, push.
+
+## Cheat sheet
+
+```bash
+python tools/build_index.py            # regenerate categories/ and catalog.json
+python tools/build_index.py --check --strict
+python tools/validate.py               # contract, READMEs, licences, evals, links, syntax
+python tools/check_links.py
+python tools/run_evals.py              # validate evals + deterministic fixtures
+python tools/new_skill.py <name> --category <Category> --purpose "..." --trigger "Use when ..."
+python tools/search.py <query>         # search catalog.json by name/purpose/trigger
+make check                             # everything above
+```

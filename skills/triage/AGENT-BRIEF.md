@@ -2,7 +2,7 @@
 
 An agent brief is a structured comment posted on a GitHub issue or PR when it moves to `ready-for-agent`. It is the authoritative specification that an AFK agent will work from. The original body and discussion are context — the agent brief is the contract.
 
-The brief states **what the agent should do**, which stretches to both surfaces: for an issue, that's building the change from nothing; for a PR, it's what's left to do *to the existing diff* — finish it, close gaps, address review points. Same principles either way; the PR example below shows the difference.
+The brief states **what the agent should do**. This stretches to both surfaces: for an issue, that's building the change from nothing. For a PR, it's what's left to do *to the existing diff*. Finish it, close gaps, address review points. Same principles either way; the PR example below shows the difference.
 
 ## Principles
 
@@ -29,7 +29,7 @@ Describe **what** the system should do, not **how** to implement it. The agent w
 
 The agent needs to know when it's done. Every agent brief must have concrete, testable acceptance criteria. Each criterion should be independently verifiable.
 
-- **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through initial classification"
+- **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through first classification"
 - **Bad:** "Triage should work correctly"
 
 ### Explicit scope boundaries
@@ -147,7 +147,7 @@ checked for matches.
 
 ### Good agent brief (PR)
 
-For a PR, "Current behavior" describes the state of the diff, and the brief asks the agent to finish or fix it rather than build from scratch.
+For a PR, "Current behavior" describes the state of the diff. The brief asks the agent to finish or fix it rather than build from scratch.
 
 ```markdown
 ## Agent Brief

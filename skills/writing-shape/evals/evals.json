@@ -1,0 +1,16 @@
+{
+  "skill_name": "writing-shape",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have researched notes and a beat sequence. Draft the article, paragraph by paragraph.",
+      "expected_output": "Shapes the material into an article one paragraph at a time, keeping the planned beats, grounding claims in supplied material, and checking flow/transitions with the user.",
+      "expectations": [
+        "Shapes paragraph by paragraph rather than a giant dump",
+        "Stays faithful to supplied material and beats",
+        "Maintains coherent transitions and voice",
+        "Pauses for feedback between passes"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,17 @@
 ---
 name: wait-what
-description: Stop. That last message did not land — re-pitch it.
+description: Re-explain the last message when it did not land. Use when the user says they do not understand or asks you to say it again.
 disable-model-invocation: true
 ---
 
-Wait — I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `CONTEXT.md`.
+# Wait, what?
+
+Stop and re-pitch the last message in plain English.
+
+1. Do not continue the task or start new work.
+2. Say what you were trying to say in short, simple sentences.
+3. Add the context the user was missing. Use the project's own words (check `CONTEXT.md` if it exists).
+4. Say what changed or what you need from the user next.
+5. Ask if it makes sense now.
+
+Keep it short. Do not blame the user or repeat the same wording.

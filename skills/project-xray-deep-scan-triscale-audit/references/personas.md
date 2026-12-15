@@ -17,9 +17,9 @@ comes entirely from the personas *disagreeing*.
    separate stretch of work and do not reread the earlier ones while writing a later
    one.
 3. **Demand one unique finding per persona.** A persona that only restates Pass A has
-   failed. Require it to surface at least one issue, defence, or opportunity that no
+   failed. Need it to surface at least one issue, defence, or opportunity that no
    other pass raised, with `file:line` evidence.
-4. **Require a disagreement.** Each persona must name one Pass A finding it thinks is
+4. **Need a disagreement.** Each persona must name one Pass A finding it thinks is
    wrong, over-rated, or actively harmful. If none of the personas push back on
    anything, the previous pass was too vague to be useful — go back and sharpen it.
 5. **Keep personas honest about ignorance.** A persona speaking outside its lens must
@@ -95,7 +95,7 @@ real-world variation, adjacent capabilities the data already supports but code n
 exposes.
 *Probing questions:* Which existing data field is collected but never shown or
 exported? What do users ask for that is one code path away? Which feature is 80%
-built and therefore reads as broken? What is the obvious next thing this product
+built and so reads as broken? What is the obvious next thing this product
 should do that it cannot?
 *Signature blind spot:* scope creep, and treating every absent feature as a defect.
 

@@ -1,0 +1,16 @@
+{
+  "skill_name": "migrate-to-shoehorn",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our tests are full of `as User` casts. Migrate them to @total-typescript/shoehorn.",
+      "expected_output": "Replaces unsafe assertions with shoehorn partial/overrides helpers, preserves test intent, runs typecheck/tests, and notes the dependency install step.",
+      "expectations": [
+        "Uses @total-typescript/shoehorn partial helpers instead of as assertions",
+        "Keeps test data minimal/readable",
+        "Runs typecheck and tests after migration",
+        "Does not change production types unnecessarily"
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ You have two jobs: grade the outputs, and critique the evals themselves. A passi
 
 ## Inputs
 
-You receive these parameters in your prompt:
+You receive these settings in your prompt:
 
 - **expectations**: List of expectations to evaluate (strings)
 - **transcript_path**: Path to the execution transcript (markdown file)
@@ -27,7 +27,7 @@ You receive these parameters in your prompt:
 ### Step 2: Examine Output Files
 
 1. List files in outputs_dir
-2. Read/examine each file relevant to the expectations. If outputs aren't plain text, use the inspection tools provided in your prompt — don't rely solely on what the transcript says the executor produced.
+2. Read/examine each file relevant to the expectations. If outputs aren't plain text, use the inspection tools provided in your prompt. Don't rely solely on what the transcript says the executor produced.
 3. Note contents, structure, and quality
 
 ### Step 3: Evaluate Each Assertion
@@ -85,7 +85,7 @@ Save results to `{outputs_dir}/../grading.json` (sibling to outputs_dir).
 ## Grading Criteria
 
 **PASS when**:
-- The transcript or outputs clearly demonstrate the expectation is true
+- The transcript or outputs clearly show the expectation is true
 - Specific evidence can be cited
 - The evidence reflects genuine substance, not just surface compliance (e.g., a file exists AND contains correct content, not just the right filename)
 
@@ -189,7 +189,7 @@ Write a JSON file with this structure:
   - **text**: The original expectation text
   - **passed**: Boolean - true if expectation passes
   - **evidence**: Specific quote or description supporting the verdict
-- **summary**: Aggregate statistics
+- **summary**: Combine statistics
   - **passed**: Count of passed expectations
   - **failed**: Count of failed expectations
   - **total**: Total expectations evaluated

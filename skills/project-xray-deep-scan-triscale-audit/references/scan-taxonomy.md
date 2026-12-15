@@ -16,7 +16,7 @@ Read `_xray_scan/digest.md` first, then verify anything you intend to report.
 | Build | One command to build, or five documented nowhere? Does the shipped artifact (`dist/`, `build/`, frozen exe) match source, or has it drifted? |
 | Tests | Test count versus source count. Are the important modules tested, or only the easy ones? Can the suite run on a clean machine? Is there a smoke test for the packaged artifact? |
 | CI | None at all is a finding. If present: does it run tests, lint, build, and package? Does it gate merges? |
-| Docs | README that matches reality; install instructions that work; a changelog with an `[Unreleased]` discipline; architecture notes; license file present and consistent with dependencies. |
+| Docs | README that matches reality. Install instructions that work. A changelog with an `[Unreleased]` discipline. Architecture notes. License file present and consistent with dependencies. |
 | Repo hygiene | Binaries or backups in version control, multi-hundred-MB artifacts, duplicate vendored copies, generated files checked in, missing `.gitignore` entries. |
 | Security posture | Secret scanning results, network calls, telemetry, credential storage location, update path, dangerous defaults. |
 | Releases | Version defined in N places, release notes, rollback story, platform coverage. |
@@ -31,7 +31,7 @@ only sees files it walked and bulk dirs it skipped.
 ## Micro — every file
 
 Every file gets *at least* the mechanical record (tier, size, hash, lines, chars,
-markers, symbols). Tier 1 files additionally get read in full.
+markers, symbols). Tier 1 files also get read in full.
 
 Per file class, the questions that pay:
 
@@ -139,9 +139,9 @@ is the *cost* it imposes here.
 
 | Observation | Not yet a finding | Finding |
 |---|---|---|
-| `except Exception: pass` | "broad except" | "Silently swallows `PermissionError` from the vault write; the case save reports success and the evidence file is missing (`dfs/core/vault.py:214`)." |
-| `port = 5037` | "magic number" | "Hardcoded 5037 collides with a running adb server; the CLI fails with a protocol error instead of a clear message (`cli/adb.py:31`)." |
-| Function is 200 lines | "too long" | "Mixes argument parsing, device I/O and report formatting, so the formatting path is untestable without a device (`report.py:80-280`)." |
+| `except Exception: pass` | "broad except" | "Silently swallows `PermissionError` from the vault write. The case save reports success and the evidence file is missing (`dfs/core/vault.py:214`)." |
+| `port = 5037` | "magic number" | "Hardcoded 5037 collides with a running adb server. The CLI fails with a protocol error instead of a clear message (`cli/adb.py:31`)." |
+| Function is 200 lines | "too long" | "Mixes argument parsing, device I/O and report formatting. So the formatting path is untestable without a device (`report.py:80-280`)." |
 
 Write the consequence, name the file and line, and give the reader the command that
 proves it. That is what makes the report usable rather than a style opinion.

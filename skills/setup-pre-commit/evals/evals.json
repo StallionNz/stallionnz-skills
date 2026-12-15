@@ -1,0 +1,16 @@
+{
+  "skill_name": "setup-pre-commit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add pre-commit checks to our Next.js repo: format, typecheck and tests.",
+      "expected_output": "Sets up Husky + lint-staged + Prettier + typecheck/test commands, adjusts scripts/config, explains bypass, and asks before altering hooks.",
+      "expectations": [
+        "Installs/configures Husky and lint-staged",
+        "Runs formatter, typecheck and tests on commit",
+        "Explains how to bypass/disable safely",
+        "Asks/inspects repo before changing config"
+      ]
+    }
+  ]
+}

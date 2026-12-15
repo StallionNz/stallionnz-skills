@@ -38,25 +38,25 @@ the exact missing fact named.
 | `rejected` | Considered and refuted by source, a visible control, impossible prerequisites or absent impact. | No | discard list, kept so the next run does not re-litigate it |
 
 `needs_validation` is not a parking place for a guess. It must name: the blocked
-step, the exact fact that would resolve it, an **exposure tag** (`public` = internet/client reachable, `boundary` = inter-service/tenant boundary, `internal` = local/admin/internal only) to allow teams to prioritize triage, and a safe way to get it (source
+step, the exact fact that would resolve it, an **exposure tag** (`public` = internet/client reachable, `boundary` = inter-service/tenant boundary, `internal` = local/admin/internal only) to allow teams to prioritize triage. A safe way to get it (source
 search, owner question, sandboxed fixture) — never a live probe.
 
 ---
 
 ## Severity
 
-Severity describes **demonstrated impact only**. It is not plausibility,
+Severity describes **showed impact only**. It is not plausibility,
 novelty, or how bad the pattern sounds.
 
 | Severity | Anchor |
 |---|---|
 | **critical** | Unauthenticated code execution, full data-store compromise, takeover of arbitrary accounts, or irreversible loss of the system's data. |
-| **high** | An explicit security control is fully defeated with real consequences (auth bypass, cross-tenant read/write, stored script execution, authenticated code execution, unauthenticated remote stop of a shared service); or the product corrupts or loses user data on a normal path; or it fails at the load it is expected to serve. |
-| **medium** | A real boundary violation or defect with limited blast radius, uncommon preconditions, or narrow consequences; a wrong result that a user notices but can work around; meaningful slowdown on a real path. |
+| **high** | An explicit security control is fully defeated with real consequences (auth bypass, cross-tenant read/write, stored script execution, authenticated code execution, unauthenticated remote stop of a shared service). Or the product corrupts or loses user data on a normal path. Or it fails at the load it is expected to serve. |
+| **medium** | A real boundary violation or defect with limited blast radius, uncommon preconditions, or narrow consequences. A wrong result that a user notices but can work around. Meaningful slowdown on a real path. |
 | **low** | Disclosure of non-secret internals; a defect needing sustained effort for minimal gain; a real but small cost. |
 | **info** | Confirmed and minimal impact; useful mainly as a prerequisite inside a larger finding. |
 
-The high/medium discriminator: does the demonstrated result *fully defeat* an
+The high/medium discriminator: does the showed result *fully defeat* an
 explicit control for an action with real consequences, or only weaken it? If the
 concrete damage cannot be stated, it is lower than it feels.
 
@@ -178,7 +178,7 @@ Devil's Advocate pass **in scratchpad/thought space before committing to the fin
 3. **Check error recovery:** Does the caller catch and neutralize the failure
    mode before it escapes to an attacker or user?
 4. If refutation succeeds, move the candidate to `rejected`. If refutation fails
-   and impact is demonstrated, mark `confirmed`. If a decisive fact is missing
+   and impact is showed, mark `confirmed`. If a decisive fact is missing
    from the tree, assign an exposure tag and mark `needs_validation`.
 
 ## When you are unsure

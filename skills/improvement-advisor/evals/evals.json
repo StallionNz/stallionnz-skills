@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "What should I improve in this repo? I keep feeling like there's something obviously wrong with it but I can't see it.",
-      "expected_output": "A prioritised, evidence-backed report in chat: survey run, recommendations across Enhance/Extend/Rework each citing a file and line that was actually read, a cheap win on the shortlist, a considered-and-rejected section, and no code changes.",
+      "expected_output": "A prioritised, evidence-backed report in chat: survey run, recommendations across Enhance/Extend/Rework each citing a file and line that was actually read, a cheap win on the shortlist, a considered-and-rejected section. No code changes.",
       "files": [],
       "expectations": [
         "Runs scripts/repo_survey.py rather than hand-counting the repo",

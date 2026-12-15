@@ -1,15 +1,26 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets."
+description: Implement work from a spec or tickets. Use when you have a spec or tickets to implement.
 disable-model-invocation: true
 ---
 
-Implement the work described by the user in the spec or tickets.
+# Implement
 
-Use /tdd where possible, at pre-agreed seams.
+Build what the spec or tickets ask for. Use **`tdd`** where possible, at agreed seams.
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+## Steps
 
-Once done, use /code-review to review the work.
+1. Read the spec or ticket. Find the acceptance criteria and the files involved. Read `CONTEXT.md` and ADRs if they exist.
+2. Agree on test seams if they are not clear.
+3. Work in small slices: one failing test, then the smallest code to pass it.
+4. Run type checks often and single test files often. Run the full test suite at the end.
+5. Use **`code-review`** before finishing.
+6. Commit to the current branch. Do not commit secrets.
 
-Commit your work to the current branch.
+## Guardrails
+
+- Do only what the ticket asks. Note other ideas separately.
+- Ask before destructive actions such as force-push, hard reset, history rewrite or deleting data.
+- Never skip hooks or weaken tests to get green.
+- If tests or type checks cannot run, say so and list what is unverified.
+- Stop and ask if the spec is unclear or contradicts itself.

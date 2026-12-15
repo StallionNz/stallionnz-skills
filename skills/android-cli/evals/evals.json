@@ -1,0 +1,26 @@
+{
+  "skill_name": "android-cli",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a new Android project from the blank template, install the debug APK on a running emulator, and capture an annotated screenshot.",
+      "expected_output": "Uses android CLI commands in order: project creation, device/emulator check, APK install/launch, then annotated screenshot; checks device availability and reports output paths.",
+      "expectations": [
+        "Uses the android CLI rather than manually invoking Gradle/adb where the CLI covers it",
+        "Checks the device/emulator is running before install",
+        "Captures a screenshot and reports where it was saved",
+        "Reports failures (missing SDK/device) with the exact command that failed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Show me how to inspect the UI hierarchy of the current screen and tap a button by its resource id.",
+      "expected_output": "Uses the CLI's UI dump and input actions, explains reading the dump to find coordinates/id, and checks available commands via references/cli-help.md rather than inventing flags.",
+      "expectations": [
+        "Uses UI dump and input commands from the skill",
+        "Looks up or states exact flags from references/cli-help.md",
+        "Verifies the action result on screen"
+      ]
+    }
+  ]
+}

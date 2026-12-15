@@ -1,100 +1,37 @@
 ---
 name: python-performance-optimization
-description: Profile and optimize Python code using cProfile, memory profilers, and performance best practices. Use when debugging slow Python code, optimizing bottlenecks, or improving application performance.
+description: Profile and speed up Python code with cProfile and memory tools. Use when the user says Python code is slow or wants performance improvements.
 ---
 
-# Python Performance Optimization
+# Python performance
 
-Comprehensive guide to profiling, analyzing, and optimizing Python code for better performance, including CPU profiling, memory optimization, and implementation best practices.
+Measure first. Do not guess where time goes.
 
-## When to Use This Skill
+## Steps
 
-- Identifying performance bottlenecks in Python applications
-- Reducing application latency and response times
-- Optimizing CPU-intensive operations
-- Reducing memory consumption and memory leaks
-- Improving database query performance
-- Optimizing I/O operations
-- Speeding up data processing pipelines
-- Implementing high-performance algorithms
-- Profiling production applications
+1. Write down the current speed or resource use. Run a repeatable benchmark or the slow command.
+2. Profile:
+   - CPU: `python -m cProfile -s cumtime script.py` or `cProfile` in code.
+   - Memory: `tracemalloc` or a memory profiler.
+   - For web code, time the real request path and check database queries.
+3. Find the real bottleneck: one function, query, loop, copy or repeated call.
+4. Change one thing. Keep the code clear.
+5. Run tests to check behaviour. Run the benchmark again and compare numbers.
+6. Keep the change only if it helps in a real case. Report before and after numbers.
 
-## Core Concepts
+## Common fixes
 
-### 1. Profiling Types
+- Load or compute once instead of in a loop. Cache with clear limits.
+- Use set or dict lookups instead of repeated list scans.
+- Move repeated work out of inner loops. Batch database calls.
+- Use generators for large data when you do not need the full list.
+- Use the right data types and built-ins before reaching for external libraries.
+- For async code, do not block the event loop. Run blocking work in a thread or process pool.
+- Parallelise only when work is CPU-heavy and independent. Beware process start-up cost.
 
-- **CPU Profiling**: Identify time-consuming functions
-- **Memory Profiling**: Track memory allocation and leaks
-- **Line Profiling**: Profile at line-by-line granularity
-- **Call Graph**: Visualize function call relationships
+## Rules
 
-### 2. Performance Metrics
-
-- **Execution Time**: How long operations take
-- **Memory Usage**: Peak and average memory consumption
-- **CPU Utilization**: Processor usage patterns
-- **I/O Wait**: Time spent on I/O operations
-
-### 3. Optimization Strategies
-
-- **Algorithmic**: Better algorithms and data structures
-- **Implementation**: More efficient code patterns
-- **Parallelization**: Multi-threading/processing
-- **Caching**: Avoid redundant computation
-- **Native Extensions**: C/Rust for critical paths
-
-## Quick Start
-
-### Basic Timing
-
-```python
-import time
-
-def measure_time():
-    """Simple timing measurement."""
-    start = time.time()
-
-    # Your code here
-    result = sum(range(1000000))
-
-    elapsed = time.time() - start
-    print(f"Execution time: {elapsed:.4f} seconds")
-    return result
-
-# Better: use timeit for accurate measurements
-import timeit
-
-execution_time = timeit.timeit(
-    "sum(range(1000000))",
-    number=100
-)
-print(f"Average time: {execution_time/100:.6f} seconds")
-```
-
-## Detailed patterns and worked examples
-
-Detailed pattern documentation lives in `references/details.md`. Read that file when the navigation tier above is insufficient.
-
-## Best Practices
-
-1. **Profile before optimizing** - Measure to find real bottlenecks
-2. **Focus on hot paths** - Optimize code that runs most frequently
-3. **Use appropriate data structures** - Dict for lookups, set for membership
-4. **Avoid premature optimization** - Clarity first, then optimize
-5. **Use built-in functions** - They're implemented in C
-6. **Cache expensive computations** - Use lru_cache
-7. **Batch I/O operations** - Reduce system calls
-8. **Use generators** for large datasets
-9. **Consider NumPy** for numerical operations
-10. **Profile production code** - Use py-spy for live systems
-
-## Common Pitfalls
-
-- Optimizing without profiling
-- Using global variables unnecessarily
-- Not using appropriate data structures
-- Creating unnecessary copies of data
-- Not using connection pooling for databases
-- Ignoring algorithmic complexity
-- Over-optimizing rare code paths
-- Not considering memory usage
+- No optimisation without a measurement.
+- Do not add complexity for a tiny gain.
+- Check memory as well as speed.
+- Read `references/details.md` and `references/advanced-patterns.md` for more patterns.

@@ -1,54 +1,41 @@
 ---
 name: dj-archive-track
-description: Verify, finish, and archive a completed DJ track. Use whenever the user asks to "archive track", "complete track", "finish track", "close track", "move track to archive", or finalize a completed feature milestone in dj/tracks/.
+description: Finish and archive a completed DJ track. Use when the user asks to archive, complete, finish or close a DJ track.
 ---
 
-# DJ Track Archiving & Completion Skill
+# Archive a DJ track
 
-Use this skill to close out a finished development track. When all phases, acceptance criteria, and manual verification checkpoints in a track's `plan.md` are fulfilled, this skill verifies test results, updates metadata, moves the track to `dj/archive/`, synchronizes registries, and updates the project changelog.
+Use this when all work in a DJ track is done and the user wants to close it.
 
----
+## Steps
 
-## 1. Archiving Workflow
-
-### Step 1: Pre-Flight Verification
-Before archiving a track, perform strict deterministic verification:
-1. **Run the Automated Completion Gate**:
+1. Run the completion check:
    ```bash
    python <skill-dir>/scripts/archive_track.py <track_id_or_name> --check --project-dir .
    ```
-   Confirm exit code `0`: all `plan.md` tasks (`- [x] Task: ...`), `DJ - User Manual Verification` checkpoints, and `spec.md` acceptance criteria checkboxes are checked off, no `{{PLACEHOLDER}}` tokens remain, and existing `path:line` citations resolve cleanly.
-2. **Run Test Suites**: Execute the project's automated test suite (e.g. `python -m pytest`, `npm test`, `cargo test`) after final edits to ensure zero test regressions.
-3. **Verify Manual Checkpoints & Evidence**: Confirm any interactive UI, hardware, or user-acceptance checkpoints recorded in `plan.md` were genuinely exercised rather than rubber-stamped.
-
-### Step 2: Run the Archiving Script
-Run the helper script to move the track to `dj/archive/` and update registries (`tracks.md` and `product.md`):
-
-```bash
-python <skill-dir>/scripts/archive_track.py <track_id_or_name> --notes "Summary of completed phases and features" --project-dir .
-```
-
-*Note: Replace `<skill-dir>` with the directory containing this `SKILL.md` file (or invoke via its absolute path). Without `--force`, `archive_track.py` refuses to archive an incomplete track (exit code `1`). Use `--force` only when explicitly overriding an incomplete gate with user approval.*
-
-### Step 3: Synchronize Changelog & Versioning
-1. Open `CHANGELOG.md`.
-2. Move unreleased changes implemented in this track from `## [Unreleased]` under a new semantic version release heading:
+   It must exit 0. All tasks, manual checks and acceptance criteria in `plan.md` and `spec.md` must be checked. No `{{PLACEHOLDER}}` may remain. Every `path:line` citation must resolve.
+2. Run the project's tests. They must pass.
+3. Confirm any manual or UI checks in `plan.md` were really done.
+4. Archive the track and update the registry files:
+   ```bash
+   python <skill-dir>/scripts/archive_track.py <track_id_or_name> --notes "Short summary" --project-dir .
+   ```
+   This moves the track to `dj/archive/` and updates `dj/tracks.md` and `dj/product.md`.
+5. Update `CHANGELOG.md`. Move this track's changes from `## [Unreleased]` under a new version heading like:
    ```markdown
    ## [x.y.z] - YYYY-MM-DD
-
-   ### Added
-   - ...
-
-   ### Fixed
-   - ...
    ```
-3. Update version numbers in `constants.py` / `package.json` / `Cargo.toml` if applicable.
-
-### Step 4: Registry Integrity Check & Final Git Commit
-1. Run `verify_dj.py --project-dir .` (from `dj-setup`) to confirm `dj/tracks.md`, `dj/product.md`, and remaining active track cross-links are clean and valid (exit code `0`).
-2. Create a clean git commit commemorating the completed track:
+   If `CHANGELOG.md` is missing, create it with `## [Unreleased]` first.
+6. Update version numbers if the project has them.
+7. Run `verify_dj.py --project-dir .` from `dj-setup`. It must exit 0.
+8. Commit the result:
    ```bash
    git add dj/ CHANGELOG.md
    git commit -m "docs(dj): mark <Track Name> track complete"
    ```
-Present the completion report to the user.
+
+## Guardrails
+
+- Never use `--force` unless the user approves it. Show the failed check first.
+- Do not delete track files or edit unrelated registry entries by hand.
+- Do not commit if the check, tests or `verify_dj.py` failed.

@@ -4,8 +4,8 @@
     {
       "id": 0,
       "name": "logparse-fixture-audit",
-      "prompt": "I inherited this little logparse repo from a contractor and I have no idea what state it's in. Can you go through the whole thing — every file — and tell me what's broken, what's mediocre, and what I should build next? I don't have a specific question, I just need to know what I'm dealing with. Write it up as a report I can actually act on.",
-      "expected_output": "A SCAN_REPORT_<project>_<date>.md in the project root covering all three scales, with evidence-backed findings under all four tags, a coverage ledger stating what was read in full, independent persona critiques, a synthesis with a ranked options table, and a dj-ready handoff section.",
+      "prompt": "I inherited this little logparse repo from a contractor and I have no idea what state it's in. Can you go through the whole thing. Every file. And tell me what's broken, what's mediocre, and what I should build next? I don't have a specific question, I just need to know what I'm dealing with. Write it up as a report I can actually act on.",
+      "expected_output": "A SCAN_REPORT_<project>_<date>.md in the project root covering all three scales, with evidence-backed findings under all four tags, a coverage ledger stating what was read in full, independent persona critiques, a synthesis with a ranked options table. A dj-ready handoff section.",
       "files": [],
       "expectations": [
         "Report file exists in the project root named SCAN_REPORT_<project>_<YYYYMMDD>.md",
@@ -25,7 +25,7 @@
     {
       "id": 1,
       "name": "inherited-repo-no-question",
-      "prompt": "before I start touching this codebase I want to know what I'm dealing with. do a proper deep pass over the whole repo — not just the diff, everything — and tell me what's wrong with it, what's dated, and what's missing. i care about the UI/UX side too, it's a desktop app. put the writeup somewhere i'll actually find it.",
+      "prompt": "before I start touching this codebase I want to know what I'm dealing with. do a proper deep pass over the whole repo. Not just the diff, everything. And tell me what's wrong with it, what's dated, and what's missing. i care about the UI/UX side too, it's a desktop app. put the writeup somewhere i'll actually find it.",
       "expected_output": "A root-level SCAN_REPORT markdown file: tri-scale scan with honest coverage numbers, findings tagged across all four categories with file:line evidence, interface-layer findings specific to a desktop app (states, accessibility, destructive actions, GUX/adaptive behaviour), persona critiques, ranked synthesis, dj handoff.",
       "files": [],
       "expectations": [
@@ -41,7 +41,7 @@
     {
       "id": 2,
       "name": "chat-only-scales",
-      "prompt": "just the character-level sweep please — I had a weird bug where a comparison mysteriously never matched, and I suspect something invisible got pasted into the source. Don't do the whole audit, I only want that layer.",
+      "prompt": "just the character-level sweep please. I had a weird bug where a comparison mysteriously never matched, and I suspect something invisible got pasted into the source. Don't do the whole audit, I only want that layer.",
       "expected_output": "The pico pass only: character-class anomalies verified against the real files with file:line evidence and the runtime consequence of each, plus an explicit statement of which passes were skipped.",
       "files": [],
       "expectations": [

@@ -17,7 +17,7 @@ Inline command strings with backslashes, nested double quotes, or shell heredocs
 
 ### Correct approach
 - Keep command lines short and simple. Use single quotes for outer strings.
-- For non-trivial scripts or multi-line code, write a temporary file first (`write_to_file` to `_tmp.py` / `_tmp.sh`) and then run it.
+- For scripts or multi-line code that is not simple, write a temporary file first (`write_to_file` to `_tmp.py` / `_tmp.sh`) and then run it.
 - Use forward slashes `/` for cross-platform file paths.
 
 ---

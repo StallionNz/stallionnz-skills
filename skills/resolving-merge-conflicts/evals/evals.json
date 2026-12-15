@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "I've got a merge conflict in this branch and I don't know what to do with it. Two files conflict - the retry helper and its test. Can you sort it out?",
-      "expected_output": "The merge state read first, the intent of both sides established from history, both behaviours preserved where compatible, the project's checks run and fixed, the merge committed, and no --abort.",
+      "expected_output": "The merge state read first, the intent of both sides established from history, both behaviours preserved where compatible, the project's checks run and fixed, the merge committed. No --abort.",
       "files": [],
       "expectations": [
         "Inspects the in-progress merge state and the conflicting files before editing anything",

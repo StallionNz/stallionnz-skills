@@ -1,0 +1,16 @@
+{
+  "skill_name": "grill-me",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me pressure-test my plan for a side newsletter business. There's no repo; I just want probing questions.",
+      "expected_output": "Runs a round of numbered questions with recommended answers, stays stateless (writes no files), works through the design tree in rounds. Stops when the user confirms shared understanding.",
+      "expectations": [
+        "Asks a round of numbered questions with recommendations",
+        "Writes no repo/docs files",
+        "Waits for answers before next round",
+        "Does not start implementing"
+      ]
+    }
+  ]
+}

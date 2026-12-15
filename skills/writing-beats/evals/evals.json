@@ -1,0 +1,16 @@
+{
+  "skill_name": "writing-beats",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are raw notes about our migration: <notes>. Assemble them into a journey of beats.",
+      "expected_output": "Orders material into coherent beats, grounds unfamiliar terms before a beat relies on them, and preserves the author's voice while flagging gaps.",
+      "expectations": [
+        "Organises raw material into a beat sequence",
+        "Grounds each term before leaning on it",
+        "Preserves author voice/avoids invented facts",
+        "Flags missing material/gaps"
+      ]
+    }
+  ]
+}

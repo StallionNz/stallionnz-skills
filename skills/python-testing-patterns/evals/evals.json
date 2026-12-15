@@ -1,0 +1,16 @@
+{
+  "skill_name": "python-testing-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write pytest tests for our retry client and set up fixtures/markers for slow integration tests.",
+      "expected_output": "Uses pytest fixtures/mocking/parametrization, appropriate markers (with imports correct), AAA structure, isolated tests, and covers retry/permanent-error behaviour.",
+      "expectations": [
+        "Uses fixtures/mocks appropriately and keeps tests isolated",
+        "Covers retry/backoff and non-retry error paths",
+        "Registers/uses markers sensibly",
+        "Avoids tautological assertions"
+      ]
+    }
+  ]
+}

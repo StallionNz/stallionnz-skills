@@ -10,8 +10,8 @@ npx skills add StallionNz/stallionnz-skills --skill frontend-design --skill emil
 
 | # | Skill | What it's for | Load it when |
 | --- | --- | --- | --- |
-| 1 | [`frontend-design`](../skills/frontend-design/SKILL.md) | Distinctive, intentional visual design direction — typography and choices that don't read as templated defaults. | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as … |
-| 2 | [`emil-design-eng`](../skills/emil-design-eng/SKILL.md) | Emil Kowalski's philosophy on UI polish, component design, animation decisions and the invisible details that make software feel good. | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great. |
-| 3 | [`anti-ui-slop`](../skills/anti-ui-slop/SKILL.md) | Stop agents shipping generic UI: UIZZE's library of real web/iOS screens, a design contract, required states and a hard finish gate. | Stop coding agents from shipping generic UI. Use UIZZE's 800,000+ real web and iOS screens to build product-specific interfaces, define a design contract, cover required states, and run a … |
+| 1 | [`frontend-design`](../skills/frontend-design/SKILL.md) | Distinctive, intentional visual design direction — typography and choices that don't read as templated defaults. | Use when building new UI or reshaping an interface and you want intentional design instead of default templates. |
+| 2 | [`emil-design-eng`](../skills/emil-design-eng/SKILL.md) | Emil Kowalski's philosophy on UI polish, component design, animation decisions and the invisible details that make software feel good. | Use when designing, building or reviewing UI and you want high-craft interaction details. |
+| 3 | [`anti-ui-slop`](../skills/anti-ui-slop/SKILL.md) | Stop agents shipping generic UI: UIZZE's library of real web/iOS screens, a design contract, required states and a hard finish gate. | Use for web or iOS UI design, redesign, critique and pre-ship review. |
 
-Each link opens that skill's `SKILL.md`: frontmatter plus the instructions themselves. Read the one you pick, not the whole folder.
+Each link opens that skill's `SKILL.md`: frontmatter plus the instructions themselves. Read the one you pick, not the whole folder. See [`docs/choosing-a-skill.md`](../docs/choosing-a-skill.md) for related-skill disambiguation.

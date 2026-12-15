@@ -159,13 +159,13 @@ Read it before hunting anything larger than a focused review.
    class*. Assign them, and update the ledger after each result. A single pass
    never exhausts a target; say so.
 3. Hunt per unit against `checklists.md` §Security, plus the language section
-   for the stack. Prefer a small number of evidenced paths to a checklist
+   for the stack. Prefer a few evidenced paths to a checklist
    dump.
 4. Trace each candidate from entrypoint to sink with exact lines, and reconstruct
    the strongest controls already on the path (validation, identity,
    authorization, normalization, framework, containment). A control you cannot
    see is not a control you may assume away: `needs_validation`, with the exact
-   missing fact and a safe plan to obtain it.
+   missing fact and a safe plan to get it.
 5. Reproduce locally when the boundary result can be shown with a fixture,
    harness, existing test or isolated loopback call. Stop at the minimum effect
    (wrong return, unauthorized dummy record, sanitizer hit). Never continue to
@@ -235,7 +235,7 @@ and concurrency it runs at.
    work on the wrong thread (blocking a UI or event loop), serial I/O that could
    be concurrent, allocation in hot loops, missing indexes, payloads that grow
    with history.
-3. Web surfaces additionally: Core Web Vitals — LCP, INP (field responsiveness;
+3. Web surfaces also: Core Web Vitals — LCP, INP (field responsiveness;
    TBT is its lab proxy), CLS, FCP, and Speed Index — plus render-blocking
    resources, network dependency chains, oversized or unbundled payloads,
    layout shifts from late content, cache headers, and hydration cost. Separate
@@ -243,7 +243,7 @@ and concurrency it runs at.
    one you have. Thresholds and metric definitions change: confirm current
    numbers from current docs rather than quoting them from memory.
 4. Separate suspicion from measurement. Cite the loop and count its iterations;
-   do not say "this may be slow". If runtime evidence is required and
+   do not say "this may be slow". If runtime evidence is needed and
    unavailable, say exactly which measurement would settle it.
 5. Fix with the smallest change that removes the cost, and state how to verify:
    the command, the input size, the metric, and the before/after you expect.
@@ -263,7 +263,7 @@ speed-up you have not measured.
 1. Capture evidence first: screenshots or a running surface for the flow's
    steps, in order. Describe the step list. If only code is available, review
    the states the code can render and say that visual judgement is limited.
-2. Walk required states. Every data surface needs empty, loading, error,
+2. Walk needed states. Every data surface needs empty, loading, error,
    partial/failed, and offline/pending. Missing or indistinguishable states are
    findings — and a failure rendered as an empty success is the most common one.
 3. Check interaction: keyboard reachability and order, focus visibility and
@@ -298,11 +298,11 @@ to evidence, and an explicit limits section.
 **Steps.**
 
 1. **Classify API changes:**
-   - Additive / non-breaking: new optional parameters, new endpoints, new fields in response payloads.
-   - Breaking changes: removed endpoints, renamed parameters/fields, new required query/header/body fields, widened input types, narrowed response types, changed default values, changed HTTP status codes.
+   - Additive / non-breaking: new optional settings, new endpoints, new fields in response payloads.
+   - Breaking changes: removed endpoints, renamed settings/fields, new needed query/header/body fields, widened input types, narrowed response types, changed default values, changed HTTP status codes.
 2. **REST / OpenAPI contract verification:**
    - Detect route deletions or path template changes without deprecation headers (`Sunset`, `Deprecation`).
-   - Check request parameter requirements: adding a required query or header parameter breaks existing API consumers.
+   - Check request setting requirements: adding a needed query or header setting breaks existing API consumers.
    - Response envelope stability: removing keys from JSON responses or converting single values to arrays breaks deserializers.
    - Enum changes: adding enum values to responses can break strict clients; removing enum values from requests breaks callers.
    - Error schema stability: changing error response payload structure breaks client SDK error handlers.
@@ -313,10 +313,10 @@ to evidence, and an explicit limits section.
    - Type conversions: flag dangerous conversions (e.g. `int32` to `int64` is wire-compatible in varint, but breaks generated code and language types; scalar to `repeated` breaks wire format).
 4. **Database migration safety & zero-downtime deployment:**
    - Table-locking DDL: flag `ALTER TABLE ADD COLUMN` with non-null constraints lacking server-side defaults, or full table locks without `LOCK=NONE` / `CONCURRENTLY` (e.g. Postgres `CREATE INDEX CONCURRENTLY`).
-   - Destructive operations: flag `DROP COLUMN`, `DROP TABLE`, or column renames executed in a single release. Enforce the Expand and Contract pattern (Phase 1: add new column, duplicate writes; Phase 2: backfill; Phase 3: switch reads; Phase 4: deprecate and drop).
+   - Destructive operations: flag `DROP COLUMN`, `DROP TABLE`, or column renames executed in a single release. Enforce the Expand and Contract pattern (Phase 1: add new column, duplicate writes. Phase 2: backfill. Phase 3: switch reads. Phase 4: deprecate and drop).
    - Reversibility: verify every migration file defines an operable `down` / rollback step that does not result in irreversible data loss.
 5. **Semver verification:**
-   - Compare proposed version bump against contract diff: breaking changes require a MAJOR version increment (`X.0.0`). Non-breaking additions require MINOR (`0.X.0`). Bug fixes without schema changes require PATCH (`0.0.X`).
+   - Compare proposed version bump against contract diff: breaking changes need a MAJOR version increment (`X.0.0`). Non-breaking additions need MINOR (`0.X.0`). Bug fixes without schema changes need PATCH (`0.0.X`).
 
 **Minimum axes:** compatibility, correctness, security, tests.
 
@@ -333,7 +333,7 @@ to evidence, and an explicit limits section.
 - Build reproducible from a clean checkout; lockfile committed and honoured.
 - Dependencies pinned (exact versions in manifests, actions pinned by commit
   SHA), no known-vulnerable versions, no dependency added for a few lines.
-- CI actually gates: required checks, branch protection, workflow `permissions`
+- CI actually gates: needed checks, branch protection, workflow `permissions`
   minimal, no `pull_request_target` with untrusted checkout, no secrets exposed
   to fork builds, no curl-pipe-shell installs.
 - Secrets absent from history and config; environment separation real; secure

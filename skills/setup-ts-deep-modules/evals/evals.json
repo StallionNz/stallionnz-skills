@@ -1,0 +1,16 @@
+{
+  "skill_name": "setup-ts-deep-modules",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Enforce deep-module boundaries in our TypeScript monorepo with dependency-cruiser.",
+      "expected_output": "Adds dependency-cruiser config forbidding deep imports into package subfolders, allows entry-point access only, adds scripts/CI check, and runs it.",
+      "expectations": [
+        "Configures dependency-cruiser rules for entry-point-only imports",
+        "Adds a runnable script/CI hook",
+        "Verifies existing violations and reports/handles them",
+        "Asks before changing public entry points"
+      ]
+    }
+  ]
+}

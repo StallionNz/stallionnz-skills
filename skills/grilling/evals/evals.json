@@ -1,0 +1,16 @@
+{
+  "skill_name": "grilling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're choosing between SQLite and Postgres for our desktop app. Grill me on the decision.",
+      "expected_output": "Maps the decision tree, asks the current frontier in numbered rounds with a recommended answer each, looks up environment facts itself, and waits after each round.",
+      "expectations": [
+        "Asks the frontier in a numbered round with recommendations",
+        "Looks up obtainable facts instead of asking the user",
+        "Waits for user answers before continuing",
+        "Ends only when frontier is empty and user confirms shared understanding"
+      ]
+    }
+  ]
+}

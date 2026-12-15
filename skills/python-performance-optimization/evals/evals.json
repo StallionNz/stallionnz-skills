@@ -1,0 +1,16 @@
+{
+  "skill_name": "python-performance-optimization",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our report endpoint takes 12 seconds. Make it faster.",
+      "expected_output": "Profiles first (cProfile/memory profiler) to identify actual bottleneck, measures baseline, applies targeted optimization with tests, and re-measures before/after.",
+      "expectations": [
+        "Profiles/measures before changing code",
+        "Targets the measured bottleneck rather than guessing",
+        "Verifies behaviour with tests after optimization",
+        "Reports before/after measurements"
+      ]
+    }
+  ]
+}

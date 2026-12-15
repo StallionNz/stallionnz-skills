@@ -42,7 +42,7 @@ Framework designed to resist rationalization under pressure:
 - "Don't skip past" (catches the actual behavior)
 
 ### Structural Defenses
-- **Phase 1 required** - Can't skip to implementation
+- **Phase 1 needed** - Can't skip to implementation
 - **Single hypothesis rule** - Forces thinking, prevents shotgun fixes
 - **Explicit failure mode** - "IF your first fix doesn't work" with mandatory action
 - **Anti-patterns section** - Shows exactly what shortcuts look like
@@ -76,7 +76,7 @@ Created 4 validation tests following skills/meta/testing-skills-with-subagents:
 
 ## Iterations
 
-### Initial Version
+### First Version
 - Complete 4-phase framework
 - Anti-patterns section
 - Flowchart for "fix failed" decision

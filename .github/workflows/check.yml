@@ -1,0 +1,26 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build index consistency
+        run: python tools/build_index.py --check --strict
+      - name: Contract, links, scripts and evals
+        run: |
+          python tools/validate.py
+          python tools/check_links.py
+          python tools/run_evals.py
+      - name: Install smoke test
+        run: |
+          npm install -g skills@latest
+          skills add StallionNz/stallionnz-skills --list
+        continue-on-error: true

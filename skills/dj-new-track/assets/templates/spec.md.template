@@ -5,8 +5,8 @@
 
 ## Goals
 - {{TRACK_PRIMARY_GOAL}}
-- Maintain strict modular boundaries and high automated test coverage
-- Ensure seamless backward compatibility and persistent configuration handling
+- Keep modules separate and add strong automated tests
+- Keep old data working and keep settings after a restart
 
 ## Key Features & Phases
 {{TRACK_FEATURES_BREAKDOWN}}

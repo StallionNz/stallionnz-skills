@@ -92,7 +92,7 @@ npm test 2>&1 | grep 'DEBUG git init'
 **Analyze stack traces:**
 - Look for test file names
 - Find the line number triggering the call
-- Identify the pattern (same test? same parameter?)
+- Identify the pattern (same test? same setting?)
 
 ## Finding Which Test Causes Pollution
 
@@ -111,7 +111,7 @@ Runs tests one-by-one, stops at first polluter. See script for usage.
 **Symptom:** `.git` created in `packages/core/` (source code)
 
 **Trace chain:**
-1. `git init` runs in `process.cwd()` ← empty cwd parameter
+1. `git init` runs in `process.cwd()` ← empty cwd setting
 2. WorktreeManager called with empty projectDir
 3. Session.create() passed empty string
 4. Test accessed `context.tempDir` before beforeEach

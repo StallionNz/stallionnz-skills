@@ -66,7 +66,7 @@ short and distinctive so rewording the rest of the line does not break the check
 
 `[label, claim substring that must still be in index, [matrix needles that back it],
 allowed markers]`. Use it for prose bullets like "works offline" that no matrix row
-literally repeats; a claim with `["x", "~"]` tolerates a documented caveat.
+literally repeats; a claim with `["x", "~"]` tolerates a documented limit.
 
 ## plan_done / plan_next
 

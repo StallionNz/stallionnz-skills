@@ -1,0 +1,16 @@
+{
+  "skill_name": "teach",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Teach me how our postgres migrations work in this repo, step by step, without doing the work for me.",
+      "expected_output": "Uses the workspace as stateful teaching material, asks the user to recall/apply concepts, gives incremental exercises/explanations, and avoids making code changes on the user's behalf.",
+      "expectations": [
+        "Teaches incrementally and checks understanding",
+        "Uses repo material as examples",
+        "Does not solve exercises for the user",
+        "Records progress in workspace if appropriate"
+      ]
+    }
+  ]
+}

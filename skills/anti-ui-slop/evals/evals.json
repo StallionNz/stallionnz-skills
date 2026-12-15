@@ -1,0 +1,26 @@
+{
+  "skill_name": "anti-ui-slop",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a settings page for our expense tracker. Make it look intentional, not like a generic AI dashboard.",
+      "expected_output": "Writes a short design contract (job, user, primary action, needed states, responsive rules, rejected defaults), uses real reference evidence if available, builds with existing tokens/components, implements loading/empty/error/success states. Runs the finish gate before handing off.",
+      "expectations": [
+        "Defines a design contract before choosing layout",
+        "Avoids generic dashboard defaults, fake metrics and decorative gradients",
+        "Covers loading, empty, error and success states",
+        "Runs the finish gate and reports states verified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I can't use UIZZE or browse for references. Still help me redesign the onboarding flow.",
+      "expected_output": "Does not block on the vendor catalogue. Asks for screenshots or works from the product's design system, and still needs the contract, states and finish gate.",
+      "expectations": [
+        "Does not need UIZZE or invent access to it",
+        "Proposes using user-supplied screenshots/design system as references",
+        "Still produces design contract and finish-gate checks"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "skill_name": "codebase-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a PaymentService whose interface takes 12 booleans and leaks its database rows. Help us redesign it as a deep module.",
+      "expected_output": "Uses the skill's vocabulary (module, interface, depth, seam, adapter, use, locality), applies the deletion test, proposes a small interface hiding implementation details at a clean seam. Discusses testability and adapters.",
+      "expectations": [
+        "Uses the deep-module vocabulary consistently",
+        "Applies the deletion test / information-hiding reasoning",
+        "Proposes a smaller interface at a clear seam",
+        "Explains testability and adapter placement"
+      ]
+    }
+  ]
+}

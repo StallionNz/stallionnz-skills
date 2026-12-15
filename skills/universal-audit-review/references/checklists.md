@@ -1,6 +1,6 @@
 # Checklists
 
-Use the axis sections the mode requires. Each line is a question about *this*
+Use the axis sections the mode needs. Each line is a question about *this*
 code, not a box to tick. A "yes, and here is the line" is a candidate; a "no"
 is not automatically a finding (see `finding-standard.md`).
 
@@ -17,7 +17,7 @@ is not automatically a finding (see `finding-standard.md`).
   negated condition that reads as its opposite, fallthrough, swallowed errors,
   bare `except:`/`catch {}`/`rescue nil`, ignored exit codes and return values.
 - State: anything cached that can go stale, a flag set before the work succeeds,
-  partial write without a transaction, retry that is not idempotent.
+  partial write without a transaction, retry that is not safe to repeat.
 - Callers: a changed signature, return shape or exception contract breaks a
   caller that was not updated; the same rule implemented differently in two
   places; a fix applied in one caller while the shared function stays broken.
@@ -76,8 +76,8 @@ is in `security-pipeline.md`.
   decompression bombs, queue without a ceiling.
 - **Concurrency** — check-then-act races (create-if-absent, balance, coupon),
   lock ordering and ABBA deadlocks, state shared across processes, atomicity of
-  read-modify-write, double-spend and double-submit, idempotency keys.
-- **Disclosure and logging** — stack traces to users, verbose errors, debug
+  read-modify-write, double-spend and double-submit, keys that make retries safe.
+- **Disclosure and logging** — stack traces to users, wordy errors, debug
   endpoints, directory listing, version banners, secrets or PII in logs,
   missing audit trail for sensitive actions, log tampering.
 - **Business logic** — workflow step skipped, price or quantity from the client,
@@ -132,7 +132,7 @@ merge / split decision with a named target.
   platform does; a custom implementation of a solved problem.
 - **YAGNI:** abstraction with one implementation, factory with one product,
   wrapper that only forwards, interface with one caller, config for a decision
-  nobody makes, generic parameter never varied.
+  nobody makes, generic setting never varied.
 - **Merge:** near-copies that must change together.
 - **Split:** one function or class doing unrelated jobs, hard to read or test.
   Split by job, never by line count, and never into helpers that exist only to
@@ -143,7 +143,7 @@ merge / split decision with a named target.
   Middle Man, Refused Bequest. A documented repo standard overrides any of
   these.
 - **Complexity check:** could a reader understand this in one pass? Is the
-  change more generic than the problem requires?
+  change more generic than the problem needs?
 
 ## Docs and claims
 
@@ -158,7 +158,7 @@ merge / split decision with a named target.
   stated conventions match what the code and config actually do? Does the file
   duplicate what tooling already enforces? Are paths, package names and
   structure stale? Is anything ambiguous enough that two readers would act
-  differently? Does it forbid or require something the code violates? A
+  differently? Does it forbid or need something the code violates? A
   bloated instruction file costs every future agent and reader context, so
   length is a finding when it carries no decisions.
 - Changelog and version: does the release note match what actually changed?
@@ -183,7 +183,7 @@ merge / split decision with a named target.
 - CI: workflows pinned by commit SHA, minimal `permissions`, no secret exposure
   to untrusted code, no `pull_request_target` with a checkout of the PR head,
   no curl-pipe-shell, build reproducibility, caches not poisoning artifacts.
-- Repo hygiene: branch protection, required review, signed releases, ignored
+- Repo hygiene: branch protection, needed review, signed releases, ignored
   generated files actually ignored, large binaries in history, delivered
   footprint budget.
 - Release: version bump, migration path, rollback, artifact signing,
@@ -251,7 +251,7 @@ merge / split decision with a named target.
 
 ## UI and accessibility
 
-- Required states: empty, loading, error, partial/failed, offline/pending,
+- Needed states: empty, loading, error, partial/failed, offline/pending,
   success. A failed operation rendered as empty success is the highest-value
   finding in this axis.
 - Interaction: keyboard reachability and order, focus visibility and restoration,
@@ -266,10 +266,10 @@ merge / split decision with a named target.
 
 ## API contracts and migrations
 
-- **Endpoint lifecycle:** Deleted endpoints, path changes, or HTTP method changes without deprecation period, documentation, or redirection; missing `Sunset` or `Deprecation` response headers on deprecated routes.
-- **Request parameters:** Adding a required query parameter, path parameter, or header to an existing route; tightening validation regex or range on existing fields.
+- **Endpoint lifecycle:** Deleted endpoints, path changes, or HTTP method changes without deprecation period, documentation, or redirection. Missing `Sunset` or `Deprecation` response headers on deprecated routes.
+- **Request settings:** Adding a needed query setting, path setting, or header to an existing route. Tightening validation regex or range on existing fields.
 - **Payload & JSON schemas:** Removing fields from response objects; changing field data types (e.g. number to string, scalar to array); narrowing enum values in responses; adding enum values in requests without client versioning.
-- **Protobuf / gRPC:** Reused, deleted, or reassigned field tag numbers; missing `reserved` statements on deleted field numbers and names; changing scalar types to `repeated`; changing wire formats.
-- **Database schema evolution:** Non-concurrent index creation on high-write tables; adding non-nullable columns without default values; table locks during long-running DDL operations; dropping columns or tables without multi-phase deployment (Expand-and-Contract); column renames breaking actively running application servers.
+- **Protobuf / gRPC:** Reused, deleted, or reassigned field tag numbers. Missing `reserved` statements on deleted field numbers and names. Changing scalar types to `repeated`. Changing wire formats.
+- **Database schema evolution:** Non-concurrent index creation on high-write tables. Adding non-nullable columns without default values. Table locks during long-running DDL operations. Dropping columns or tables without multi-phase deployment (Expand-and-Contract). Column renames breaking actively running application servers.
 - **Migration resilience:** Irreversible DDL operations lacking down/rollback scripts; unversioned migrations; migrations assuming specific database state without idempotency checks (`IF EXISTS` / `IF NOT EXISTS`).
 - **Semantic versioning:** Releasing breaking API or schema changes under a patch or minor version bump; mismatched version numbers across repository manifests.

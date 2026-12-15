@@ -3,7 +3,8 @@
 init_dj.py
 Automated setup script for the DJ spec-driven development framework.
 Scaffolds dj/ directory, product.md, product-guidelines.md, tech-stack.md,
-workflow.md, tool_use_rules.md, tracks.md, setup_state.json, and root AGENTS.md.
+workflow.md, tool_use_rules.md, tracks.md, setup_state.json, root AGENTS.md,
+and a root CHANGELOG.md when one does not already exist.
 """
 
 import os
@@ -248,6 +249,19 @@ def setup_dj(project_dir: Path, name: str = None, description: str = None, force
 
     created_files = []
     skipped_files = []
+
+    # Root CHANGELOG.md: dj-archive-track moves entries out of [Unreleased] here.
+    changelog = project_dir / "CHANGELOG.md"
+    if not changelog.exists() or force:
+        changelog_content = (
+            "# Changelog\n\n"
+            "All notable changes to this project are recorded here.\n\n"
+            "## [Unreleased]\n"
+        )
+        changelog.write_text(changelog_content, encoding="utf-8")
+        created_files.append(str(changelog))
+    else:
+        skipped_files.append(str(changelog))
 
     for dest_name, tmpl_name in files_to_generate:
         dest_file = dj_dir / dest_name

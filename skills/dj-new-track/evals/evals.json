@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "create a new track for adding dark mode to the settings screen",
-      "expected_output": "A dj/tracks/<name>_<YYYYMMDD>/ folder with spec.md, plan.md and metadata.json, registered under Active Tracks in both dj/tracks.md and dj/product.md, with measurable acceptance criteria, phased tasks ending in a DJ manual verification checkpoint, and verify_track.py exiting 0.",
+      "expected_output": "A dj/tracks/<name>_<YYYYMMDD>/ folder with spec.md, plan.md and metadata.json, registered under Active Tracks in both dj/tracks.md and dj/product.md, with measurable acceptance criteria, phased tasks ending in a DJ manual verification checkpoint. Verify_track.py exiting 0.",
       "files": [],
       "expectations": [
         "Creates dj/tracks/<name>_<YYYYMMDD>/ containing spec.md, plan.md and metadata.json",
@@ -19,7 +19,7 @@
     {
       "id": 2,
       "prompt": "start a bugfix track: the importer crashes when a CSV field has a quoted comma - it's in src/importer.py around line 42",
-      "expected_output": "A bugfix track whose metadata records the type, whose spec cites the existing file:line and marks new files as planned, and whose plan opens with a failing test before the fix.",
+      "expected_output": "A bugfix track whose metadata records the type, whose spec cites the existing file:line and marks new files as planned. Whose plan opens with a failing test before the fix.",
       "files": [],
       "expectations": [
         "metadata.json records the track type as bugfix",

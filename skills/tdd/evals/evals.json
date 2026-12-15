@@ -1,0 +1,28 @@
+{
+  "skill_name": "tdd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a discount-code feature in our checkout module test-first. We use pytest and the public Checkout.apply_code interface.",
+      "expected_output": "Confirms seams first, writes one failing test at the public interface before implementation, then minimal code, repeats in vertical slices, uses independent expected values. Does not refactor mid-loop.",
+      "expectations": [
+        "Agrees seams before writing tests",
+        "Writes a failing test before each minimal implementation step",
+        "Avoids tautological assertions and implementation-coupled mocks",
+        "Uses vertical slices rather than bulk horizontal test writing",
+        "Does not bundle refactoring into red-green loop"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fix a bug where expired coupons are still accepted. Give me the failing test first.",
+      "expected_output": "Writes a failing regression test at the public seam that reproduces the expired-coupon acceptance, then a minimal fix, then reruns the test and adjacent suite.",
+      "expectations": [
+        "Adds a regression test that fails before the fix",
+        "Only adds minimal code to pass the test",
+        "Verification commands and outcomes reported",
+        "Does not refactor unrelated code"
+      ]
+    }
+  ]
+}

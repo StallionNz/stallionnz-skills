@@ -1,0 +1,16 @@
+{
+  "skill_name": "python-project-structure",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up a new Python service repo with clean module boundaries and a public API.",
+      "expected_output": "Proposes a clear src/package layout, __all__ public API, separation of core from infrastructure, packaging/pyproject setup, and test layout.",
+      "expectations": [
+        "Defines clear package/module boundaries",
+        "Declares public API via __all__",
+        "Includes pyproject/packaging and tests layout",
+        "Explains dependency direction"
+      ]
+    }
+  ]
+}

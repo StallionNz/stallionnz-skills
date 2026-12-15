@@ -1,0 +1,26 @@
+{
+  "skill_name": "to-tickets",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Break the team-workspaces spec into implementable tickets in dependency order.",
+      "expected_output": "Produces vertical tracer-bullet tickets, each self-contained with acceptance criteria and explicit blocking edges, ordered blockers-first, published with the tracker's link/edge format. No ticket too broad to finish in one focused session.",
+      "expectations": [
+        "Creates vertical tracer-bullet tickets rather than layer slices",
+        "Declares blocking edges for every ticket",
+        "Includes verifiable acceptance criteria",
+        "Uses tracker-native or local-markdown edge format correctly"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Split this spec into one ticket per file touched.",
+      "expected_output": "Rejects the file-by-file horizontal split, explains why vertical tracer slices are better, and proposes dependent end-to-end tickets instead.",
+      "expectations": [
+        "Flags horizontal slicing as an anti-pattern",
+        "Explains the reason (each ticket deliverable/verifiable)",
+        "Offers vertical ticket breakdown with edges"
+      ]
+    }
+  ]
+}

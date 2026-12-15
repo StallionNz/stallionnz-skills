@@ -1,7 +1,7 @@
 # Report format
 
 One rule above all: **lead with the answer**. The reader should know what to do
-in the first screen and be able to check it in the rest.
+in the first screen and can check it in the rest.
 
 Deliver a file when the mode says so (`repo`, `security`), when the user asks
 for one, or when the report is too long to read inline. Otherwise answer inline

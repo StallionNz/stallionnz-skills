@@ -1,11 +1,23 @@
 # setup-ts-deep-modules
 
-**What it does:** Wire dependency-cruiser so each TS package is a deep module — implementation hidden in subfolders, reachable only through entry points.
+**What it does:** Set up deep module boundaries
 
-**When to load it:** A TypeScript repo's packages are not deep modules yet and dependency-cruiser rules should enforce entry-point-only access.
+**When to load it:** Use dependency-cruiser to keep TypeScript packages as deep modules with entry-point-only imports. Use when a TS repo needs module boundary rules.
 
 **Category:** TypeScript, tooling and git · **Install:** `npx skills add StallionNz/stallionnz-skills --skill setup-ts-deep-modules`
 
-**In the folder:** `SKILL.md`, `agents/` (1 file), `dependency-cruiser.config.cjs`.
+**Invocation:** manual only (`disable-model-invocation: true`) — load it explicitly.
+
+**In the folder:** `SKILL.md`, `LICENSE`, `dependency-cruiser.config.cjs`, `agents/` (1 file).
+
+**Licence:** MIT (`LICENSE`) — source: in-house (StallionNz) (Copyright (c) 2026 StallionNz).
+
+**Local changes:** none.
+
+**Related skills:** [`setup-pre-commit`](../setup-pre-commit/SKILL.md), [`codebase-design`](../codebase-design/SKILL.md).
+
+Part of [the root index](../../README.md) · [TypeScript, tooling and git category page](../../categories/typescript-tooling-and-git.md).
+
+See also: [`docs/choosing-a-skill.md`](../../docs/choosing-a-skill.md).
 
 The instructions are in [SKILL.md](SKILL.md) — read that when you want the skill to run. This page is only a plain-English summary.

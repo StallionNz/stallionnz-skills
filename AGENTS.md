@@ -9,10 +9,11 @@ A curated collection of [Agent Skills](https://skills.sh): one folder per skill,
 `SKILL.md` holding YAML frontmatter (`name`, `description`) and then the instructions,
 sometimes with `scripts/`, `references/` and `assets/` beside it. 53 skills in 9 categories.
 
-There is no build, no runtime and no test suite here. The artifacts are Markdown files, and
-the checks below are all there is to run. Most skills come from public packs and keep their
-attribution and a licence only where the pack shipped one — `LICENCES.md` records which is
-which. `living-docs-check` and the `dj-*` track skills are written in-house.
+There is no build and no runtime here. The artifacts are Markdown files plus
+standard-library Python helper scripts, and the checks below are all there is to run
+(`make check` runs them all). All skills are maintained in-house by StallionNz under the MIT licence (© 2026
+StallionNz). `LICENCES.md` records the licence and `PROVENANCE.md`/`provenance.json`
+record the in-house source. Root tooling and docs use the same MIT licence.
 
 ## Navigate it in three steps
 
@@ -42,24 +43,27 @@ Rules of thumb:
   skill: it will not be listed.
 - Frontmatter starts on line 1 with `---`, then `name:` and `description:`, then `---`.
   The description is the trigger: one line, no newlines, written so an agent knows when to
-  load it.
-- The folder name is the addressable id: kebab-case. A vendored pack may set frontmatter
-  `name` to a display name (`"Python Code Style"` in a folder named `python-code-style`),
-  which does not have to match the folder. That is expected — leave it alone, and never
-  rename the folder to match it, because that breaks `--skill` ids and every link here.
+  load it, and must include an explicit `Use when` / `Use whenever` / `Use for` clause
+  (max 1024 characters).
+- The folder name and frontmatter `name` are the same kebab-case id. Never rename a
+  folder without updating the README, links, evals and licence records.
 - Extra files belong inside the skill's own folder, never beside it.
 - `skills/<name>/README.md` — a plain-English summary for humans: what the skill does,
   when to load it, the install line, and what else is in the folder. It is orientation
   only and never replaces `SKILL.md`; keep it in step when a skill's purpose or files change.
-- Do not edit a vendored skill's prose or frontmatter to fit local style, and do not
-  relicense it. Skills are stored exactly as installed, licence included.
-- `LICENCES.md` at the root records, folder by folder, which skills ship a licence document,
-  which declare one in frontmatter, and which have none. Update its table whenever a skill
-  arrives or leaves; never write licence text a pack did not ship.
+- Write all skill prose in plain English: short sentences, clear steps and no jargon.
+  Keep commands, file names, flags and safety rules exact. Every skill folder ships the
+  same StallionNz MIT `LICENSE`.
+- `LICENCES.md` at the root records the MIT licence for every skill. Update its table
+  whenever a skill arrives or leaves; use the same StallionNz MIT licence file.
+- Every skill also has `evals/evals.json` (curated or baseline; see `docs/EVALS.md`),
+  a `README.md` with licence/source/backlinks, and an entry in `provenance.json`.
+- Local modification record: `provenance.json` (machine-readable) and `PROVENANCE.md`. Keep
+  the per-skill README's "Local changes" line in step.
 
 ## Add a skill
 
-1. Copy the folder in as `skills/<name>/`, licence and attribution intact.
+1. Create the folder as `skills/<name>/` with the StallionNz MIT `LICENSE`.
 2. Add one row to the right `###` table in `README.md` —
    `` | `<name>` | <one-line purpose> | `` — and bump that category's count in the
    heading above the table.
@@ -67,7 +71,10 @@ Rules of thumb:
 4. Write `skills/<name>/README.md`: what it does, when to load it, the install line, and
    the folder contents.
 5. If it starts a new category, add its intro to `INTROS` in `tools/build_index.py`.
-6. Regenerate and check: `python tools/build_index.py`.
+6. Add the MIT licence file, `LICENCES.md` row, `provenance.json` entry and `evals/evals.json`.
+7. Regenerate and check: `python tools/build_index.py` then `make check`.
+
+Or scaffold steps 1–4 and 7 with `python tools/new_skill.py <name> --category <Category> --purpose "..." --trigger "Use when ..."`, then fill in the real procedure.
 
 ## Move, rename or remove a skill
 
@@ -84,14 +91,21 @@ Rules of thumb:
 it. Before committing anything that touches `skills/`, `README.md` or `categories/`:
 
 ```bash
-python tools/build_index.py --check   # categories are in sync (exit 0)
-python tools/build_index.py           # regenerate, prints "N skills across M categories"
-npx skills add StallionNz/stallionnz-skills --list   # discovery still finds every skill
+python tools/build_index.py --check --strict   # categories + catalog in sync, strict contract
+python tools/build_index.py                    # regenerate categories/ and catalog.json
+python tools/validate.py                       # structure, READMEs, licences, evals, links, syntax
+python tools/check_links.py                    # relative Markdown links resolve
+python tools/run_evals.py                      # eval specs + deterministic fixture/script checks
+npx skills add StallionNz/stallionnz-skills --list   # discovery (needs npm/network)
+make check                                     # all offline checks in one command
 ```
 
-`--check` exits 1 and names the stale page; regenerate instead of editing around it. The
-build also fails loudly on a README row with no folder, a folder with no README row, a
-duplicate row, or a category whose heading count disagrees with its rows.
+`--check` exits 1 and names the stale page or catalog; regenerate instead of editing around
+it. The build also fails loudly on a README row with no folder, a folder with no README row,
+a duplicate row, a stale category page, a missing per-skill README or licence file, a
+description without a trigger clause in `--strict`, or a category whose heading count
+disagrees with its rows. `--strict` does not truncate triggers; the full trigger appears on
+the category page.
 
 ## House style
 

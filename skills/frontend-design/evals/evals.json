@@ -1,0 +1,16 @@
+{
+  "skill_name": "frontend-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a landing page for a boutique bookbinding studio. I want it to stand out from generic SaaS templates.",
+      "expected_output": "Establishes a distinctive concrete subject, audience and page job, chooses an intentional typography/colour/layout direction grounded in the craft's real world, avoids templated defaults. Builds with real content.",
+      "expectations": [
+        "Pins subject, audience and single page job",
+        "Chooses an intentional visual direction tied to the subject",
+        "Avoids generic template defaults/decorative filler",
+        "Uses real content rather than lorem ipsum"
+      ]
+    }
+  ]
+}

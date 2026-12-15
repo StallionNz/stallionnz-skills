@@ -1,0 +1,27 @@
+{
+  "skill_name": "diagnosing-bugs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Production intermittently returns 500s on checkout after an upgrade. It only happens under load and I can't reproduce it locally yet.",
+      "expected_output": "Starts by building a tight feedback loop/reproduction (or a recorded replay/harness), redacts secrets, avoids guessing a fix, narrows the regression range using history/bisection as needed. Only fixes after evidence.",
+      "expectations": [
+        "Focuses first on obtaining a tight failure signal",
+        "Proposes concrete loop-building strategies rather than guessing a fix",
+        "Redacts credentials in commands/output",
+        "Uses history/bisection to narrow the change",
+        "Produces a regression test or documented missing seam before closing"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a small unit test failure and just want the strict pre-fix discipline checklist.",
+      "expected_output": "Applies the diagnosis loop or points to systematic-debugging/tdd where appropriate, keeps the process brief for a simple failure, and still avoids fixing without evidence.",
+      "expectations": [
+        "Does not over-engineer a simple failure",
+        "Still establishes cause and a failing regression test before fixing",
+        "Mentions systematic-debugging/tdd as companions when appropriate"
+      ]
+    }
+  ]
+}

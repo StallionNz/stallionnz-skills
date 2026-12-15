@@ -1,32 +1,39 @@
 ---
 name: loop-me
-description: Grill me about specs for the workflows I want to build, within this workspace.
+description: Grill the user about specs for workflows they want to build in this workspace. Use when the user wants to specify a recurring workflow.
 disable-model-invocation: true
 argument-hint: "A workflow to design, or nothing to go find one"
 ---
 
-Run a stateful `/grilling` session whose only output is **workflow** specs. Use the grilling discipline — relentless, a round of questions at a time, a recommended answer attached to each — aimed at the vocabulary and goal below. Create, edit, and delete specs as the grilling resolves things.
+# Loop me
 
-## The loop lens
+Run a stateful **`grilling`** session. The output is workflow specs only.
 
-A **loop** is a recurring pattern in the user's life: their career, their week, their morning, a single repeated activity. Picturing a life as loops within loops reveals how predictable its activities really are — which is what makes them worth **delegating**. Use the lens to find loops worth specifying, and propose ones the user hasn't noticed.
+## Workflow words
 
-A **workflow** is the spec of one loop, made real. You run a workflow on a loop — the loop is its running instantiation. Workflows live in `workflows/*.md` and are the source of truth.
+- **Loop:** a repeated pattern in the user's life or work.
+- **Workflow:** the spec for one loop. One file per workflow in `workflows/*.md`.
+- **Trigger:** what starts a run, such as a new email or a daily time.
+- **Checkpoint:** a step where a human checks or decides something.
+- **Push right:** do as much work as possible before asking the human.
+- **Brief:** a short, clear summary for a checkpoint. Link to the full detail.
 
-## Vocabulary
+## Notes
 
-A shared language, reached for only when a workflow calls for it — never a checklist. **Mandate nothing structural**: a workflow needs no AI, no checkpoint, and no schedule unless the grilling shows it does.
+Keep `NOTES.md` for the user's world: tools, channels and their own words. If it is thin, ask about their world first. Use their words in the specs.
 
-- **Trigger** — what fires each run: an **event** (a new email, a new issue) or a **schedule** (every morning). Event-triggering is usually the more efficient.
-- **Checkpoint** — a human-in-the-loop point where the user is asked to verify or decide. Some workflows have none and run autonomously; some use no AI at all.
-- **Push right** — defer the checkpoint as far as it will go. Do maximal work before involving the human, so they are asked once, late, with everything prepared.
-- **Brief** — what a checkpoint presents: a tight, decision-ready summary — what was produced, why, and a link down to the asset itself — never the raw output. The user reads a brief, not a draft. Speed of review is imperative.
+## Steps
 
-## Definition of done
+1. Pick a loop worth specifying, or ask the user to choose one.
+2. Run grilling rounds. Ask the current questions with a suggested answer. Wait for answers.
+3. After each round, write or update the workflow spec in `workflows/*.md`.
+4. Record shared terms in `NOTES.md`.
+5. Finish when an implementer could build the workflow without asking a question.
+6. Ask the user to confirm the spec.
 
-A workflow spec is done when an implementer agent could build it without asking a single question. Grill until then; nothing is done while a question remains.
+## Guardrails
 
-## The workspace
-
-- `workflows/*.md` — one spec per workflow.
-- `NOTES.md` — raw notes on the user's world: the tools they use, the channels they process, and their own terminology for both. When it is empty or thin, interview them about their world before specifying anything. Sharpen fuzzy terms into canonical ones as they surface, and record them here.
+- Specs only. Do not implement or schedule the workflow, and do not change code.
+- Confirm before deleting a spec or overwriting big notes.
+- Ask for facts about the user's world. Do not invent them.
+- For a general plan in a repo, use `grill-with-docs`. Outside a repo, use `grill-me`.

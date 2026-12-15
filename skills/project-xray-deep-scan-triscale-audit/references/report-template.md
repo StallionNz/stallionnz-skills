@@ -229,7 +229,7 @@ finding it believes is wrong or over-rated. The disagreements are the point.
 
 ### 8.4 Ranked best options
 
-Ranked by impact ÷ (effort × risk), then by confidence. This is the actionable output
+Ranked by impact ÷ (effort × risk), then by confidence. This is the what to do next
 of the whole scan.
 
 | Rank | Option | Tag | Impact | Effort | Risk | Confidence | Depends on |
@@ -267,7 +267,7 @@ for the mapping rules and the exact command form.
 | Coverage numbers | `python {{SKILL_DIR}}/scripts/xray_sweep.py --root . --out _xray_scan` |
 | {{CLAIM}} | `{{COMMAND}}` |
 
-**Scan limits and honest caveats:** {{LIMITS}}
+**Scan limits and honest limits:** {{LIMITS}}
 
 <!--
 State what this scan could not see: runtime behaviour, hardware paths, third-party

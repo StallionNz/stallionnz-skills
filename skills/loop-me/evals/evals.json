@@ -1,0 +1,16 @@
+{
+  "skill_name": "loop-me",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want a workflow for processing my weekly inbox. Help me specify it.",
+      "expected_output": "Grills the user about the loop and workflow, keeps workflow specs in workflows/*.md and notes in NOTES.md, records canonical vocabulary. Does not implement or schedule anything.",
+      "expectations": [
+        "Creates/edits only workflow spec and notes files",
+        "Runs rounds of grilling questions with recommendations",
+        "Defines trigger/checkpoints/briefs when they apply, without mandating structure",
+        "Confirms before deleting specs or acting on them"
+      ]
+    }
+  ]
+}

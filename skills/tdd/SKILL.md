@@ -1,38 +1,37 @@
 ---
 name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+description: Build features and fix bugs test-first using the red-green loop. Use when the user asks for TDD, a failing test first, or integration tests.
 ---
 
-# Test-Driven Development
+# Test-driven development
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle — consult them before and during the loop, not after.
+TDD is a loop: write a failing test, then write the smallest code to pass it. Repeat.
 
-When exploring the codebase, read `CONTEXT.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+## What makes a good test
 
-## What a good test is
+- Test behaviour through a public interface, not private details.
+- It should read like a rule: "user can checkout with a valid cart".
+- It should survive refactoring. If a refactor breaks the test without changing behaviour, the test is too tied to details.
+- Expected values must come from a separate source: a known value, a worked example, or the spec. Do not compute the expected value the same way as the code.
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification — "user can checkout with valid cart" tells you exactly what capability exists — and survives refactors because it doesn't care about internal structure.
+## Where to test
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+- Agree on the test seams with the user before writing tests.
+- Test at public boundaries, not internal helpers.
+- When the module shape is unclear, use the `codebase-design` skill for words like interface, depth and seam.
 
-## Seams — where tests go
+## The loop
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+1. Pick one seam and one behaviour.
+2. Write one failing test. Run it and see it fail for the right reason.
+3. Write the smallest code to pass it. Run the test.
+4. Repeat with the next behaviour.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything — agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+## Avoid
 
-Ask: "What's the public interface, and which seams should we test?"
+- **Too close to code:** mocks internal helpers, tests private methods or checks the database instead of the public result.
+- **Tautological tests:** assert a value computed in the same way as the code, or snapshots made by copying the output.
+- **Horizontal slices:** writing all tests first, then all code. Work in thin vertical slices instead: test -> code -> repeat.
+- **Refactoring inside the loop.** Refactoring belongs in review with `code-review`, not in the red-green cycle.
 
-When the shape of that interface is itself in question — how deep the module is, where the seam belongs, what the interface should expose — use the `/codebase-design` skill for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
-
-## Anti-patterns
-
-- **Implementation-coupled** — mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
-- **Tautological** — the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth — a known-good literal, a worked example, the spec.
-- **Horizontal slicing** — writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead — one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
-
-## Rules of the loop
-
-- **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
-- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+See [tests.md](tests.md) and [mocking.md](mocking.md).

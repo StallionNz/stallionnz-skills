@@ -1,0 +1,15 @@
+{
+  "skill_name": "python-code-style",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review our new users.py for Python style, naming and docstring standards, and configure linting if needed.",
+      "expected_output": "Applies PEP 8/type hint/naming/docstring guidance, suggests concrete linter/formatter config appropriate to the existing project, and avoids editorial style-only rewrites where a tool enforces them.",
+      "expectations": [
+        "Gives concrete style/naming/docstring feedback",
+        "Suggests tooling config rather than hand-enforcing every rule",
+        "Preserves existing project conventions"
+      ]
+    }
+  ]
+}

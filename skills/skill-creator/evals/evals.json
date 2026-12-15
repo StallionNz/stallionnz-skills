@@ -1,0 +1,27 @@
+{
+  "skill_name": "skill-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to turn our team's release checklist into a skill and measure whether it triggers correctly.",
+      "expected_output": "Captures intent/output format, drafts a concise SKILL.md with a clear trigger description, creates realistic should-trigger and should-not-trigger eval queries. Explains how to run/review evals. Uses stdlib validation rather than assuming PyYAML.",
+      "expectations": [
+        "Clarifies intent, trigger phrases and output format first",
+        "Drafts skill with frontmatter name/description and concise procedure",
+        "Creates realistic eval queries including near-miss negatives",
+        "Uses portable validation/eval scripts and mentions host limits"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Improve our existing skill 'release-checklist' — it never gets chosen by the model.",
+      "expected_output": "Diagnoses the description/trigger phrasing, proposes concrete before/after description changes, checks length limits and angle-bracket rule, and creates or updates eval queries before claiming improvement.",
+      "expectations": [
+        "Focuses on description/trigger clarity with before/after",
+        "Respects description constraints (single line, <=1024 chars, no angle brackets)",
+        "Uses eval queries to verify triggering rather than guessing",
+        "Does not overwrite licence or host-specific assumptions"
+      ]
+    }
+  ]
+}

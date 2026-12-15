@@ -1,0 +1,27 @@
+{
+  "skill_name": "ask-stallionnz",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a fuzzy feature idea in a repo and I want to sharpen it before building. I'm not sure whether to start with grilling, a spec, or tickets.",
+      "expected_output": "Routes to grill-with-docs first (stateful repo interview), explains the path to to-spec then to-tickets then implement/tdd/code-review. Does not invent skills that are not in the repo.",
+      "expectations": [
+        "Recommends grill-with-docs for a fuzzy idea inside a repo",
+        "Mentions kill/detour only via prototype or handoff note where relevant",
+        "Does not reference a non-existent /handoff skill",
+        "Shows the later path through to-spec, to-tickets and implement"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I inherited a repo I've never seen and need to know what is broken, what is mediocre and what to build next across the whole project.",
+      "expected_output": "Routes to project-xray-deep-scan-triscale-audit (or universal-audit-review repo mode), mentions the dated SCAN_REPORT output, and notes improvement-advisor for priorities.",
+      "expectations": [
+        "Selects a whole-project audit skill rather than a diff-only code-review",
+        "Names SCAN_REPORT_<PROJECT>_<YYYYMMDD>.md for project-xray",
+        "Mentions universal-audit-review repo mode as an alternative",
+        "Mentions improvement-advisor for prioritised recommendations"
+      ]
+    }
+  ]
+}

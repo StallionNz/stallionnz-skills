@@ -1,0 +1,16 @@
+{
+  "skill_name": "wayfinder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This migration to a plugin architecture is too big for one session. Map it out and resolve the unknowns first.",
+      "expected_output": "Creates a shared map of decision tickets on the issue tracker, resolves them one at a time producing decisions not deliverables. Hands off to to-spec when clear.",
+      "expectations": [
+        "Creates map/decision tickets rather than implementation tasks",
+        "Resolves one decision at a time with linked evidence",
+        "Records resolved decisions on the map",
+        "Hands off to to-spec instead of implementing"
+      ]
+    }
+  ]
+}

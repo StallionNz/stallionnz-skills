@@ -1,0 +1,26 @@
+{
+  "skill_name": "to-spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn our conversation about adding team workspaces into a spec and publish it to the tracker.",
+      "expected_output": "Synthesises only what was discussed without re-interviewing, produces a structured spec with problem, requirements, acceptance criteria and non-goals, publishes it using the configured tracker conventions. Calls out gaps as open questions rather than inventing decisions.",
+      "expectations": [
+        "Does not turn the synthesis into a new interview",
+        "Separates stated decisions from open gaps",
+        "Uses configured issue-tracker conventions",
+        "Produces actionable acceptance criteria"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We've barely talked about this feature. Create the spec anyway.",
+      "expected_output": "Recognises there is not enough discussed material, states what is missing. Either asks for the missing context or uses grill-with-docs/grilling first instead of fabricating a spec.",
+      "expectations": [
+        "Does not fabricate requirements/decisions",
+        "Recommends grilling if material is insufficient",
+        "Lists the minimum missing information"
+      ]
+    }
+  ]
+}

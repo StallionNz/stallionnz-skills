@@ -1,0 +1,16 @@
+{
+  "skill_name": "to-questionnaire",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I can't answer how the vendor handles data retention or SSO; write a questionnaire for their security team.",
+      "expected_output": "Interviews the user briefly about recipient/purpose/gaps, then produces a clear questionnaire with specific, answerable questions and what answers are needed for the decision.",
+      "expectations": [
+        "Clarifies recipient and needed decision first",
+        "Writes specific actionable questions, not vague requests",
+        "Groups/organises questions logically",
+        "Does not invent vendor answers"
+      ]
+    }
+  ]
+}

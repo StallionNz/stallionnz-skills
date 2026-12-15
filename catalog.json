@@ -1,0 +1,1432 @@
+{
+  "schema": "stallionnz-skills/catalog/1",
+  "generated_by": "tools/build_index.py",
+  "skill_count": 53,
+  "category_count": 9,
+  "skills": [
+    {
+      "name": "ai",
+      "category": "Research and platform",
+      "category_slug": "research-and-platform",
+      "purpose": "Build AI-powered features — chatbots, assistants, text generation, image generation — against whichever provider the project already uses or the user names.",
+      "description": "Build AI features such as chat, summaries, text generation and image generation. Use when the user wants to add an AI feature to a project.",
+      "trigger": "Use when the user wants to add an AI feature to a project.",
+      "path": "skills/ai",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "android-cli",
+      "category": "Research and platform",
+      "category_slug": "research-and-platform",
+      "purpose": "Install and drive the `android` CLI: create projects, install and launch APKs, manage AVDs, screenshots, UI inspection, SDK components.",
+      "description": "Install and drive the `android` CLI to create apps, run APKs, manage emulators, take screenshots, inspect UI and manage SDK packages. Use when the user wants to work with Android apps or emulators from the command line.",
+      "trigger": "Use when the user wants to work with Android apps or emulators from the command line.",
+      "path": "skills/android-cli",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/cli-help.md"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "anti-ui-slop",
+      "category": "Design and UI",
+      "category_slug": "design-and-ui",
+      "purpose": "Stop agents shipping generic UI: UIZZE's library of real web/iOS screens, a design contract, required states and a hard finish gate.",
+      "description": "Stop generic template UI. Define a clear design contract, cover required states and pass a finish gate. Use for web or iOS UI design, redesign, critique and pre-ship review.",
+      "trigger": "Use for web or iOS UI design, redesign, critique and pre-ship review.",
+      "path": "skills/anti-ui-slop",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "ask-stallionnz",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Router skill: asks which skill or flow fits the situation, across this repo.",
+      "description": "Route a request to the right skill in this collection. Use when you know the job but not which skill or flow should handle it.",
+      "trigger": "Use when you know the job but not which skill or flow should handle it.",
+      "path": "skills/ask-stallionnz",
+      "files": [
+        "LICENSE",
+        "PHASE-BOUNDARIES.md",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "code-review",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Review changes since a fixed point on two axes — Standards (repo conventions) and Spec (matches the originating issue) — in parallel sub-agents, reported side by side.",
+      "description": "Review a change from a fixed point on two axes: code standards and the original spec. Use when the user wants a branch, PR or working change reviewed.",
+      "trigger": "Use when the user wants a branch, PR or working change reviewed.",
+      "path": "skills/code-review",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "codebase-design",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Vocabulary for designing deep modules: interfaces, seams, testability, AI-navigability.",
+      "description": "Think and talk about deep module design: small interfaces, hidden internals, clear seams and easy tests. Use when designing or reshaping module boundaries and interfaces.",
+      "trigger": "Use when designing or reshaping module boundaries and interfaces.",
+      "path": "skills/codebase-design",
+      "files": [
+        "DEEPENING.md",
+        "DESIGN-IT-TWICE.md",
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "diagnosing-bugs",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Diagnosis loop for hard bugs and performance regressions.",
+      "description": "Diagnose hard bugs and slow code with a tight reproduction loop. Use when the user reports something broken, failing, flaky or slow.",
+      "trigger": "Use when the user reports something broken, failing, flaky or slow.",
+      "path": "skills/diagnosing-bugs",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json",
+        "scripts/hitl-loop.template.sh"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "dj-archive-track",
+      "category": "DJ tracks",
+      "category_slug": "dj-tracks",
+      "purpose": "Verify, finish and archive a completed track.",
+      "description": "Finish and archive a completed DJ track. Use when the user asks to archive, complete, finish or close a DJ track.",
+      "trigger": "Use when the user asks to archive, complete, finish or close a DJ track.",
+      "path": "skills/dj-archive-track",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "scripts/archive_track.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "dj-new-track",
+      "category": "DJ tracks",
+      "category_slug": "dj-tracks",
+      "purpose": "Scaffold a new feature, refactor, bugfix or architecture track with `spec.md` and `plan.md`.",
+      "description": "Create a new DJ track for a feature, refactor, bugfix, performance or architecture change. Use when the user wants to create, start or scaffold a DJ track.",
+      "trigger": "Use when the user wants to create, start or scaffold a DJ track.",
+      "path": "skills/dj-new-track",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "assets/templates/metadata.json.template",
+        "assets/templates/plan.md.template",
+        "assets/templates/spec.md.template",
+        "evals/evals.json",
+        "scripts/scaffold_track.py",
+        "scripts/verify_track.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "dj-setup",
+      "category": "DJ tracks",
+      "category_slug": "dj-tracks",
+      "purpose": "Bootstrap the DJ spec-driven framework in a repo: `product.md`, tech-stack, workflow, tool rules, `tracks.md`.",
+      "description": "Set up the DJ spec-driven framework in a repository. Use when the user wants to init, bootstrap or set up DJ, or wants `dj/` files created.",
+      "trigger": "Use when the user wants to init, bootstrap or set up DJ, or wants `dj/` files created.",
+      "path": "skills/dj-setup",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "assets/templates/product-guidelines.md.template",
+        "assets/templates/product.md.template",
+        "assets/templates/tech-stack.md.template",
+        "assets/templates/tool_use_rules.md.template",
+        "assets/templates/tracks.md.template",
+        "assets/templates/workflow.md.template",
+        "evals/evals.json",
+        "scripts/init_dj.py",
+        "scripts/verify_dj.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "domain-modeling",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Pin down domain terminology and a ubiquitous language, record architectural decisions, keep the model current.",
+      "description": "Keep the project's domain language clear and record important decisions. Use when terms are vague or overloaded, an architecture decision needs recording, or the domain docs have drifted.",
+      "trigger": "Use when terms are vague or overloaded, an architecture decision needs recording, or the domain docs have drifted.",
+      "path": "skills/domain-modeling",
+      "files": [
+        "ADR-FORMAT.md",
+        "CONTEXT-FORMAT.md",
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "emil-design-eng",
+      "category": "Design and UI",
+      "category_slug": "design-and-ui",
+      "purpose": "Emil Kowalski's philosophy on UI polish, component design, animation decisions and the invisible details that make software feel good.",
+      "description": "Review and improve UI polish, motion, components and small interaction details. Use when designing, building or reviewing UI and you want high-craft interaction details.",
+      "trigger": "Use when designing, building or reviewing UI and you want high-craft interaction details.",
+      "path": "skills/emil-design-eng",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "frontend-design",
+      "category": "Design and UI",
+      "category_slug": "design-and-ui",
+      "purpose": "Distinctive, intentional visual design direction — typography and choices that don't read as templated defaults.",
+      "description": "Set a clear, distinctive visual direction for new or reshaped UI. Use when building new UI or reshaping an interface and you want intentional design instead of default templates.",
+      "trigger": "Use when building new UI or reshaping an interface and you want intentional design instead of default templates.",
+      "path": "skills/frontend-design",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "grill-me",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "A relentless interview to sharpen a plan or design.",
+      "description": "Run a short, relentless interview to sharpen a plan or design. Use when you want your plan stress-tested and you are not working in a repo.",
+      "trigger": "Use when you want your plan stress-tested and you are not working in a repo.",
+      "path": "skills/grill-me",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "grill-with-docs",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "The same interview, but it writes ADRs and a glossary as it goes.",
+      "description": "Interview the user to sharpen a plan or design and write ADRs and glossary terms as you go. Use when you want a plan stress-tested in a repo and want the decisions written down.",
+      "trigger": "Use when you want a plan stress-tested in a repo and want the decisions written down.",
+      "path": "skills/grill-with-docs",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "grilling",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Stress-test a plan, decision or idea by being grilled about it relentlessly.",
+      "description": "Stress-test a plan, decision or idea with a focused interview. Use when the user wants to be grilled about their thinking.",
+      "trigger": "Use when the user wants to be grilled about their thinking.",
+      "path": "skills/grilling",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "implement",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Implement a piece of work from a spec or a set of tickets.",
+      "description": "Implement work from a spec or tickets. Use when you have a spec or tickets to implement.",
+      "trigger": "Use when you have a spec or tickets to implement.",
+      "path": "skills/implement",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Scan for deepening opportunities, present them as a visual HTML report, then grill through the one I pick.",
+      "description": "Find ways to make modules deeper and easier to test and navigate, present an HTML report, then design the chosen idea with the user. Use when you want to find architecture improvements in a codebase.",
+      "trigger": "Use when you want to find architecture improvements in a codebase.",
+      "path": "skills/improve-codebase-architecture",
+      "files": [
+        "HTML-REPORT.md",
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "improvement-advisor",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Prioritised, evidence-backed recommendations: fixes to existing code, features worth building, features that have outgrown their design.",
+      "description": "Give clear, evidence-backed advice on what to improve or build next in a project. Use when the user asks what to improve, add, rewrite or make better, even without using those words.",
+      "trigger": "Use when the user asks what to improve, add, rewrite or make better, even without using those words.",
+      "path": "skills/improvement-advisor",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "assets/recommendation-template.md",
+        "evals/evals.json",
+        "references/analysis-playbook.md",
+        "references/prioritization.md",
+        "references/report-format.md",
+        "scripts/check_citations.py",
+        "scripts/repo_survey.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "living-docs-check",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Keeps living project docs (README, PLAN, FEATURES, BACKLOG/IMPROVEMENTS) honest — status markers, versions, test counts, roadmap coverage and cross-references verified against code and build files, with a pre-commit gate. Written for this org.",
+      "description": "Build and run a checker that keeps project docs honest against the code. Use when docs, plans or feature lists go stale, or when asked for a doc check or linter.",
+      "trigger": "Use when docs, plans or feature lists go stale, or when asked for a doc check or linter.",
+      "path": "skills/living-docs-check",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "evals/fixtures/drift/BACKLOG.md",
+        "evals/fixtures/drift/FEATURES.md",
+        "evals/fixtures/drift/PLAN.md",
+        "evals/fixtures/drift/README.md",
+        "evals/fixtures/drift/app/build.gradle",
+        "evals/fixtures/drift/build.gradle",
+        "evals/fixtures/drift/docs_check.json",
+        "evals/fixtures/drift/gradle/wrapper/gradle-wrapper.properties",
+        "references/checks.md",
+        "references/config.md",
+        "scripts/check_docs.py",
+        "scripts/git-hooks/pre-commit",
+        "scripts/install_git_hooks.sh"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "loop-me",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Grill me about the specs for the workflows I want to build, inside this workspace.",
+      "description": "Grill the user about specs for workflows they want to build in this workspace. Use when the user wants to specify a recurring workflow.",
+      "trigger": "Use when the user wants to specify a recurring workflow.",
+      "path": "skills/loop-me",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "migrate-to-shoehorn",
+      "category": "TypeScript, tooling and git",
+      "category_slug": "typescript-tooling-and-git",
+      "purpose": "Replace `as` type assertions in tests with `@total-typescript/shoehorn` and partial test data.",
+      "description": "Replace `as` type casts in tests with `@total-typescript/shoehorn` partial test data. Use when the user mentions shoehorn or wants to remove `as` casts from tests.",
+      "trigger": "Use when the user mentions shoehorn or wants to remove `as` casts from tests.",
+      "path": "skills/migrate-to-shoehorn",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "monolith-split",
+      "category": "Python",
+      "category_slug": "python",
+      "purpose": "Split an oversized single-file Python module into cohesive mixin modules without breaking imports, tests or behaviour.",
+      "description": "Split an oversized single-file Python module into smaller mixin modules without breaking imports or tests. Use when a Python file has grown too big and the user wants it split safely.",
+      "trigger": "Use when a Python file has grown too big and the user wants it split safely.",
+      "path": "skills/monolith-split",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "evals/files/README.md",
+        "evals/files/monolith/app.py",
+        "evals/files/monolith/constants.py",
+        "evals/files/monolith/tests/conftest.py",
+        "evals/files/monolith/tests/test_behavior.py",
+        "evals/files/monolith/tests/test_patches.py",
+        "evals/files/monolith/tests/test_source_content.py",
+        "evals/files/monolith2/app.py",
+        "evals/files/monolith2/constants.py",
+        "evals/files/monolith2/tests/conftest.py",
+        "evals/files/monolith2/tests/test_behavior.py",
+        "evals/files/monolith2/tests/test_integrations.py",
+        "evals/files/monolith2/tests/test_patches.py",
+        "evals/files/monolith2/tests/test_source_content.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "project-xray-deep-scan-triscale-audit",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Whole-project audit at three scales — macro tree, micro file, pico character — then critiqued three times into a DJ-ready `SCAN_REPORT_<PROJECT>_<YYYYMMDD>.md`.",
+      "description": "Run a full project audit at three scales, critique it three times and write a dated SCAN_REPORT file. Use when the user wants a whole-project scan, deep review or list of what to fix and build next.",
+      "trigger": "Use when the user wants a whole-project scan, deep review or list of what to fix and build next.",
+      "path": "skills/project-xray-deep-scan-triscale-audit",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/dj-bridge.md",
+        "references/personas.md",
+        "references/report-template.md",
+        "references/scan-taxonomy.md",
+        "scripts/check_report_citations.py",
+        "scripts/xray_sweep.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "prototype",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Build a throwaway prototype to answer a design question — whether a state model feels right, or what a UI should look like.",
+      "description": "Build a small throwaway program to answer one design question. Use when the user wants to test a state model, logic or UI direction before building it properly.",
+      "trigger": "Use when the user wants to test a state model, logic or UI direction before building it properly.",
+      "path": "skills/prototype",
+      "files": [
+        "LICENSE",
+        "LOGIC.md",
+        "README.md",
+        "SKILL.md",
+        "UI.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "python-code-style",
+      "category": "Python",
+      "category_slug": "python",
+      "purpose": "Style, linting, formatting, naming conventions and docstring/documentation standards.",
+      "description": "Follow Python style, naming, typing, linting, formatting and docstring standards. Use when writing or reviewing Python code, configuring linters or setting docstring rules.",
+      "trigger": "Use when writing or reviewing Python code, configuring linters or setting docstring rules.",
+      "path": "skills/python-code-style",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "python-error-handling",
+      "category": "Python",
+      "category_slug": "python",
+      "purpose": "Input validation, exception hierarchies, partial-failure and batch-failure handling.",
+      "description": "Handle Python errors well: validate input, use clear exception types, and handle partial batch failures. Use when designing validation, exception rules or APIs that handle errors well.",
+      "trigger": "Use when designing validation, exception rules or APIs that handle errors well.",
+      "path": "skills/python-error-handling",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/details.md"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "python-performance-optimization",
+      "category": "Python",
+      "category_slug": "python",
+      "purpose": "Profile and optimise with cProfile and memory profilers; find real bottlenecks.",
+      "description": "Profile and speed up Python code with cProfile and memory tools. Use when the user says Python code is slow or wants performance improvements.",
+      "trigger": "Use when the user says Python code is slow or wants performance improvements.",
+      "path": "skills/python-performance-optimization",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/advanced-patterns.md",
+        "references/details.md"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "python-project-structure",
+      "category": "Python",
+      "category_slug": "python",
+      "purpose": "Project organisation, module architecture, public API design with `__all__`, directory layout.",
+      "description": "Organise Python projects: folder layout, module boundaries, public API and directory structure. Use when setting up a new Python project or cleaning up module layout.",
+      "trigger": "Use when setting up a new Python project or cleaning up module layout.",
+      "path": "skills/python-project-structure",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "python-testing-patterns",
+      "category": "Python",
+      "category_slug": "python",
+      "purpose": "pytest, fixtures, mocking, TDD.",
+      "description": "Write and organise Python tests with pytest, fixtures, mocks and TDD. Use when writing Python tests, setting up a test suite or improving test quality.",
+      "trigger": "Use when writing Python tests, setting up a test suite or improving test quality.",
+      "path": "skills/python-testing-patterns",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/advanced-patterns.md",
+        "references/details.md"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "research",
+      "category": "Research and platform",
+      "category_slug": "research-and-platform",
+      "purpose": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo.",
+      "description": "Research a question from primary sources and save a cited Markdown note in the repo. Use when the user wants a topic researched, docs or API facts checked, or reading work delegated.",
+      "trigger": "Use when the user wants a topic researched, docs or API facts checked, or reading work delegated.",
+      "path": "skills/research",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "resolving-merge-conflicts",
+      "category": "TypeScript, tooling and git",
+      "category_slug": "typescript-tooling-and-git",
+      "purpose": "Work through an in-progress merge or rebase conflict.",
+      "description": "Resolve a merge or rebase conflict safely. Use when a git merge or rebase is paused with conflicts.",
+      "trigger": "Use when a git merge or rebase is paused with conflicts.",
+      "path": "skills/resolving-merge-conflicts",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "resume-or-advance",
+      "category": "Session continuity",
+      "category_slug": "session-continuity",
+      "purpose": "Resume the previous prompt from verified state after a drop, cutoff or failed tool call — or continue with the next job when the last one finished healthy.",
+      "description": "Continue after a dropped turn or failed tool call, or move to the next job if the last one finished cleanly. Use when a session was cut off and the user says continue or resume.",
+      "trigger": "Use when a session was cut off and the user says continue or resume.",
+      "path": "skills/resume-or-advance",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "scaffold-exercises",
+      "category": "TypeScript, tooling and git",
+      "category_slug": "typescript-tooling-and-git",
+      "purpose": "Exercise directory structures — sections, problems, solutions, explainers — that pass linting.",
+      "description": "Create course exercise folders with sections, problems, solutions and explainers. Use when the user wants to scaffold exercises or set up a course section.",
+      "trigger": "Use when the user wants to scaffold exercises or set up a course section.",
+      "path": "skills/scaffold-exercises",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "setup-pre-commit",
+      "category": "TypeScript, tooling and git",
+      "category_slug": "typescript-tooling-and-git",
+      "purpose": "Husky plus lint-staged (Prettier), type checking and tests on every commit.",
+      "description": "Set up Husky, lint-staged, Prettier, type checks and tests to run before each commit. Use when the user wants pre-commit hooks or commit-time checks.",
+      "trigger": "Use when the user wants pre-commit hooks or commit-time checks.",
+      "path": "skills/setup-pre-commit",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "setup-stallionnz-skills",
+      "category": "TypeScript, tooling and git",
+      "category_slug": "typescript-tooling-and-git",
+      "purpose": "One-time setup for the engineering skills: issue tracker, triage label vocabulary, domain doc layout.",
+      "description": "Set up a repo for the engineering skills: issue tracker, triage labels and domain docs. Use when configuring a repo for these skills for the first time.",
+      "trigger": "Use when configuring a repo for these skills for the first time.",
+      "path": "skills/setup-stallionnz-skills",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "domain.md",
+        "evals/evals.json",
+        "issue-tracker-github.md",
+        "issue-tracker-gitlab.md",
+        "issue-tracker-local.md",
+        "triage-labels.md"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "setup-ts-deep-modules",
+      "category": "TypeScript, tooling and git",
+      "category_slug": "typescript-tooling-and-git",
+      "purpose": "Wire dependency-cruiser so each TS package is a deep module — implementation hidden in subfolders, reachable only through entry points.",
+      "description": "Use dependency-cruiser to keep TypeScript packages as deep modules with entry-point-only imports. Use when a TS repo needs module boundary rules.",
+      "trigger": "Use when a TS repo needs module boundary rules.",
+      "path": "skills/setup-ts-deep-modules",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "dependency-cruiser.config.cjs",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "skill-creator",
+      "category": "Skill authoring and writing",
+      "category_slug": "skill-authoring-and-writing",
+      "purpose": "Create new skills, improve existing ones, and measure them with evals and variance analysis.",
+      "description": "Create new skills, improve existing ones and test them with evals. Use when the user wants to build, edit or measure a skill.",
+      "trigger": "Use when the user wants to build, edit or measure a skill.",
+      "path": "skills/skill-creator",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/analyzer.md",
+        "agents/comparator.md",
+        "agents/grader.md",
+        "assets/eval_review.html",
+        "eval-viewer/generate_review.py",
+        "eval-viewer/viewer.html",
+        "evals/evals.json",
+        "references/schemas.md",
+        "scripts/__init__.py",
+        "scripts/aggregate_benchmark.py",
+        "scripts/generate_report.py",
+        "scripts/improve_description.py",
+        "scripts/package_skill.py",
+        "scripts/quick_validate.py",
+        "scripts/run_eval.py",
+        "scripts/run_loop.py",
+        "scripts/utils.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "systematic-debugging",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Discipline to follow before proposing any fix for a bug, test failure or unexpected behaviour.",
+      "description": "Follow a strict process before proposing any fix for a bug, failing test or odd behaviour. Use whenever something is broken and you are about to suggest a fix.",
+      "trigger": "Use whenever something is broken and you are about to suggest a fix.",
+      "path": "skills/systematic-debugging",
+      "files": [
+        "CREATION-LOG.md",
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "condition-based-waiting-example.ts",
+        "condition-based-waiting.md",
+        "defense-in-depth.md",
+        "evals/evals.json",
+        "find-polluter.sh",
+        "root-cause-tracing.md",
+        "test-academic.md",
+        "test-pressure-1.md",
+        "test-pressure-2.md",
+        "test-pressure-3.md"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "tdd",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Test-driven development — build features and fix bugs test-first, red-green-refactor, integration tests.",
+      "description": "Build features and fix bugs test-first using the red-green loop. Use when the user asks for TDD, a failing test first, or integration tests.",
+      "trigger": "Use when the user asks for TDD, a failing test first, or integration tests.",
+      "path": "skills/tdd",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json",
+        "mocking.md",
+        "tests.md"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "teach",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Teach a skill or concept, within this workspace, rather than doing the work for me.",
+      "description": "Teach the user a skill or concept in this workspace instead of doing the work for them. Use when the user says they want to learn something.",
+      "trigger": "Use when the user says they want to learn something.",
+      "path": "skills/teach",
+      "files": [
+        "GLOSSARY-FORMAT.md",
+        "LEARNING-RECORD-FORMAT.md",
+        "LICENSE",
+        "MISSION-FORMAT.md",
+        "README.md",
+        "RESOURCES-FORMAT.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "to-questionnaire",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Turn a decision I can't fully answer into a questionnaire for someone else to fill in.",
+      "description": "Turn a decision you cannot answer into a clear questionnaire for someone else. Use when the needed answers live with another person or team.",
+      "trigger": "Use when the needed answers live with another person or team.",
+      "path": "skills/to-questionnaire",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "to-spec",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Turn the current conversation into a spec and publish it to the project issue tracker — no interview, just synthesis of what was already discussed.",
+      "description": "Turn the current conversation into a project spec without a new interview. Use when the user wants the discussion written up as a spec.",
+      "trigger": "Use when the user wants the discussion written up as a spec.",
+      "path": "skills/to-spec",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "to-tickets",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Break a plan, spec or conversation into tracer-bullet tickets, each declaring its blocking edges, published to the tracker.",
+      "description": "Break a spec, plan or conversation into small tracer-bullet tickets with blocking edges. Use when the user wants a spec split into implementable tickets.",
+      "trigger": "Use when the user wants a spec split into implementable tickets.",
+      "path": "skills/to-tickets",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "triage",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, write agent-ready briefs.",
+      "description": "Sort incoming issues and external PRs into clear roles and agent-ready briefs. Use when issues or PRs arrive and need checking, labelling and scoping.",
+      "trigger": "Use when issues or PRs arrive and need checking, labelling and scoping.",
+      "path": "skills/triage",
+      "files": [
+        "AGENT-BRIEF.md",
+        "LICENSE",
+        "OUT-OF-SCOPE.md",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "universal-audit-review",
+      "category": "Review, testing and debugging",
+      "category_slug": "review-testing-and-debugging",
+      "purpose": "Evidence-backed, severity-ranked findings with an explicit coverage statement for a diff, branch, repo, security boundary, spec, API, migration, performance path or UI. Merges OWASP secure-code review, Google eng-practices and OpenSSF Scorecard practice.",
+      "description": "Audit or review a diff, branch, repo, security boundary, spec, API, performance path or UI with evidence and clear findings. Use when asked to review, audit, check or run a pre-ship gate.",
+      "trigger": "Use when asked to review, audit, check or run a pre-ship gate.",
+      "path": "skills/universal-audit-review",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/checklists.md",
+        "references/finding-standard.md",
+        "references/modes.md",
+        "references/reception.md",
+        "references/report-format.md",
+        "references/security-pipeline.md",
+        "references/sources.md",
+        "scripts/audit_sweep.py",
+        "scripts/check_citations.py"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": false,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "wait-what",
+      "category": "Session continuity",
+      "category_slug": "session-continuity",
+      "purpose": "\"Stop — that last message didn't land, re-pitch it.\"",
+      "description": "Re-explain the last message when it did not land. Use when the user says they do not understand or asks you to say it again.",
+      "trigger": "Use when the user says they do not understand or asks you to say it again.",
+      "path": "skills/wait-what",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "wayfinder",
+      "category": "Docs, specs and planning",
+      "category_slug": "docs-specs-and-planning",
+      "purpose": "Plan a chunk of work too big for one agent session as a shared map of decision tickets, then resolve them one at a time until the path is clear.",
+      "description": "Map work that is too big for one session as decision tickets and resolve them one at a time. Use when a project or large feature is too big and the path is not clear yet.",
+      "trigger": "Use when a project or large feature is too big and the path is not clear yet.",
+      "path": "skills/wayfinder",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "wizard",
+      "category": "Research and platform",
+      "category_slug": "research-and-platform",
+      "purpose": "Generate an interactive bash wizard that walks a human through steps only they can perform — credentials, dashboards, one-off migrations.",
+      "description": "Generate an interactive bash wizard for steps only a human can do, such as accounts, API keys, dashboards and one-off migrations. Use when a task needs human-only steps.",
+      "trigger": "Use when a task needs human-only steps.",
+      "path": "skills/wizard",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json",
+        "template.sh"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "writing-beats",
+      "category": "Skill authoring and writing",
+      "category_slug": "skill-authoring-and-writing",
+      "purpose": "Assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+      "description": "Turn raw notes into a clear sequence of beats, grounding each term before it is used. Use when you have raw material and want a story structure.",
+      "trigger": "Use when you have raw material and want a story structure.",
+      "path": "skills/writing-beats",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "writing-for-agents",
+      "category": "Skill authoring and writing",
+      "category_slug": "skill-authoring-and-writing",
+      "purpose": "Writing documents for agents — skills, `AGENTS.md`, `CLAUDE.md`.",
+      "description": "Write clear docs for agents to read, such as skills, AGENTS.md and CLAUDE.md. Use when creating or editing docs that guide coding agents.",
+      "trigger": "Use when creating or editing docs that guide coding agents.",
+      "path": "skills/writing-for-agents",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL-MECHANICS.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": false
+    },
+    {
+      "name": "writing-fragments",
+      "category": "Skill authoring and writing",
+      "category_slug": "skill-authoring-and-writing",
+      "purpose": "Mine raw fragments with no structure yet — the explore phase.",
+      "description": "Explore raw notes and fragments before you have a structure. Use when you are starting to write and only have scattered material.",
+      "trigger": "Use when you are starting to write and only have scattered material.",
+      "path": "skills/writing-fragments",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    },
+    {
+      "name": "writing-shape",
+      "category": "Skill authoring and writing",
+      "category_slug": "skill-authoring-and-writing",
+      "purpose": "Shape raw material into an article, paragraph by paragraph — the exploit phase.",
+      "description": "Shape notes and beats into an article, one paragraph at a time. Use when you have the material and structure and need to write the piece.",
+      "trigger": "Use when you have the material and structure and need to write the piece.",
+      "path": "skills/writing-shape",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "evals/evals.json"
+      ],
+      "licence": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "source": "in-house (StallionNz)",
+        "copyright": "Copyright (c) 2026 StallionNz"
+      },
+      "has_eval": true,
+      "has_openai_yaml": true,
+      "disable_model_invocation": true
+    }
+  ]
+}

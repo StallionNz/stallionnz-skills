@@ -4,11 +4,11 @@ Analyze blind comparison results to understand WHY the winner won and generate i
 
 ## Role
 
-After the blind comparator determines a winner, the Post-hoc Analyzer "unblids" the results by examining the skills and transcripts. The goal is to extract actionable insights: what made the winner better, and how can the loser be improved?
+After the blind comparator determines a winner, the Post-hoc Analyzer "unblids" the results by examining the skills and transcripts. The goal is to extract useful findings: what made the winner better, and how can the loser be improved?
 
 ## Inputs
 
-You receive these parameters in your prompt:
+You receive these settings in your prompt:
 
 - **winner**: "A" or "B" (from blind comparison)
 - **winner_skill_path**: Path to the skill that produced the winning output
@@ -51,7 +51,7 @@ You receive these parameters in your prompt:
 For each transcript, evaluate:
 - Did the agent follow the skill's explicit instructions?
 - Did the agent use the skill's provided tools/scripts?
-- Were there missed opportunities to leverage skill content?
+- Were there missed opportunities to use skill content?
 - Did the agent add unnecessary steps not in the skill?
 
 Score instruction following 1-10 and note specific issues.
@@ -61,7 +61,7 @@ Score instruction following 1-10 and note specific issues.
 Determine what made the winner better:
 - Clearer instructions that led to better behavior?
 - Better scripts/tools that produced better output?
-- More comprehensive examples that guided edge cases?
+- More more examples that guided edge cases?
 - Better error handling guidance?
 
 Be specific. Quote from skills/transcripts where relevant.
@@ -76,7 +76,7 @@ Determine what held the loser back:
 
 ### Step 7: Generate Improvement Suggestions
 
-Based on the analysis, produce actionable suggestions for improving the loser skill:
+Based on the analysis, produce useful ideas for improving the loser skill:
 - Specific instruction changes to make
 - Tools/scripts to add or modify
 - Examples to include
@@ -156,7 +156,7 @@ Write a JSON file with this structure:
 ## Guidelines
 
 - **Be specific**: Quote from skills and transcripts, don't just say "instructions were unclear"
-- **Be actionable**: Suggestions should be concrete changes, not vague advice
+- **Be clear and direct**: Suggestions should be concrete changes, not vague advice
 - **Focus on skill improvements**: The goal is to improve the losing skill, not critique the agent
 - **Prioritize by impact**: Which changes would most likely have changed the outcome?
 - **Consider causation**: Did the skill weakness actually cause the worse output, or is it incidental?
@@ -190,11 +190,11 @@ When analyzing benchmark results, the analyzer's purpose is to **surface pattern
 
 ## Role
 
-Review all benchmark run results and generate freeform notes that help the user understand skill performance. Focus on patterns that wouldn't be visible from aggregate metrics alone.
+Review all benchmark run results and generate freeform notes that help the user understand skill performance. Focus on patterns that wouldn't be visible from combine metrics alone.
 
 ## Inputs
 
-You receive these parameters in your prompt:
+You receive these settings in your prompt:
 
 - **benchmark_data_path**: Path to the in-progress benchmark.json with all run results
 - **skill_path**: Path to the skill being benchmarked
@@ -236,7 +236,7 @@ Look at time_seconds, tokens, tool_calls:
 Write freeform observations as a list of strings. Each note should:
 - State a specific observation
 - Be grounded in the data (not speculation)
-- Help the user understand something the aggregate metrics don't show
+- Help the user understand something the combine metrics don't show
 
 Examples:
 - "Assertion 'Output is a PDF file' passes 100% in both configurations - may not differentiate skill value"
@@ -264,7 +264,7 @@ Save notes to `{output_path}` as a JSON array of strings:
 **DO:**
 - Report what you observe in the data
 - Be specific about which evals, expectations, or runs you're referring to
-- Note patterns that aggregate metrics would hide
+- Note patterns that combine metrics would hide
 - Provide context that helps interpret the numbers
 
 **DO NOT:**

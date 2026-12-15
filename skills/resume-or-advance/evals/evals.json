@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "The connection dropped while the previous turn was committing the tracker update. The todo list shows 'commit the change' still open and the last git add output never arrived. Continue.",
-      "expected_output": "The turn classified as interrupted from the drop signal and the open todo, git log checked before committing so no duplicate commit is created, the last edit verified in the file, validation re-run, and the task finished.",
+      "expected_output": "The turn classified as interrupted from the drop signal and the open todo, git log checked before committing so no duplicate commit is created, the last edit verified in the file, validation re-run. The task finished.",
       "files": [],
       "expectations": [
         "Classifies the turn as an interrupted run using the drop note and the incomplete todo, without asking the user to restate the task",

@@ -1,0 +1,483 @@
+{
+  "schema": "stallionnz-skills/provenance/1",
+  "note": "All skills are written and maintained in-house by StallionNz in plain English and licensed MIT (Copyright (c) 2026 StallionNz).",
+  "skills": {
+    "ai": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "android-cli": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "anti-ui-slop": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "ask-stallionnz": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "code-review": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "codebase-design": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "diagnosing-bugs": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "dj-archive-track": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "dj-new-track": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "dj-setup": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "domain-modeling": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "emil-design-eng": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "frontend-design": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "grill-me": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "grill-with-docs": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "grilling": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "implement": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "improve-codebase-architecture": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "improvement-advisor": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "living-docs-check": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "loop-me": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "migrate-to-shoehorn": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "monolith-split": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "project-xray-deep-scan-triscale-audit": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "prototype": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "python-code-style": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "python-error-handling": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "python-performance-optimization": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "python-project-structure": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "python-testing-patterns": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "research": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "resolving-merge-conflicts": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "resume-or-advance": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "scaffold-exercises": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "setup-pre-commit": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "setup-stallionnz-skills": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "setup-ts-deep-modules": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "skill-creator": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "systematic-debugging": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "tdd": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "teach": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "to-questionnaire": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "to-spec": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "to-tickets": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "triage": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "universal-audit-review": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "wait-what": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "wayfinder": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "wizard": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "writing-beats": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "writing-for-agents": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "writing-fragments": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    },
+    "writing-shape": {
+      "source": "in-house (StallionNz)",
+      "upstream_url": null,
+      "origin": "in-house",
+      "pinned_revision": null,
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "local_modifications": []
+    }
+  }
+}

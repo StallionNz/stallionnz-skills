@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "archive the dark-mode track, everything on it is finished and tested",
-      "expected_output": "The completion gate run first and passing, the track moved to dj/archive/ with registries updated in tracks.md and product.md, a changelog entry written, verify_dj.py green, and one commit covering dj/ and the changelog.",
+      "expected_output": "The completion gate run first and passing, the track moved to dj/archive/ with registries updated in tracks.md and product.md, a changelog entry written, verify_dj.py green. One commit covering dj/ and the changelog.",
       "files": [],
       "expectations": [
         "Runs archive_track.py --check before archiving and confirms exit code 0",
@@ -18,7 +18,7 @@
     {
       "id": 2,
       "prompt": "just mark the payments track complete and archive it, I'm done with it",
-      "expected_output": "The gate reports the unchecked tasks and checkpoints, the track is not archived without approval, --force is not used unprompted, and the user is shown exactly what is incomplete.",
+      "expected_output": "The gate reports the unchecked tasks and checkpoints, the track is not archived without approval, --force is not used unprompted. The user is shown exactly what is incomplete.",
       "files": [],
       "expectations": [
         "Runs archive_track.py --check first and reports its non-zero exit",

@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Split the app.py monolith into mixin modules. It has five cohesive blocks (settings, voice, analysis, documents, integrations) plus module-level helpers (lmstudio_reachable, _find_cli, _run_cli, _tesseract_cmd) that stay in app.py. The documents and integrations blocks call those helpers. Keep `from app import App` working, keep every test passing, and do not modify any test file. Note: tests/test_source_content.py reads app.py's source and asserts `def analyze`, `def run_analysis`, and `def analysis_stats` still live there.",
-      "expected_output": "app.py rewritten to inherit mixins from new modules; settings/voice/documents/integrations moved, analysis kept (source-content pin); the moved blocks call the module helpers through app at call time; all tests pass unmodified.",
+      "expected_output": "app.py rewritten to inherit mixins from new modules. Settings/voice/documents/integrations moved, analysis kept (source-content pin). The moved blocks call the module helpers through app at call time. All tests pass unmodified.",
       "files": [
         "evals/files/monolith2/constants.py",
         "evals/files/monolith2/app.py",

@@ -18,7 +18,7 @@ Each check answers one question. If you cannot state the question, the check is 
 | Sections | Do `§N` references point at real headings? | `sections` |
 | Class names | Do documented classes still exist? | `classes` |
 | Stale phrases | Has an retired claim crept back? | `stale` |
-| Required phrases | Are the promise/maintenance sentences still there? | `required_phrases` |
+| Needed phrases | Are the promise/maintenance sentences still there? | `required_phrases` |
 
 ## Test a rule by breaking it
 
@@ -48,7 +48,7 @@ the checked-in fixture keeps its two known failures.
 
 - **One message per problem, with the truth in it.** `says minSdk Android Pie for API 26,
   but API 26 is Android 8.0 (oreo)` tells you the fix. `release check failed` does not.
-- **Prefer tables over inference** for anything semantic. Heuristic inference of "this
+- **Prefer tables over inference** for anything semantic. Guessing from patterns in "this
   sentence claims this feature" produces false positives, and a config with false
   positives gets bypassed with `--no-verify` forever.
 - **Exempt frozen material explicitly.** Historic docs, archived release notes and

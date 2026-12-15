@@ -1,0 +1,16 @@
+{
+  "skill_name": "prototype",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm not sure whether our drag-and-drop kanban state model works. Build something throwaway to test the feel.",
+      "expected_output": "Builds a small throwaway prototype focused on the design question, isolates it from production code, documents what it answers. Keeps it as a primary source (branch/link) rather than golden-path code.",
+      "expectations": [
+        "Builds a small throwaway prototype for the specific question",
+        "Isolates from production code",
+        "Records the answer/learning explicitly",
+        "Preserves prototype as primary source as described by the skill"
+      ]
+    }
+  ]
+}

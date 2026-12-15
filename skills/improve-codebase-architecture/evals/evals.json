@@ -1,0 +1,16 @@
+{
+  "skill_name": "improve-codebase-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find architecture improvements in our repo. It's been changing a lot in the payments module.",
+      "expected_output": "Scopes to recently changed/hot areas or the named payments module, reads domain docs/ADRs, identifies deepening opportunities with evidence, produces the visual HTML report without overwriting existing files silently, then waits for the user to pick one before grilling/refactoring.",
+      "expectations": [
+        "Scopes before scanning and weights recent change/named direction",
+        "Respects CONTEXT.md and recorded ADRs",
+        "Reports concrete deepening opportunities with evidence",
+        "Does not refactor before user selects a candidate; asks before overwriting report"
+      ]
+    }
+  ]
+}

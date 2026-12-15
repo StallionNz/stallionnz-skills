@@ -1,106 +1,56 @@
 ---
 name: scaffold-exercises
-description: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.
+description: Create course exercise folders with sections, problems, solutions and explainers. Use when the user wants to scaffold exercises or set up a course section.
 ---
 
-# Scaffold Exercises
+# Scaffold exercises
 
-Create exercise directory structures that pass `pnpm ai-hero-cli internal lint`, then commit with `git commit`.
+Create exercise folders that match the course rules.
 
-## Directory naming
+## Names
 
-- **Sections**: `XX-section-name/` inside `exercises/` (e.g., `01-retrieval-skill-building`)
-- **Exercises**: `XX.YY-exercise-name/` inside a section (e.g., `01.03-retrieval-with-bm25`)
-- Section number = `XX`, exercise number = `XX.YY`
-- Names are dash-case (lowercase, hyphens)
+- Sections: `exercises/XX-section-name/`, for example `05-memory-skill-building`.
+- Exercises: `XX.YY-exercise-name/`, for example `05.02-short-term-memory`.
+- Use lowercase letters, numbers and hyphens.
 
-## Exercise variants
+## Variant folders
 
-Each exercise needs at least one of these subfolders:
+Each exercise needs at least one of:
 
-- `problem/` - student workspace with TODOs
-- `solution/` - reference implementation
-- `explainer/` - conceptual material, no TODOs
+- `problem/` for the student work with TODOs.
+- `solution/` for the reference answer.
+- `explainer/` for reading material.
 
-When stubbing, default to `explainer/` unless the plan specifies otherwise.
+Each variant folder needs a `readme.md` with real content (at least a title and a line). If a folder has code, it also needs a `main.ts` with more than one line. A readme-only stub is fine.
 
-## Required files
+## Steps
 
-Each subfolder (`problem/`, `solution/`, `explainer/`) needs a `readme.md` that:
+1. Read the plan and list sections, exercises and variant types.
+2. Create the folders with `mkdir -p`.
+3. Write a short `readme.md` in each variant folder.
+4. Run the linter if the external tool is installed:
+   ```bash
+   pnpm ai-hero-cli internal lint
+   ```
+   Fix every error. If the CLI is not installed, follow the rules here by hand and tell the user the lint step was skipped.
+5. Rename or move with `git mv` so history stays.
 
-- Is **not empty** (must have real content, even a single title line works)
-- Has no broken links
+## Lint rules
 
-When stubbing, create a minimal readme with a title and a description:
+- Each exercise has at least one variant folder.
+- Every variant folder has a non-empty `readme.md`.
+- No `.gitkeep` or `speaker-notes.md`.
+- No broken links in readmes.
+- No `pnpm run exercise` commands in readmes.
+- Code folders include `main.ts` unless readme-only.
 
-```md
-# Exercise Title
+## Example
 
-Description here
-```
-
-If the subfolder has code, it also needs a `main.ts` (>1 line). But for stubs, a readme-only exercise is fine.
-
-## Workflow
-
-1. **Parse the plan** - extract section names, exercise names, and variant types
-2. **Create directories** - `mkdir -p` for each path
-3. **Create stub readmes** - one `readme.md` per variant folder with a title
-4. **Run lint** - `pnpm ai-hero-cli internal lint` to validate
-5. **Fix any errors** - iterate until lint passes
-
-## Lint rules summary
-
-The linter (`pnpm ai-hero-cli internal lint`) checks:
-
-- Each exercise has subfolders (`problem/`, `solution/`, `explainer/`)
-- At least one of `problem/`, `explainer/`, or `explainer.1/` exists
-- `readme.md` exists and is non-empty in the primary subfolder
-- No `.gitkeep` files
-- No `speaker-notes.md` files
-- No broken links in readmes
-- No `pnpm run exercise` commands in readmes
-- `main.ts` required per subfolder unless it's readme-only
-
-## Moving/renaming exercises
-
-When renumbering or moving exercises:
-
-1. Use `git mv` (not `mv`) to rename directories - preserves git history
-2. Update the numeric prefix to maintain order
-3. Re-run lint after moves
-
-Example:
-
-```bash
-git mv exercises/01-retrieval/01.03-embeddings exercises/01-retrieval/01.04-embeddings
-```
-
-## Example: stubbing from a plan
-
-Given a plan like:
-
-```
-Section 05: Memory Skill Building
-- 05.01 Introduction to Memory
-- 05.02 Short-term Memory (explainer + problem + solution)
-- 05.03 Long-term Memory
-```
-
-Create:
+For section 05 with exercises 05.01 and 05.02, create:
 
 ```bash
 mkdir -p exercises/05-memory-skill-building/05.01-introduction-to-memory/explainer
 mkdir -p exercises/05-memory-skill-building/05.02-short-term-memory/{explainer,problem,solution}
-mkdir -p exercises/05-memory-skill-building/05.03-long-term-memory/explainer
 ```
 
-Then create readme stubs:
-
-```
-exercises/05-memory-skill-building/05.01-introduction-to-memory/explainer/readme.md -> "# Introduction to Memory"
-exercises/05-memory-skill-building/05.02-short-term-memory/explainer/readme.md -> "# Short-term Memory"
-exercises/05-memory-skill-building/05.02-short-term-memory/problem/readme.md -> "# Short-term Memory"
-exercises/05-memory-skill-building/05.02-short-term-memory/solution/readme.md -> "# Short-term Memory"
-exercises/05-memory-skill-building/05.03-long-term-memory/explainer/readme.md -> "# Long-term Memory"
-```
+Then add a `readme.md` in each variant folder.

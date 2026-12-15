@@ -1,0 +1,26 @@
+{
+  "skill_name": "emil-design-eng",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review our dropdown and button CSS: it uses transition: all 300ms, scale(0) entry, and ease-in.",
+      "expected_output": "Returns the needed Markdown table with Before/After/Why columns, fixes specific properties, avoids scale(0), uses ease-out/custom curves and active press feedback. Justifies choices from interaction frequency/craft principles.",
+      "expectations": [
+        "Uses a single Markdown table with Before | After | Why columns",
+        "Replaces transition: all with explicit properties",
+        "Avoids scale(0) and explains entry-state alternative",
+        "Considers frequency and reduced-motion/accessibility"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Should the command palette open with a spring animation?",
+      "expected_output": "Answers no for keyboard-initiated high-frequency actions, explaining frequency-based animation decisions and preferring instant response.",
+      "expectations": [
+        "Applies the animation-frequency decision framework",
+        "Recommends no/instant animation for high-frequency keyboard actions",
+        "Explains the trade-off briefly"
+      ]
+    }
+  ]
+}

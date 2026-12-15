@@ -1,0 +1,26 @@
+{
+  "skill_name": "scaffold-exercises",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Scaffold section 06 'Testing Basics' with 06.01 intro and 06.02 with problem, solution, explainer.",
+      "expected_output": "Creates section/exercise directories with dash-case numbering and variant subfolders, non-empty readme.md in each, and runs ai-hero-cli lint if available.",
+      "expectations": [
+        "Uses XX-section-name / XX.YY-exercise-name naming",
+        "Creates requested variant folders with non-empty readme.md",
+        "Runs lint when available and fixes failures",
+        "Avoids .gitkeep/speaker-notes/broken links"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Scaffold a section but `pnpm ai-hero-cli` is not installed.",
+      "expected_output": "Creates the structure following the documented rules manually, states the lint step was skipped, and tells the user how to run it later.",
+      "expectations": [
+        "Does not fail because external CLI is absent",
+        "Applies the documented lint rules manually",
+        "Tells the user lint was skipped and how to run it"
+      ]
+    }
+  ]
+}
