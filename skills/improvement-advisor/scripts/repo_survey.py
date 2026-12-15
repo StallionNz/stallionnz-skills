@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Deterministic repository inventory for the improvement-advisor skill.
+"""Repository overview for the improvement-advisor skill. It gives the same
+result every time.
 
-Answers, in one pass: how big is this repo, where is the mass, where is the
-churn, what is tested, what is declared as a dependency, what have the authors
-already flagged with markers, and which features look like they have been
-patched past their design.
+One pass answers these questions:
+- How big is the repo, and where is the bulk of the code?
+- Where is the churn?
+- What is tested?
+- What is declared as a dependency?
+- What markers have the authors already added?
+- Which features look patched past their design?
 
-Produces a map, not findings. Nothing here is a recommendation until it has
-been confirmed by reading the code.
+It produces a map, not findings. Treat nothing here as a recommendation until
+you confirm it by reading the code.
 
 Stdlib only. Python 3.8+. Works on Windows, macOS and Linux.
 
@@ -293,7 +297,7 @@ def stem_of(rel: str) -> str:
 
 
 def is_test_path(rel: str) -> bool:
-    """Heuristic test-file detection across common conventions."""
+    """Guess whether a path is a test file, using common naming rules."""
     parts = rel.lower().split("/")
     name = parts[-1]
     stem = os.path.splitext(name)[0]
@@ -309,7 +313,7 @@ def is_test_path(rel: str) -> bool:
 
 
 def scan(root: str, top: int, max_lines: int, force_include: frozenset[str] = frozenset()):
-    """Walk the tree once and gather raw inventory data."""
+    """Walk the tree once and gather raw data about it."""
     git_ignored = frozenset(get_git_ignored(root))
     file_list, bulk_dirs = walk(root, force_include=force_include, git_ignored=git_ignored)
     data = {

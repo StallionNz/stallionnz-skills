@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Improve a skill description based on eval results.
+"""Improve a skill description using eval results.
 
-Takes eval results (from run_eval.py) and generates an improved description
-by calling `claude -p` as a subprocess (same auth pattern as run_eval.py —
-uses the session's Claude Code auth, no separate ANTHROPIC_API_KEY needed).
+It reads eval results from run_eval.py. Then it calls `claude -p` as a
+subprocess to write a better description. It uses the same login as
+run_eval.py: the Claude Code session auth. No separate ANTHROPIC_API_KEY is
+needed.
 """
 
 import argparse
@@ -20,16 +21,16 @@ from scripts.utils import parse_skill_md
 def _call_claude(prompt: str, model: str | None, timeout: int = 300) -> str:
     """Run `claude -p` with the prompt on stdin and return the text response.
 
-    Prompt goes over stdin (not argv) because it embeds the full SKILL.md
-    body and can easily exceed comfortable argv length.
+    The prompt goes over stdin, not argv. It contains the full SKILL.md body
+    and can exceed the command-line length limit.
     """
     cmd = ["claude", "-p", "--output-format", "text"]
     if model:
         cmd.extend(["--model", model])
 
-    # Remove CLAUDECODE env var to allow nesting claude -p inside a
-    # Claude Code session. The guard is for interactive terminal conflicts;
-    # programmatic subprocess usage is safe. Same pattern as run_eval.py.
+    # Remove CLAUDECODE so claude -p can run inside a Claude Code session.
+    # The guard blocks interactive terminal conflicts only. Calling it from a
+    # subprocess is safe. This matches run_eval.py.
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
 
     result = subprocess.run(

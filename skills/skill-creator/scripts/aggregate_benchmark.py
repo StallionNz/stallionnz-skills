@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Aggregate individual run results into benchmark summary statistics.
+Summarise benchmark runs from run directories.
 
-Reads grading.json files from run directories and produces:
-- run_summary with mean, stddev, min, max for each metric
-- delta between with_skill and without_skill configurations
+Reads grading.json files from each run and prints two summaries.
+The first is run_summary: mean, stddev, min and max for each metric.
+The second is the delta between with_skill and without_skill configurations.
 
 Usage:
     python aggregate_benchmark.py <benchmark_dir>
@@ -12,9 +12,9 @@ Usage:
 Example:
     python aggregate_benchmark.py benchmarks/2026-01-15T10-30-00/
 
-The script supports two directory layouts:
+The script reads two directory layouts.
 
-    Workspace layout (from skill-creator iterations):
+    Workspace layout:
     <benchmark_dir>/
     └── eval-N/
         ├── with_skill/
@@ -24,7 +24,7 @@ The script supports two directory layouts:
             ├── run-1/grading.json
             └── run-2/grading.json
 
-    Legacy layout (with runs/ subdirectory):
+    Older layout:
     <benchmark_dir>/
     └── runs/
         └── eval-N/
@@ -174,8 +174,7 @@ def load_run_results(benchmark_dir: Path) -> dict:
 
 
 def aggregate_results(results: dict) -> dict:
-    """
-    Aggregate run results into summary statistics.
+    """Combine run results into summary statistics.
 
     Returns run_summary with stats for each configuration and delta.
     """

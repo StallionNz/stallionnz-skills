@@ -40,15 +40,15 @@ def should_exclude(rel_path: Path) -> bool:
 
 
 def package_skill(skill_path, output_dir=None):
-    """
-    Package a skill folder into a .skill file.
+    """Package a skill folder into a .skill file.
 
     Args:
-        skill_path: Path to the skill folder
-        output_dir: Optional output directory for the .skill file (defaults to current directory)
+        skill_path: Path to the skill folder.
+        output_dir: Output folder for the .skill file. Defaults to the current
+            directory.
 
     Returns:
-        Path to the created .skill file, or None if error
+        Path to the new .skill file, or None on error.
     """
     skill_path = Path(skill_path).resolve()
 

@@ -111,7 +111,7 @@ def resolve_track_name(source_dir: Path, track_id: str) -> str:
             if m and not PLACEHOLDER_RE.search(m.group(1)):
                 return m.group(1).strip()
 
-    # Fallback: metadata.json track_id or directory name
+    # If missing, use metadata.json track_id or the directory name.
     if meta_path.is_file():
         try:
             meta = json.loads(meta_path.read_text(encoding="utf-8"))

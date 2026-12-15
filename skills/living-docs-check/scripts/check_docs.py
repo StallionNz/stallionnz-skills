@@ -4,13 +4,15 @@
 Usage:
     python scripts/check_docs.py [--config tools/docs_check.json] [--root .]
 
-Every project-specific decision -- doc names, feature/backlog mapping tables, claim
-patterns, build file layout, what counts as a frozen reference copy -- lives in the
-JSON config, so this engine works for any repo that keeps PLAN/FEATURES-style living
-documents. See references/config.md for the schema.
+The JSON config holds every project-specific choice. These include doc names,
+feature and backlog map tables, claim patterns, build file layout, and what
+counts as a frozen reference copy. With that config, the engine works for any
+repo with PLAN/FEATURES-style living docs. See references/config.md for the
+schema.
 
-Exit status is 1 when anything is flagged, so it can gate a commit.
-Stdlib only: no pip installs, no build step, runs anywhere Python 3.9+ does.
+It exits with status 1 when it flags anything, so it can block a commit.
+It uses only the standard library: no pip installs, no build step. It runs on
+Python 3.9+ anywhere.
 """
 
 from __future__ import annotations
@@ -21,9 +23,9 @@ import re
 import sys
 from pathlib import Path
 
-# Claim patterns that are worth having in the engine rather than the config: they name
-# things every Gradle/Android doc phrases the same way. A doc that never mentions them
-# simply matches nothing, so they cost nothing in repos where they do not apply.
+# Keep these claim patterns in the engine, not the config. They name details
+# that every Gradle/Android doc phrases the same way. A doc that never mentions
+# them matches nothing, so they add no noise to other repos.
 VERSION_CLAIMS = {
     "Gradle": re.compile(r"\bGradle (\d+\.\d+(?:\.\d+)?)"),
     "AGP": re.compile(r"\bAGP (\d+\.\d+(?:\.\d+)?)"),

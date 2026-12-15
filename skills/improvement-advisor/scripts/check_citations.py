@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """Validate an improvement-advisor report before delivery.
 
-Checks that:
-1. Every `path:line` citation and every file path cited in `**Read:**` or
-   `**Evidence:**` resolves against the repository tree (with semantic line-drift
-   reconciliation against `**Evidence:**` / `**Symptom:**` snippets).
-2. Required report sections exist (`**Scope:**`, `**Not examined:**`, `**Read:**`,
-   `What this is, as read`, `Do these first`, at least one track section, and
-   `Considered and rejected`).
-3. Every recommendation block (`### ENHANCE-#`, `### EXTEND-#`, `### REWORK-#`)
-   includes all mandatory fields (including `**Migration:**` for `REWORK`).
-4. Scores are valid integers 1-5, main-track recommendations have Confidence >= 3,
-   and at least one recommendation satisfies the mandatory cheap-win rule (Effort <= 2).
+Checks:
+1. Every `path:line` citation resolves to a real file and line. File paths in
+   `**Read:**` or `**Evidence:**` must exist too. If a line moved, the script
+   compares the `**Evidence:**` and `**Symptom:**` snippets to find the new line.
+2. Required sections exist:
+   - `**Scope:**`, `**Not examined:**`, `**Read:**`
+   - `What this is, as read`
+   - `Do these first`
+   - at least one track section
+   - `Considered and rejected`
+3. Every recommendation block has all required fields. Blocks start with
+   `### ENHANCE-#`, `### EXTEND-#`, or `### REWORK-#`. A `REWORK` block must
+   also include `**Migration:**`.
+4. Scores are integers from 1 to 5. Main-track recommendations need Confidence
+   of at least 3. At least one recommendation must meet the cheap-win rule:
+   Effort of 2 or less.
 
 Usage:
     python check_citations.py --report report.md --root .
@@ -127,7 +132,7 @@ class AdvisorChecker:
     def reconcile_target(
         self, resolved: Path, start: int, end: int, evidence: str = ""
     ) -> tuple[int, int]:
-        """Reconcile line drift using evidence/symptom snippets within +/- 20 lines (or full file)."""
+        """Find a moved line by matching evidence or symptom snippets within +/- 20 lines (or the full file)."""
         if not evidence or not resolved.is_file():
             return start, end
         snippets = re.findall(r"`([^`\r\n]{4,})`", evidence)

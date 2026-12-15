@@ -223,7 +223,7 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
         train_by_query = {r["query"]: r for r in train_results}
         test_by_query = {r["query"]: r for r in test_results} if test_results else {}
 
-        # Compute aggregate correct/total runs across all retries
+        # Count correct and total runs across all retries
         def aggregate_runs(results: list[dict]) -> tuple[int, int]:
             correct = 0
             total = 0

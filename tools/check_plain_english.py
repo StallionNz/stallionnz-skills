@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check that skill text stays in plain English.
 
-Checks two things:
-- Jargon and wordy phrases anywhere in skill Markdown, templates and eval text.
-- Long sentences (over 24 words): an error in SKILL.md, a warning in
-  supporting references and templates.
+Checks:
+- Jargon and wordy phrases in skill Markdown, templates, eval text, and
+  script comments and docstrings.
+- Long sentences (over 24 words): errors in SKILL.md; warnings in supporting
+  references, templates and script comments/docstrings.
 
 Code blocks, inline code, link targets and frontmatter are ignored. Stdlib only.
     python tools/check_plain_english.py
@@ -12,13 +13,17 @@ Code blocks, inline code, link targets and frontmatter are ignored. Stdlib only.
 
 from __future__ import annotations
 
+import ast
+import io
 import json
 import os
 import re
 import sys
+import tokenize
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(ROOT, "skills")
+TOOLS = os.path.join(ROOT, "tools")
 MAX_WORDS = 24
 
 JARGON = [
@@ -56,15 +61,15 @@ def strip_code(text):
     return text
 
 
-def check_jargon(rel, text):
+def check_jargon(rel, text, start_line=1):
     lower = text.lower()
     for word in JARGON:
         for match in re.finditer(r"\b" + re.escape(word) + r"\b", lower):
-            line = text.count("\n", 0, match.start()) + 1
+            line = start_line + text.count("\n", 0, match.start())
             ERRORS.append("%s:%d: jargon '%s'" % (rel, line, word))
     for phrase in WORDY_PHRASES:
         for match in re.finditer(r"\b" + re.escape(phrase) + r"\b", lower):
-            line = text.count("\n", 0, match.start()) + 1
+            line = start_line + text.count("\n", 0, match.start())
             ERRORS.append("%s:%d: wordy phrase '%s'" % (rel, line, phrase))
 
 
@@ -79,6 +84,70 @@ def check_long_sentences(rel, text, is_skill_file=False):
                     "%s:%d: long sentence (%d words, max %d): %s"
                     % (rel, lineno, len(words), MAX_WORDS, part.strip()[:120])
                 )
+
+
+def script_blocks(path, raw):
+    if path.endswith(".py"):
+        try:
+            tree = ast.parse(raw)
+        except SyntaxError:
+            return
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                body = getattr(node, "body", [])
+                if (
+                    body
+                    and isinstance(body[0], ast.Expr)
+                    and isinstance(body[0].value, ast.Constant)
+                    and isinstance(body[0].value.value, str)
+                ):
+                    yield body[0].lineno, body[0].value.value
+        try:
+            for token in tokenize.generate_tokens(io.StringIO(raw).readline):
+                if token.type == tokenize.COMMENT:
+                    yield token.start[0], token.string
+        except (tokenize.TokenError, IndentationError):
+            return
+    else:
+        for lineno, line in enumerate(raw.splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith("#") or (path.endswith(".ts") and stripped.startswith("//")):
+                yield lineno, stripped
+
+
+def check_script_text(rel, start_line, text):
+    check_jargon(rel, text, start_line)
+    flat = re.sub(r"\s+", " ", text).strip()
+    for part in re.split(r"(?<=[.!?])\s+", flat):
+        words = [w for w in part.split() if any(ch.isalpha() for ch in w)]
+        if len(words) > MAX_WORDS:
+            WARNINGS.append(
+                "%s:%d: long sentence (%d words, max %d): %s"
+                % (rel, start_line, len(words), MAX_WORDS, part.strip()[:120])
+            )
+
+
+def script_paths():
+    for root_dir in (SKILLS, TOOLS):
+        for base, dirs, files in os.walk(root_dir):
+            dirs[:] = [
+                d for d in dirs
+                if d not in ("evals", "fixtures", "files", "__pycache__")
+            ]
+            for filename in sorted(files):
+                if filename.endswith((".py", ".sh", ".ts")):
+                    yield os.path.join(base, filename)
+
+
+def check_scripts():
+    count = 0
+    for path in script_paths():
+        count += 1
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        raw = open(path, encoding="utf-8", errors="replace").read()
+        for start_line, text in script_blocks(path, raw):
+            check_script_text(rel, start_line, text)
+    return count
 
 
 def check_eval_text(rel, data):
@@ -135,6 +204,7 @@ def main():
                 match = re.search(pattern, raw)
                 if match:
                     check_jargon(rel, strip_code(match.group(0)))
+    script_count = check_scripts()
     for warning in WARNINGS:
         print("warning: " + warning)
     if ERRORS:
@@ -143,8 +213,8 @@ def main():
         print("%d error(s), %d warning(s)" % (len(ERRORS), len(WARNINGS)))
         return 1
     print(
-        "plain English check passed: %d skills, %d Markdown files, %d eval files, 0 errors, %d warning(s)"
-        % (len([d for d in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, d))]), markdown_count, eval_count, len(WARNINGS))
+        "plain English check passed: %d skills, %d Markdown files, %d script files, %d eval files, 0 errors, %d warning(s)"
+        % (len([d for d in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, d))]), markdown_count, script_count, eval_count, len(WARNINGS))
     )
     return 0
 

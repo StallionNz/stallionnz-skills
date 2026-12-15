@@ -2,11 +2,11 @@
 """
 check_report_citations.py - validate a SCAN_REPORT against the tree it describes.
 
-Every finding in an x-ray report cites `path:line`. Those citations are the part a
-reader will spot-check first, and the part that silently rots when the report is
-written from memory. This script resolves each one against the project, performs
-semantic snippet reconciliation for line drift, verifies required sections/tags and
-Pass A finding structure, and optionally exports SARIF v2.1.0.
+Every finding in an x-ray report cites `path:line`. Readers check these citations
+first. They also go stale when a report is written from memory. This script
+resolves each citation against the project. It compares snippets to find lines
+that have moved. It also checks required sections, tags and Pass A finding
+structure. It can export SARIF v2.1.0.
 
 Usage:
   python check_report_citations.py --report SCAN_REPORT_foo_20261016.md --root .
@@ -125,7 +125,7 @@ class XRayReportChecker:
     def reconcile_target(
         self, resolved: Path, start: int, end: int, evidence: str = ""
     ) -> tuple[int, int]:
-        """Reconcile line drift using evidence code/quoted snippets within +/- 20 lines (or full file)."""
+        """Find a moved line by matching code or quoted evidence snippets within +/- 20 lines (or the full file)."""
         if not evidence or not resolved.is_file():
             return start, end
         snippets = re.findall(r"`([^`\r\n]{4,})`", evidence)

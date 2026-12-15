@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
 """
-xray_sweep.py - deterministic, read-only multi-scale sweep of a project tree.
+xray_sweep.py - read-only sweep of a project tree at several scales. It gives
+the same result every time.
 
-This is the mechanical half of the project-xray skill. It exists so that the
-scan can honestly claim *every file* and *every character* was inspected: an
-agent cannot hold a 1,000-file tree in its context window, but a script can walk
-every file, read every byte, and hand back a bounded digest the agent can reason
-over.
+This is the mechanical half of the project-xray skill. The scan must be able
+to claim that *every file* and *every character* was inspected. An agent cannot
+fit a 1,000-file tree in its context window. A script can walk every file,
+read every byte, and return a short digest for the agent to read.
 
 Three scales, one pass:
-  macro : whole-tree aggregates - languages, top dirs, deps, git state, bulk dirs
-  micro : one record per file - size, hash, lines, chars, language, flags, symbols
-  pico  : per-character-class truth - invisible codepoints, confusables, mixed
-          line endings, BOM, tabs-vs-spaces, trailing whitespace, long lines,
-          control bytes, and a symbol inventory for the file's language
+  macro : whole-tree totals - languages, top dirs, deps, git state, bulk dirs.
+  micro : one record per file - size, hash, lines, chars, language, flags, symbols.
+  pico  : details at character level. It finds invisible codepoints,
+          look-alike chars, mixed line endings, BOM, tabs vs spaces, trailing
+          spaces and long lines. It also reports control bytes and a symbol
+          list for the language.
 
-Design rules that matter:
+Design rules:
   * READ ONLY. Never writes inside the scanned tree. Output goes to --out.
-  * NEVER emits a secret value. Secret hits record path + line + pattern name
-    only, because the report gets committed and shared.
-  * Never follows a symlink out of the root, never re-enters a directory.
+  * NEVER emits a secret value. Secret hits record path, line and pattern name
+    only. Reports get committed and shared.
+  * Never follows a symlink out of the root, and never visits a directory twice.
 
 Usage:
   python xray_sweep.py [--root .] [--out _xray_scan] [--temp] [--diff [BASE_REF]]
@@ -47,16 +48,15 @@ SCHEMA = "xray-sweep/1"
 SCANNER_VERSION = "1.0.0"
 
 # ---------------------------------------------------------------- tiering ----
-# Tier 3 = inventory only: we walk it, count it, and stop. These are trees whose
-# contents are not authored by anyone in this repo (or are machine output), so
-# reading them character by character burns context without producing findings.
+# Tier 3 = record only: note the path and stop. These trees are not authored
+# in this repo, or are machine output. Reading them character by character
+# uses context without producing findings.
 #
-# Deliberately NOT in this list: generic names like `packages`, `lib`, `src`,
-# `bin`, `obj`, `logs`, `releases`. A monorepo's entire product can live in
-# `packages/`, and silently skipping authored source is the worst possible
-# failure mode for a scanner whose selling point is coverage. Anything skipped
-# is reported under `bulk_dirs` so the agent can un-skip it with
-# --force-include and re-run.
+# Do NOT add generic names like `packages`, `lib`, `src`, `bin`, `obj`, `logs`
+# or `releases`. A monorepo's whole product can live in `packages/`. Skipping
+# authored source by mistake is the worst failure for a coverage scanner.
+# Every skipped tree is reported under `bulk_dirs`. The agent can include it
+# again with --force-include and re-run.
 BULK_DIRS = {
     ".git", ".hg", ".svn",
     ".venv", "venv", ".venv311", "virtualenv", "site-packages",
@@ -68,8 +68,8 @@ BULK_DIRS = {
     ".terraform", ".sass-cache", ".cache", ".swarm", ".claude-flow",
     "coverage", "htmlcov", ".nyc_output", "Wheels", "wheels",
     # This skill's own artifact directory. Skip it by name as well as by the
-    # resolved --out path, otherwise a run that writes its output elsewhere
-    # counts a previous run's inventory as project content and inflates every
+    # resolved --out path. Otherwise a run that writes its output elsewhere
+    # counts a previous run's output as project content and inflates every
     # number in the next report.
     "_xray_scan",
 }
@@ -88,8 +88,8 @@ BINARY_EXT = {
     ".pfx", ".p12", ".jks", ".keystore", ".der", ".crt", ".cer",
 }
 
-# Lockfiles are generated, huge, and near-useless to read line by line, but they
-# are the single best source of truth for dependency inventory.
+# Lockfiles are generated, huge, and rarely useful to read line by line.
+# They are still the best place to find declared dependencies.
 LOCKFILE_NAMES = {
     "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "uv.lock",
     "poetry.lock", "Pipfile.lock", "requirements.lock", "Cargo.lock",
@@ -190,8 +190,8 @@ SECRET_PATTERNS = [
     ("ssn_or_card", re.compile(r"\b(?:\d{4}[ -]?){3}\d{4}\b|\b\d{3}-\d{2}-\d{4}\b")),
 ]
 
-# Value shapes that look like secrets but are obviously placeholders. Suppressing
-# these keeps the report signal-rich instead of crying wolf on every .env.example.
+# Value shapes that look like secrets but are placeholders. Suppress these to
+# avoid false alarms on every .env.example.
 PLACEHOLDER = re.compile(
     r"(?i)^(x{3,}|\*{3,}|\.{3,}|<[^>]+>|\$\{[^}]+\}|\{\{[^}]+\}|"
     r"your[_-]?\w*|changeme|change[_-]?me|placeholder|example|dummy|sample|"
@@ -463,9 +463,9 @@ def walk_tree(root: str, focus: str = "", force_include=frozenset(), skip_abs=()
         for d in dirnames:
             dpath = os.path.join(dirpath, d)
             if os.path.realpath(os.path.abspath(dpath)) in skip_abs:
-                # Never scan our own output: on a second run the previous
-                # inventory would be counted as project content and quietly
-                # inflate every number in the report.
+                # Never scan our own output. On a second run, the previous
+                # output would count as project content and inflate every
+                # number in the report.
                 continue
             rpath = rel(dpath)
             ignored = is_ignored(rpath, d)
@@ -688,9 +688,9 @@ def analyze(root: str, args) -> dict:
         rec["max_line"] = max((len(l) for l in lines), default=0)
         rec["tokens_est"] = est_tokens(len(text))
 
-        # Generated / minified detection. A 470 KB bundled JS preamble is not
-        # authored source, and leaving it in Tier 1 would spend a quarter of the
-        # semantic read budget on a build artifact while real modules wait.
+        # Generated or minified detection. A 470 KB bundled JS preamble is not
+        # authored source. Leaving it in Tier 1 would use a quarter of the read
+        # budget on a build artifact while real modules wait.
         if (rec["max_line"] > 400 and rec["lines"] > 5) or (size > 150_000 and rec["lines"] < 300):
             rec["generated"] = True
             if tier == 1:
@@ -870,8 +870,8 @@ def analyze(root: str, args) -> dict:
     longest = sorted([r for r in records if r.get("max_line")], key=lambda r: -r["max_line"])[:10]
 
     # Mechanical test-gap signal: source files whose stem never appears in any
-    # test-looking path. Cheap, and it steers the semantic pass at the files most
-    # likely to hide regressions.
+    # test-looking path. This is cheap, and it points the full read at the files
+    # most likely to hide regressions.
     test_blob = " ".join(r["path"].lower() for r in records if r.get("tests"))
     untested = []
     for r in records:
@@ -1120,10 +1120,9 @@ def digest_md(d: dict, max_lines: int = 260) -> str:
     a("")
     t1 = d["read_plan"]["1"]
     if t1:
-        # Ordering matters more than listing: start at the entry points, then the
-        # heaviest modules, then everything else. A flat alphabetical dump of 664
-        # paths is unreadable and gets truncated, which is how a "full" scan
-        # quietly becomes a partial one.
+        # Order matters more than a full list. Start with entry points, then the
+        # heaviest modules, then the rest. A flat alphabetical dump of 664 paths is
+        # hard to read and gets cut off. That turns a "full" scan into a partial one.
         entry_set = set(d["entries"])
         ordered = sorted(t1, key=lambda it: (0 if it[0] in entry_set else 1, -it[2]))
         a("Read order for Tier 1 (entry points first, then heaviest modules):")

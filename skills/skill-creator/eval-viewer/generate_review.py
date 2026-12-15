@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate and serve a review page for eval results.
 
-Reads the workspace directory, discovers runs (directories with outputs/),
-embeds all output data into a self-contained HTML page, and serves it via
-a tiny HTTP server. Feedback auto-saves to feedback.json in the workspace.
+Reads the workspace directory and finds runs (directories with outputs/).
+It embeds all output data into one HTML page and serves it with a small
+HTTP server. Feedback saves to feedback.json in the workspace.
 
 Usage:
     python generate_review.py <workspace-path> [--port PORT] [--skill-name NAME]

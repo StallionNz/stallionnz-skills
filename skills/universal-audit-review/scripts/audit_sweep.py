@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Deterministic, read-only repository sweep for the universal audit skill.
+"""Read-only repository summary for the universal audit skill. It gives the
+same result every time.
 
-Profiles every file (size, language, tier, anomalies), collects mechanical
-signal counts, maps tests to modules, finds duplicate content and reads git
-churn. Never prints or stores a matched secret value: credential-shape hits are
+It profiles every file (size, language, tier, anomalies), counts mechanical
+signals, maps tests to modules, finds duplicate content and reads git churn.
+Never prints or stores a matched secret value: credential-shape hits are
 recorded as path, line and pattern name only.
 
 Usage:

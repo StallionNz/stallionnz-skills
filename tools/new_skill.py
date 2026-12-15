@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Scaffold a new skill folder and register it in README.md.
+"""Create a new skill folder and add it to README.md.
 
     python tools/new_skill.py my-skill --category python \
         --purpose "One-line purpose." \
         --trigger "Use when ..."
 
-Creates skills/<name>/{SKILL.md,README.md,evals/evals.json}, inserts the README
-table row under the matching category, bumps the category count and total, and
-then regenerates the index. It does NOT invent a licence or source: add a real
-licence file and a LICENCES.md row yourself, or use an in-house MIT if you own
-the work.
+It creates skills/<name>/{SKILL.md,README.md,evals/evals.json}. It adds the
+README table row under the matching category, updates the category and total
+counts, and regenerates the index. It does NOT invent a licence or source.
+Add a real licence file and a LICENCES.md row yourself. Or use an in-house
+MIT licence if you own the work.
 """
 
 from __future__ import annotations

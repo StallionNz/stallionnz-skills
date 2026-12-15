@@ -23,7 +23,7 @@ own StallionNz MIT licence; see `PROVENANCE.md` and `LICENCES.md`.
 - Curated eval sets for the remaining 28 skills (all 53 skills now have curated evals; 83 eval items total).
 - Per-skill README Invocation metadata, eval JSON Schema (`schemas/eval.schema.json`), `tools/search.py` catalogue search, refresh/deprecation/maintenance/tested docs, and ADR 0002.
 - Validation: README structure fields, fixture hygiene, shebang checks, oversized-skill exception list, house-style full stops and US-spelling warnings.
-- `tools/check_plain_english.py` checks skill prose, references, templates and evals for jargon and wordy phrases; long sentences fail in `SKILL.md` and warn in supporting references and templates. Wired into `make check` and CI.
+- `tools/check_plain_english.py` checks skill prose, references, templates, evals, and script comments/docstrings for jargon and wordy phrases. Long sentences fail in `SKILL.md` and warn in supporting files. Wired into `make check` and CI.
 
 ### Changed
 

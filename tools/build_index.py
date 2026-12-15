@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Build (or check) the per-category index pages under categories/ and the catalog.
+"""Build or check the category index pages in categories/ and the catalog.
 
-The README is the single source of truth for which skill sits in which
-category and what its one-line purpose is. Each skill's own SKILL.md
-supplies the description and trigger text ("Use when ...", "Use whenever ...",
-"Use for ...", taken from its frontmatter description). Run after adding,
-moving or renaming a skill:
+The README lists each skill's category and one-line purpose. Each skill's
+SKILL.md gives its description and trigger text. The trigger comes from the
+frontmatter description: a phrase that starts with "Use when", "Use whenever"
+or "Use for". Run this after adding, moving or renaming a skill.
 
-    python tools/build_index.py           # write categories/*.md and catalog.json
-    python tools/build_index.py --check   # exit 1 if any generated file is stale
-    python tools/build_index.py --strict  # also fail on contract problems
+    python tools/build_index.py           # write categories/*.md and catalog.json.
+    python tools/build_index.py --check   # exit 1 if any generated file is stale.
+    python tools/build_index.py --strict  # also fail on contract problems.
 """
 
 from __future__ import annotations
@@ -100,10 +99,10 @@ def _unquote(value):
 
 
 def frontmatter(path):
-    """Parse the top-level frontmatter fields without requiring PyYAML.
+    """Read the top-level frontmatter fields without PyYAML.
 
-    Handles plain and quoted scalars, CRLF, values containing colons, and
-    nested mappings (kept as nested dicts, e.g. metadata).
+    It supports plain and quoted values, CRLF line endings, values with colons,
+    and nested maps such as metadata.
     """
     with open(path, encoding="utf-8", newline="") as handle:
         text = handle.read().replace("\r\n", "\n")

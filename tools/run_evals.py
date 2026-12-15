@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Validate eval specifications and run deterministic smoke checks.
+"""Validate eval specifications and run fixed smoke checks.
 
 Full agent-in-the-loop evals require a model harness and are not executed
-here. This runner validates every eval file and runs the deterministic
-script/fixture checks that are possible offline with the Python standard
-library.
+here. This runner validates every eval file and runs the script and fixture
+checks that work offline with the Python standard library.
 
-    python tools/run_evals.py            # validate + deterministic checks
+    python tools/run_evals.py            # validate + smoke checks
     python tools/run_evals.py --list     # list eval coverage
 """
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Validate an audit report before delivery.
 
-Checks that every `path:line` citation resolves to a real file and a real line,
-that the required sections exist, and that every finding carries evidence, a
-scenario or consequence, and a valid severity when one is claimed.
+Checks:
+- Every `path:line` citation points to a real file and line.
+- All required sections exist.
+- Every finding has evidence and a scenario or consequence.
+- If a finding claims a severity, the value is valid.
 
 Usage:
     python check_citations.py --report AUDIT_X_REPO_20260101.md --root .
@@ -108,7 +110,7 @@ class Checker:
     def reconcile_target(
         self, resolved: Path, start: int, end: int, evidence: str = ""
     ) -> tuple[int, int]:
-        """Detect code drift and reconcile line numbers using evidence snippet within +/- 20 lines (or file)."""
+        """Detect code drift and find the new line by matching the evidence snippet within +/- 20 lines (or the full file)."""
         if not evidence or not resolved.is_file():
             return start, end
         snippets = re.findall(r"`([^`]{4,})`", evidence)
@@ -268,7 +270,7 @@ class Checker:
             self.errors.append(f"{context}: `{raw}` range ends before it starts")
             return False, start, end
 
-        # Reconcile code drift using evidence snippet if provided
+        # Match the evidence snippet to find the new line, if provided.
         start, end = self.reconcile_target(resolved, start, end, evidence)
 
         if count is not None and count >= 0 and (start > count or end > count):

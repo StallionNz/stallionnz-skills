@@ -67,8 +67,8 @@ def verify_workspace(project_dir: Path) -> tuple[list[str], list[str], dict]:
     if not agents_md.is_file():
         errors.append("missing root AGENTS.md")
     else:
-        # Existence alone proves nothing: the root file is only useful if it
-        # sends the agent to the DJ rulebook and track registry.
+        # A root file alone is not enough. It must point the agent to the DJ
+        # rulebook and track registry.
         agents_text = agents_md.read_text(encoding="utf-8", errors="replace")
         if "tool_use_rules.md" not in agents_text and "dj/tracks.md" not in agents_text:
             errors.append(

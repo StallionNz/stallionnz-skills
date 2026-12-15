@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 verify_track.py
-Deterministic verification script for a DJ development track.
-Validates metadata.json, spec.md, plan.md structure, remaining template placeholders,
-file/line citations against --project-dir, and registration in dj/tracks.md
-and dj/product.md.
+Verify a DJ development track. It gives the same result every time.
+It checks metadata.json, spec.md, plan.md structure, and remaining template
+placeholders. It also checks file/line citations against --project-dir, and
+registration in dj/tracks.md and dj/product.md.
 
 Exit codes:
   0 = valid
@@ -91,7 +91,7 @@ def is_new_marked(line: str, start: int, end: int, require_adjacent: bool) -> bo
 
 
 def looks_like_repo_file(token: str) -> bool:
-    """Heuristic filter to separate file paths from commands, globs, or dotted symbols."""
+    """Guess whether a token is a file path, not a command, glob or dotted symbol."""
     if not token or any(ch in token for ch in (" ", "\t", "*", "?", "<", ">", "|", "$", "{", "}")):
         return False
     if "://" in token or token.startswith(("http:", "https:", "mailto:", "-")):
@@ -287,7 +287,7 @@ def validate_citations_in_file(
             if any(cs <= span_start and span_end <= ce for cs, ce in checked_spans):
                 continue
             token = m.group(1).strip()
-            # If token is path:line already handled above, skip here
+            # Skip path:line tokens; they were checked above.
             if PATH_LINE_RE.fullmatch(token):
                 continue
             if not looks_like_repo_file(token):

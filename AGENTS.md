@@ -111,7 +111,7 @@ the category page.
 ## House style
 
 - British spellings: `organise`, `prioritised`, `optimisation`, `licences`.
-- Plain English in skills: keep sentences under 25 words in instructions and references, and avoid jargon; run `python tools/check_plain_english.py`. Long sentences fail in `SKILL.md` and warn in supporting references.
+- Plain English in skills: keep sentences under 25 words in instructions, references and script comments/docstrings, and avoid jargon. Run `python tools/check_plain_english.py`. Long sentences fail in `SKILL.md` and warn in supporting files.
 - Table rows: one line, sentence case, ending in a full stop.
 - Category intros say what the group is for and when to start there — not what each skill
   does; the table below already does that.
