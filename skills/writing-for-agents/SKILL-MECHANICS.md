@@ -15,8 +15,8 @@ Shared reference that two user-invoked skills both need can live in neither — 
 
 ## Splitting by invocation
 
-The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split off a model-invoked skill when you have a distinct leading word that should trigger it on its own. A trigger word you actually use in your prompts. Or another skill must reach it. You pay context load for the new always-loaded description, so that independent reach has to be worth it.
+The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split off a model-invoked skill if it has its own trigger word. That trigger word should be one you actually use in prompts. Or another skill must be able to reach it. You pay context load for the new always-loaded description. So that independent reach has to be worth it.
 
 ## Router skills
 
-When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each. So the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no description, so nothing but the human can reach them.
+When user-invoked skills grow past what you can remember, use a **router skill**. It is one user-invoked skill that names the others and says when to use each. So the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no description. So nothing but the human can reach them.

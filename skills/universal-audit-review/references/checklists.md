@@ -10,85 +10,130 @@ is not automatically a finding (see `finding-standard.md`).
 
 - Edge values: empty, zero, one, last item, maximum, negative, null/None,
   absent field, duplicate keys, whitespace-only, unicode, very long input.
-- Boundaries: off-by-one in ranges and pagination, inclusive vs exclusive,
-  integer overflow, float equality, rounding and currency, unit mixing
-  (ms/s, bytes/MiB, bits/bytes), timezone-naive datetimes, DST, leap days.
-- Control flow: early return that skips cleanup, `else` on the wrong `if`,
-  negated condition that reads as its opposite, fallthrough, swallowed errors,
-  bare `except:`/`catch {}`/`rescue nil`, ignored exit codes and return values.
-- State: anything cached that can go stale, a flag set before the work succeeds,
-  partial write without a transaction, retry that is not safe to repeat.
-- Callers: a changed signature, return shape or exception contract breaks a
-  caller that was not updated; the same rule implemented differently in two
-  places; a fix applied in one caller while the shared function stays broken.
-- Failure modes: what the user sees when the dependency is down, the file is
-  missing, the parse fails halfway, the disk is full, the process is killed.
+- Boundaries:
+  - Off-by-one in ranges and pagination.
+  - Inclusive vs exclusive.
+  - Integer overflow.
+  - Float equality.
+  - Rounding and currency.
+  - Unit mixing (ms/s, bytes/MiB, bits/bytes).
+  - Timezone-naive datetimes.
+  - DST.
+  - Leap days.
+- Control flow:
+  - Early return that skips cleanup.
+  - `else` on the wrong `if`.
+  - Negated condition that reads as its opposite.
+  - Fallthrough.
+  - Swallowed errors.
+  - Bare `except:`/`catch {}`/`rescue nil`.
+  - Ignored exit codes and return values.
+- State:
+  - Anything cached that can go stale.
+  - A flag set before the work succeeds.
+  - Partial write without a transaction.
+  - Retry that is not safe to repeat.
+- Callers: a changed signature, return shape or exception contract can break a
+  caller that was not updated. Look for the same rule implemented differently
+  in two places. Also check fixes applied to one caller when the shared
+  function is still broken.
+- Failure modes:
+  - What the user sees when the dependency is down.
+  - The file is missing.
+  - The parse fails halfway.
+  - The disk is full.
+  - The process is killed.
 
 ## Security
 
 For each: can a lower-trust principal reach it, and what is the worst result?
 
-One root cause, one finding. When a shared helper is broken, name it and list
-the reachable instances; when a claim covers "all variants", enumerate the
-concrete implementations (codecs, subclasses, route branches, operation types)
-instead of asserting a family. A louder neighbouring finding never closes a
-different root control. The full discovery → validation → attack-path contract
-is in `security-pipeline.md`.
+Keep one root cause per finding. If a shared helper is broken, name it and list
+every reachable place. If a claim covers "all variants", list the real
+implementations: codecs, subclasses, route branches or operation types. A loud
+nearby finding does not close a different control. The full discovery,
+validation and attack-path steps are in `security-pipeline.md`.
 
-- **Input and injection** — server-side validation with allowlists; SQL built by
-  concatenation; NoSQL operators from input; shell invocation with user data;
-  template injection; header injection; XXE; log injection; regex built from
-  input (unbounded backtracking); mass assignment.
+- **Input and injection**. Check server-side validation and allowlists. Look for SQL built by joining strings and NoSQL operators taken from input. Look for shell calls with user data, template or header injection, XXE, log injection and regex built from input. Also check for mass assignment.
 - **Output** — context-correct encoding (HTML, attribute, JS, CSS, URL); raw
   HTML sinks (`innerHTML`, `dangerouslySetInnerHTML`, `|safe`, `mark_safe`);
   unescaped error text; user content in filenames or headers.
-- **Authentication and session** — password hashing (argon2id/bcrypt/scrypt,
-  never fast hashes), salt and work factor, lockout and rate limiting on login
-  and reset, token entropy ≥ 128 bits, token lifetime and rotation, cookie
-  `HttpOnly`/`Secure`/`SameSite`, invalidation on logout and password change,
-  re-auth for sensitive actions, MFA bypass paths.
-- **Authorization** — every object access scoped to the caller (IDOR), default
-  deny, function-level checks on admin paths, roles not settable from input,
-  horizontal and vertical escalation, authorization re-checked after
-  authentication, one central decision point rather than per-route copies.
-- **Cryptography** — modern primitives and modes (AES-GCM, ChaCha20-Poly1305;
-  no ECB, no MD5/SHA1 for security, no home-rolled crypto), nonce/IV rules per
-  mode, constant-time comparison for secrets, certificate and hostname
-  verification enabled, no `verify=False`, no pinned-but-expired certificate,
-  key storage outside the repo, rotation story.
-- **Secrets** — hardcoded keys, tokens in URLs, secrets in logs, in error
-  messages, in crash reports, in fixtures, in history, in CI config, in build
-  artifacts. Report the location and the pattern name only.
-- **Filesystem and paths** — user input joined into paths without normalization,
-  `..` traversal, symlink following, archive extraction outside the target
-  (zip-slip), temp files with predictable names, permissions too broad,
-  `chmod 777`, TOCTOU between check and use.
-- **Deserialization and parsing** — `pickle`, `yaml.load` without a safe loader,
-  `eval`/`exec`, native object deserialization from untrusted bytes, XML
-  entities, unbounded archive/JSON/CSV expansion, parser crash that escapes as a
-  process abort.
-- **Network** — SSRF (user-controlled URL, redirects, DNS rebinding, internal
-  metadata endpoints), TLS verification, redirect following across origins,
-  webhook signature verification, CORS with credentials, CSRF on state-changing
-  endpoints.
-- **Resource limits** — unbounded loops and recursion on input, no body size cap,
-  no timeout, no rate limit, memory growth from attacker-controlled length,
-  decompression bombs, queue without a ceiling.
-- **Concurrency** — check-then-act races (create-if-absent, balance, coupon),
-  lock ordering and ABBA deadlocks, state shared across processes, atomicity of
-  read-modify-write, double-spend and double-submit, keys that make retries safe.
-- **Disclosure and logging** — stack traces to users, wordy errors, debug
-  endpoints, directory listing, version banners, secrets or PII in logs,
-  missing audit trail for sensitive actions, log tampering.
-- **Business logic** — workflow step skipped, price or quantity from the client,
-  refund or cancellation without state validation, trial and quota bypass,
-  privilege granted by editing a request.
+- **Authentication and session** — Check password hashing (argon2id, bcrypt or
+  scrypt, never fast hashes), salt and work factor. Check login and reset
+  lockouts and rate limits, plus token strength (128 bits or more), lifetime
+  and rotation. Check cookie flags (`HttpOnly`, `Secure`, `SameSite`), logout
+  and password-change invalidation, re-auth for sensitive actions, and MFA
+  bypass paths.
+- **Authorization** — Check that each object access is limited to its caller
+  (IDOR) and that access is denied by default. Check admin paths for
+  function-level checks, and make sure roles cannot be set from input. Test
+  both horizontal and vertical escalation. Check authorization again after
+  login, and prefer one central check over copies in every route.
+- **Cryptography** — Use modern tools and modes (AES-GCM or ChaCha20-Poly1305).
+  Do not use ECB, MD5 or SHA1 for security, or your own crypto. Follow the
+  nonce/IV rules for the mode. Compare secrets in constant time. Keep
+  certificate and hostname checks on (`verify=False` is a finding), and do not
+  pin expired certificates. Keep keys outside the repo and plan how to rotate
+  them.
+- **Secrets**. Hardcoded keys, tokens in URLs, secrets in logs, in error messages, in crash reports, in fixtures, in history, in CI config, in build artifacts. Report the location and the pattern name only.
+- **Filesystem and paths**:
+  - User input joined into paths without normalization.
+  - `..` traversal.
+  - Symlink following.
+  - Archive extraction outside the target (zip-slip).
+  - Temp files with predictable names.
+  - Permissions too broad.
+  - `chmod 777`.
+  - TOCTOU between check and use.
+- **Deserialization and parsing**:
+  - `pickle`.
+  - `yaml.load` without a safe loader.
+  - `eval`/`exec`.
+  - Native object deserialization from untrusted bytes.
+  - XML entities.
+  - Unbounded archive/JSON/CSV expansion.
+  - Parser crash that escapes as a process abort.
+- **Network**:
+  - SSRF (user-controlled URL, redirects, DNS rebinding, internal metadata endpoints).
+  - TLS verification.
+  - Redirect following across origins.
+  - Webhook signature verification.
+  - CORS with credentials.
+  - CSRF on state-changing endpoints.
+- **Resource limits**:
+  - Unbounded loops and recursion on input.
+  - No body size cap.
+  - No timeout.
+  - No rate limit.
+  - Memory growth from attacker-controlled length.
+  - Decompression bombs.
+  - Queue without a ceiling.
+- **Concurrency**:
+  - Check-then-act races (create-if-absent, balance, coupon).
+  - Lock ordering and ABBA deadlocks.
+  - State shared across processes.
+  - Atomicity of read-modify-write.
+  - Double-spend and double-submit.
+  - Keys that make retries safe.
+- **Disclosure and logging**:
+  - Stack traces to users.
+  - Wordy errors.
+  - Debug endpoints.
+  - Directory listing.
+  - Version banners.
+  - Secrets or PII in logs.
+  - Missing audit trail for sensitive actions.
+  - Log tampering.
+- **Business logic**:
+  - Workflow step skipped.
+  - Price or quantity from the client.
+  - Refund or cancellation without state validation.
+  - Trial and quota bypass.
+  - Privilege granted by editing a request.
 
 ## Scale and load
 
-- Fine for one user, wrong for many: per-process state that must be shared,
-  the same work repeated by every worker, memory or lists that only grow,
-  a query per item, O(n²) on input that grows, locks held across I/O.
+- Check for code that works for one user but fails for many. Look for per-process state that must be shared, work repeated by every worker, and memory or lists that only grow. Look for a query per item, O(n²) work on growing input, and locks held across I/O.
 - Startup and shutdown: work done on every start that should be once, resources
   acquired without release, shutdown order that drops in-flight work.
 - Backpressure: what happens at 10× and 1,000× the assumed load; unbounded
@@ -130,18 +175,23 @@ merge / split decision with a named target.
   the same thing (keep one); two call sites drifting apart.
 - **Standard library / platform:** a dependency doing what the stdlib or the
   platform does; a custom implementation of a solved problem.
-- **YAGNI:** abstraction with one implementation, factory with one product,
-  wrapper that only forwards, interface with one caller, config for a decision
-  nobody makes, generic setting never varied.
+- **YAGNI:**
+  - Abstraction with one implementation.
+  - Factory with one product.
+  - Wrapper that only forwards.
+  - Interface with one caller.
+  - Config for a decision nobody makes.
+  - Generic setting never varied.
 - **Merge:** near-copies that must change together.
 - **Split:** one function or class doing unrelated jobs, hard to read or test.
   Split by job, never by line count, and never into helpers that exist only to
   make a function shorter.
-- **Smells (judgement calls, label them as such):** Mysterious Name, Duplicated
-  Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches,
-  Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains,
-  Middle Man, Refused Bequest. A documented repo standard overrides any of
-  these.
+- **Smells (judgement calls, label them as such):**
+  - Mysterious Name, Duplicated Code, Feature Envy.
+  - Data Clumps, Primitive Obsession, Repeated Switches.
+  - Shotgun Surgery, Divergent Change, Speculative Generality.
+  - Message Chains, Middle Man, Refused Bequest.
+  A documented repo standard overrides any of these.
 - **Complexity check:** could a reader understand this in one pass? Is the
   change more generic than the problem needs?
 
@@ -177,12 +227,17 @@ merge / split decision with a named target.
   - If local SCA tooling is available in the environment (`npm audit`, `pip-audit`,
     `cargo audit`, `govulncheck`, `trivy`), execute it and report its exact verified
     findings.
-  - If SCA tooling is unavailable or cannot run without network access, report
-    manifest hygiene (unpinned version ranges, missing integrity hashes, unpinned
-    GitHub Actions) rather than unverified CVE claims.
-- CI: workflows pinned by commit SHA, minimal `permissions`, no secret exposure
-  to untrusted code, no `pull_request_target` with a checkout of the PR head,
-  no curl-pipe-shell, build reproducibility, caches not poisoning artifacts.
+  - If SCA tooling is unavailable or needs network access, report manifest
+    hygiene instead of unverified CVE claims. Check for unpinned version ranges,
+    missing integrity hashes and unpinned GitHub Actions.
+- CI:
+  - Workflows pinned by commit SHA.
+  - Minimal `permissions`.
+  - No secret exposure to untrusted code.
+  - No `pull_request_target` with a checkout of the PR head.
+  - No curl-pipe-shell.
+  - Build reproducibility.
+  - Caches not poisoning artifacts.
 - Repo hygiene: branch protection, needed review, signed releases, ignored
   generated files actually ignored, large binaries in history, delivered
   footprint budget.
@@ -191,76 +246,88 @@ merge / split decision with a named target.
 
 ## Characters and numbers
 
-- Invisible and bidi codepoints, zero-width characters, homoglyphs inside
-  identifiers, NBSP or smart quotes inside source strings, BOM, mixed line
-  endings, mixed tabs and spaces, missing final newline — each with its
-  consequence (hides code from review, defeats grep, breaks a compared string,
-  breaks a parser).
-- Magic constants (timeouts, retries, ports, sizes, thresholds) with no name or
-  reason; duplicate constants that must agree; protocol versions and binary
-  offsets hardcoded in several places.
+- Look for invisible and bidi codepoints, zero-width characters and homoglyphs
+  in identifiers. Check for NBSP or smart quotes inside source strings, a BOM,
+  mixed line endings, mixed tabs and spaces, and a missing final newline. Say
+  what each one breaks: review, search, string compare or parser.
+- Magic constants (timeouts, retries, ports, sizes, thresholds) with no name or reason. Duplicate constants that must agree. Protocol versions and binary offsets hardcoded in several places.
 - Numbers that came from somewhere unstated: is 4096 a page size, a limit, or a
   guess? Is the timeout in the same unit as the timer it feeds?
 
 ## Language traps
 
-- **Python:** mutable default arguments, bare `except`, `except Exception: pass`,
-  naive `datetime.now()`, `os.path` string joins instead of `pathlib` with
-  normalization, `assert` for runtime validation (stripped under `-O`), late
-  binding in closures, `is` on values, `shell=True`, regex without `re.escape`,
-  blocking calls inside `async def`.
-- **Rust:** `unsafe` without a safety argument, aliasing and lifetime assumptions
-  across FFI, `unwrap`/`expect`/`panic!` on input-reachable paths in a server,
-  `Send`/`Sync` impls asserted rather than derived, blocking work inside async,
-  lock held across `.await`, `mem::forget` and `set_len`, arithmetic overflow in
-  release, packed `repr` field references.
-- **JavaScript/TypeScript:** `any` widening an untrusted value, floating
-  promises, unawaited `forEach(async ...)`, prototype pollution via recursive
-  merge, `==` coercion, `JSON.parse` of unbounded input, `eval`, dynamic
-  `require`/`import` from input, SSR/CSR mismatch leaking server data.
+- **Python:**
+  - Mutable default arguments.
+  - Bare `except`.
+  - `except Exception: pass`.
+  - Naive `datetime.now()`.
+  - `os.path` string joins instead of `pathlib` with normalization.
+  - `assert` for runtime validation (stripped under `-O`).
+  - Late binding in closures.
+  - `is` on values.
+  - `shell=True`.
+  - Regex without `re.escape`.
+  - Blocking calls inside `async def`.
+- **Rust:** Look for `unsafe` with no safety argument, and aliasing or lifetime
+  assumptions across FFI. Check for `unwrap`/`expect`/`panic!` on input paths
+  in a server, and for `Send`/`Sync` impls that are asserted instead of
+  derived. Look for blocking work in async, a lock held across `.await`,
+  `mem::forget` or `set_len`, release-mode overflow, and packed fields.
+- **JavaScript/TypeScript:**
+  - `any` widening an untrusted value.
+  - Floating promises.
+  - Unawaited `forEach(async ...)`.
+  - Prototype pollution via recursive merge.
+  - `==` coercion.
+  - `JSON.parse` of unbounded input.
+  - `eval`.
+  - Dynamic `require`/`import` from input.
+  - SSR/CSR mismatch leaking server data.
 - **Shell/CI:** unquoted variables, `set -e` missing, `rm -rf "$VAR"` with an
   empty `VAR`, `eval` on input, world-writable temp files, secrets on the
   command line.
 - **C/C++:** unchecked length arithmetic, signed/unsigned mixing, `strcpy` family
   on input, missing null termination, double free, use after free, integer
   truncation before allocation.
-- **Go:** goroutine leaks (sending to unbuffered channel with no reader, missing
-  `context.WithCancel` cancellation, unhandled `select` default), nil interface
-  trap (typed nil stored in an `error` or `interface{}` is not `nil`, e.g.
-  `var p *Err = nil; var err error = p; err != nil`), data races on concurrent
-  map access or slice append, `sync.Mutex` or `sync.WaitGroup` copied by value,
-  unchecked errors on deferred cleanup (`defer f.Close()`), `time.After` inside
-  loops leaking uncollected timers, loop variable capture across goroutines
-  in Go < 1.22, pointer vs value receiver inconsistency on mutated fields.
-- **Java / Kotlin:** resource leaks from unclosed streams, sockets, or JDBC handles
-  (omitted try-with-resources or `.use()`), unsafe native object deserialization
-  (`ObjectInputStream`), XML External Entity (XXE) in unhardened `DocumentBuilderFactory`,
-  unbounded thread pools (`Executors.newCachedThreadPool`), double-checked locking
-  lacking `volatile`, SQL injection via string concatenation in JPA/Hibernate;
-  Kotlin `!!` operator panic paths on external payloads, `GlobalScope` breaking
-  structured concurrency, catching `Exception` and swallowing `CancellationException`
-  (breaking coroutine cancellation hierarchies), N+1 queries from lazy associations
-  accessed outside transaction scope.
-- **C# / .NET:** `async void` methods (unhandled exceptions crash the host process),
-  missing `using` / `await using` on `IDisposable` / `IAsyncDisposable` resources,
-  sync-over-async thread pool starvation (`.Result` or `.GetAwaiter().GetResult()`
-  on Task), multiple enumeration of deferred `IEnumerable` queries, raw SQL
-  interpolation in Entity Framework (`FromSqlRaw`) or Dapper, capturing outer
-  loop variables in deferred LINQ closures, unvalidated object state in model
-  binding.
+- **Go:** Look for goroutine leaks: a send to an unbuffered channel with no
+  reader, a missing `context.WithCancel` call, or an empty `select` default.
+  Check for a typed nil stored in an `error` or `interface{}` (it is not `nil`),
+  and for races on map access or slice append. Look for mutexes or wait groups
+  copied by value and unchecked deferred errors such as `defer f.Close()`.
+  Check `time.After` in loops, loop variable capture before Go 1.22, and
+  mixed pointer and value receivers on changed fields.
+- **Java / Kotlin:** Look for unclosed streams, sockets or JDBC handles, such as
+  missing try-with-resources or `.use()`. Check for unsafe
+  `ObjectInputStream`, XXE in an unhardened `DocumentBuilderFactory`, unbounded
+  thread pools, and double-checked locking without `volatile`. Look for SQL
+  built by joining strings in JPA or Hibernate. In Kotlin, check `!!` on
+  external payloads, `GlobalScope`, and catches that swallow
+  `CancellationException`. Check for N+1 queries from lazy links read outside
+  a transaction.
+- **C# / .NET:** Look for `async void` methods, because an unhandled exception
+  can crash the host. Check for missing `using` or `await using` on
+  `IDisposable` or `IAsyncDisposable` resources. Look for `.Result` or
+  `.GetAwaiter().GetResult()` on a Task, which can starve the thread pool.
+  Check for repeated `IEnumerable` reads, raw SQL in Entity Framework or
+  Dapper, outer loop variables captured by LINQ, and unchecked model binding.
 
 ## UI and accessibility
 
 - Needed states: empty, loading, error, partial/failed, offline/pending,
   success. A failed operation rendered as empty success is the highest-value
   finding in this axis.
-- Interaction: keyboard reachability and order, focus visibility and restoration,
-  destructive confirmation, disabled vs read-only vs hidden, undo, copy that
-  names the object, no dead-end states.
-- WCAG 2.2 AA quick pass: contrast (text and non-text), visible labels, error
-  identification and suggestion, target size, no keyboard trap, no motion-only
-  meaning, heading structure, meaningful alt text, status messages announced,
-  no reliance on colour alone.
+- Interaction:
+  - Keyboard reachability and order.
+  - Focus visibility and restoration.
+  - Destructive confirmation.
+  - Disabled vs read-only vs hidden.
+  - Undo.
+  - Copy that names the object.
+  - No dead-end states.
+- WCAG 2.2 AA quick pass: Check text and non-text contrast, visible labels,
+  target size, keyboard traps, and motion or colour used as the only signal.
+  Check clear errors with a suggested fix, heading order, alt text for
+  meaningful images, and status messages that screen readers announce.
 - Product flow: unnecessary steps, unclear defaults, irreversible paths without
   warning, silent scope changes, recovery impossible after an error.
 

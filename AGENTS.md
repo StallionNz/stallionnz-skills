@@ -94,6 +94,7 @@ it. Before committing anything that touches `skills/`, `README.md` or `categorie
 python tools/build_index.py --check --strict   # categories + catalog in sync, strict contract
 python tools/build_index.py                    # regenerate categories/ and catalog.json
 python tools/validate.py                       # structure, READMEs, licences, evals, links, syntax
+python tools/check_plain_english.py            # plain-English wording and sentence length
 python tools/check_links.py                    # relative Markdown links resolve
 python tools/run_evals.py                      # eval specs + deterministic fixture/script checks
 npx skills add StallionNz/stallionnz-skills --list   # discovery (needs npm/network)
@@ -110,6 +111,7 @@ the category page.
 ## House style
 
 - British spellings: `organise`, `prioritised`, `optimisation`, `licences`.
+- Plain English in skills: keep sentences under 25 words in instructions and references, and avoid jargon; run `python tools/check_plain_english.py`. Long sentences fail in `SKILL.md` and warn in supporting references.
 - Table rows: one line, sentence case, ending in a full stop.
 - Category intros say what the group is for and when to start there — not what each skill
   does; the table below already does that.

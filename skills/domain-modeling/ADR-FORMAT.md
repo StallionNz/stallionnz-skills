@@ -42,6 +42,6 @@ If a decision is easy to reverse, skip it — you'll just reverse it. If it's no
 - **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
 - **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library — just the ones that would take a quarter to swap out.
 - **Boundary and scope decisions.** "Customer data is owned by the Customer context. Other contexts reference it by ID only." The explicit no-s are as valuable as the yes-s.
-- **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
-- **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
+- **Deliberate deviations from the obvious path:** Record choices where a reasonable reader would assume the opposite. For example, "manual SQL instead of an ORM because X". These stop the next engineer from "fixing" something deliberate.
+- **Constraints not visible in the code:** Add limits a reader cannot see in the code. For example, "cannot use AWS because of compliance" or "response time under 200ms because of the partner contract".
 - **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it. Otherwise someone will suggest GraphQL again in six months.

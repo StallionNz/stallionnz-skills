@@ -22,9 +22,7 @@ Read `_xray_scan/digest.md` first, then verify anything you intend to report.
 | Releases | Version defined in N places, release notes, rollback story, platform coverage. |
 | Growth | Directories that only ever get bigger (logs, cases, caches) with no retention or cleanup path. |
 
-**Verify before reporting.** A macro claim like "there is no CI" must be checked
-against the actual tree (`ls .github/workflows .gitlab-ci.yml`), because the sweep
-only sees files it walked and bulk dirs it skipped.
+**Verify before reporting.** A macro claim like "there is no CI" must be checked against the actual tree (`ls .github/workflows .gitlab-ci.yml`). This is because the sweep only sees files it walked and bulk dirs it skipped.
 
 ---
 
@@ -72,8 +70,9 @@ Per file class, the questions that pay:
   schema versioning and migration.
 
 **Binary / vendored (Tier 3)**
-- Why is it here, who owns updating it, is it reproducible, is it pinned to a
-  version with known issues, is the same binary duplicated at different versions?
+- Ask why it is here and who owns updating it. Is it reproducible? Is it pinned
+  to a version with known issues? Is the same binary duplicated at different
+  versions?
 
 ---
 
@@ -87,14 +86,11 @@ hit you intend to report.
 - Zero-width and bidi codepoints: can hide code from review, or make two visually
   identical strings unequal. Always a finding.
 - Homoglyphs in identifiers (Cyrillic `с` in `cache`): defeats grep and review.
-- Smart quotes / NBSP / em dash *inside source*: usually a paste artifact; dangerous
-  when it lands inside a compared string, a regex, or a shell command.
+- Smart quotes / NBSP / em dash *inside source*: usually a paste artifact. Dangerous when it lands inside a compared string, a regex, or a shell command.
 - Mixed line endings and CRLF-only files: parser and diff pain, and on a
   cross-platform repo, a real contributor-experience bug.
 - BOM: breaks some parsers and shell shebangs.
-- Missing final newline, trailing whitespace, mixed tab/space indentation: cosmetic
-  alone, but they are the signature of unformatted files — check whether a formatter
-  is configured and simply not run.
+- Missing final newline, trailing whitespace, mixed tab/space indentation: cosmetic alone. But they are the signature of unformatted files. Check whether a formatter is configured and simply not run.
 - Non-ASCII letters in source: informational; check whether they are in a string
   literal (fine) or an identifier (not fine).
 
@@ -103,8 +99,7 @@ hit you intend to report.
   the author knows? Mixed conventions (`getFoo`, `get_foo`, `GetFoo`) in one module.
 - Shadowing and reuse: the same short name for three different things.
 - Public/private intent: is anything exported that should not be?
-- String literals used as control flow (comparing against raw literals in five
-  places instead of one constant) — the classic place a typo becomes a bug.
+- String literals used as control flow (comparing against raw literals in five places instead of one constant). The classic place a typo becomes a bug.
 - Regexes: catastrophically backtracking patterns, unanchored validation, `.`
   matching newlines by accident, `$` versus `\Z`.
 
@@ -133,9 +128,7 @@ grep -rnE '\b(1[0-9]{3}|[0-9]{4,})\b' --include='*.py' module | head  # magic nu
 
 ## Turning observations into findings
 
-An observation is not a finding until it has a consequence. The same line of code
-can be a finding for one project and correct for another — what makes it a finding
-is the *cost* it imposes here.
+An observation is not a finding until it has a consequence. The same line of code can be a finding for one project and correct for another. What makes it a finding is the *cost* it imposes here.
 
 | Observation | Not yet a finding | Finding |
 |---|---|---|

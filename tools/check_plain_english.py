@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Check that skill text stays in plain English.
+
+Checks two things:
+- Jargon and wordy phrases anywhere in skill Markdown, templates and eval text.
+- Long sentences (over 24 words): an error in SKILL.md, a warning in
+  supporting references and templates.
+
+Code blocks, inline code, link targets and frontmatter are ignored. Stdlib only.
+    python tools/check_plain_english.py
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKILLS = os.path.join(ROOT, "skills")
+MAX_WORDS = 24
+
+JARGON = [
+    "utilise", "utilize", "commence", "terminate", "facilitate", "leverage",
+    "ascertain", "endeavour", "endeavor", "furthermore", "moreover",
+    "subsequently", "previously", "additionally", "therefore", "thus", "hence",
+    "whilst", "amongst", "regarding", "concerning", "predominantly",
+    "comprehensive", "substantive", "discrepancy", "proliferation", "pervasive",
+    "ubiquitous", "notwithstanding", "thereby", "whereby", "heuristic",
+    "empirical", "orthogonal", "canonical", "ephemeral", "non-trivial",
+    "idempotent", "paradigm", "robust", "seamless", "holistic", "synergy",
+    "granular", "actionable", "caveat",
+]
+
+WORDY_PHRASES = [
+    "in order to", "prior to", "subsequent to", "due to the fact that",
+    "in the event that", "at this point in time", "for the purpose of",
+    "with regard to", "with respect to", "a large number of",
+    "a small number of", "on a regular basis", "in a timely manner",
+    "whether or not", "has the ability to", "is able to", "are able to",
+    "make a decision", "take into account", "keep in mind", "as a result",
+]
+
+ERRORS = []
+WARNINGS = []
+
+
+def strip_code(text):
+    text = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.DOTALL)
+    text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
+    text = re.sub(r"`[^`\n]*`", " ", text)
+    text = re.sub(r"\]\([^)]*\)", "]", text)
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"\{\{[^}]+\}\}", " ", text)
+    return text
+
+
+def check_jargon(rel, text):
+    lower = text.lower()
+    for word in JARGON:
+        for match in re.finditer(r"\b" + re.escape(word) + r"\b", lower):
+            line = text.count("\n", 0, match.start()) + 1
+            ERRORS.append("%s:%d: jargon '%s'" % (rel, line, word))
+    for phrase in WORDY_PHRASES:
+        for match in re.finditer(r"\b" + re.escape(phrase) + r"\b", lower):
+            line = text.count("\n", 0, match.start()) + 1
+            ERRORS.append("%s:%d: wordy phrase '%s'" % (rel, line, phrase))
+
+
+def check_long_sentences(rel, text, is_skill_file=False):
+    sink = ERRORS if is_skill_file else WARNINGS
+    for lineno, line in enumerate(text.splitlines(), 1):
+        line = re.sub(r"^\s*(?:#+\s+|[-*+]\s+|\d+\.\s+|>\s*|\|\s*)", "", line)
+        for part in re.split(r"(?<=[.!?])\s+", line):
+            words = [w for w in part.split() if any(ch.isalpha() for ch in w)]
+            if len(words) > MAX_WORDS:
+                sink.append(
+                    "%s:%d: long sentence (%d words, max %d): %s"
+                    % (rel, lineno, len(words), MAX_WORDS, part.strip()[:120])
+                )
+
+
+def check_eval_text(rel, data):
+    def collect(value, key=None):
+        if isinstance(value, str):
+            if key in ("prompt", "expected_output", "expectations", "rubric", "notes", "description", "reason"):
+                check_jargon(rel, value)
+        elif isinstance(value, list):
+            for item in value:
+                collect(item, key)
+        elif isinstance(value, dict):
+            for k, v in value.items():
+                collect(v, k)
+
+    collect(data)
+
+
+def main():
+    markdown_count = 0
+    eval_count = 0
+    for folder in sorted(os.listdir(SKILLS)):
+        skill_dir = os.path.join(SKILLS, folder)
+        if not os.path.isdir(skill_dir):
+            continue
+        for base, dirs, files in os.walk(skill_dir):
+            dirs[:] = [
+                d for d in dirs
+                if d not in ("scripts", "fixtures", "files", "__pycache__")
+            ]
+            for filename in files:
+                path = os.path.join(base, filename)
+                rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+                if filename in ("LICENSE", "README.md"):
+                    continue
+                if filename.endswith((".md", ".template")):
+                    markdown_count += 1
+                    raw = open(path, encoding="utf-8", errors="replace").read()
+                    clean = strip_code(raw)
+                    check_jargon(rel, clean)
+                    check_long_sentences(rel, clean, filename == "SKILL.md")
+                elif filename == "evals.json":
+                    eval_count += 1
+                    try:
+                        data = json.load(open(path, encoding="utf-8"))
+                    except Exception:  # validated elsewhere
+                        continue
+                    check_eval_text(rel, data)
+        # Check per-skill README summary lines for jargon too.
+        readme = os.path.join(skill_dir, "README.md")
+        if os.path.isfile(readme):
+            rel = os.path.relpath(readme, ROOT).replace(os.sep, "/")
+            raw = open(readme, encoding="utf-8").read()
+            for pattern in (r"\*\*What it does:\*\*.*", r"\*\*When to load it:\*\*.*"):
+                match = re.search(pattern, raw)
+                if match:
+                    check_jargon(rel, strip_code(match.group(0)))
+    for warning in WARNINGS:
+        print("warning: " + warning)
+    if ERRORS:
+        for error in ERRORS:
+            print("error: " + error)
+        print("%d error(s), %d warning(s)" % (len(ERRORS), len(WARNINGS)))
+        return 1
+    print(
+        "plain English check passed: %d skills, %d Markdown files, %d eval files, 0 errors, %d warning(s)"
+        % (len([d for d in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, d))]), markdown_count, eval_count, len(WARNINGS))
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

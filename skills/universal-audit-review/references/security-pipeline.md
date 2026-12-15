@@ -1,9 +1,6 @@
 # Security pipeline (detail for `security` mode)
 
-The phases below are separate on purpose. Discovery finds plausible candidates;
-validation decides whether they are real; attack-path analysis decides whether
-they matter and how much; only then is a severity written. Collapsing them is
-how a pattern match becomes a "critical vulnerability".
+The phases below are separate on purpose. Discovery finds plausible candidates. Validation decides whether they are real. Attack-path analysis decides whether they matter and how much. Only then is a severity written. Collapsing them is how a pattern match becomes a "critical vulnerability".
 
 ---
 

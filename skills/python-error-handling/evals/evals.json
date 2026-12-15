@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Design error handling for a batch CSV importer that should report per-row failures without aborting.",
-      "expected_output": "Validates inputs at boundaries, defines a specific exception hierarchy with context, collects per-row successes/failures, chains exceptions, and logs actionable context.",
+      "expected_output": "Validates inputs at boundaries, defines a specific exception hierarchy with context, collects per-row successes/failures, chains exceptions, and logs clear context.",
       "expectations": [
-        "Uses specific exception types with actionable messages",
+        "Uses specific exception types with clear messages",
         "Continues batch and reports per-row failures separately",
         "Chains exceptions with `raise ... from`",
         "Separates validation from processing"

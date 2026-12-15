@@ -53,8 +53,6 @@ the checked-in fixture keeps its two known failures.
   positives gets bypassed with `--no-verify` forever.
 - **Exempt frozen material explicitly.** Historic docs, archived release notes and
   reference trees are not claims about the current tree; skip them by line pattern.
-- **Assert counts, not vibes.** "no test count to verify" and "no versionCode claim to
-  verify" are intentional: they fail when docs stop stating something worth checking, so
-  the checker cannot silently degrade into checking nothing.
+- **Assert counts, not vibes.** The errors "no test count to verify" and "no versionCode claim to verify" are on purpose. They fail when docs stop stating something worth checking. That stops the checker from silently checking nothing.
 - **Grow the config with the repo.** When a drift sneaks through, add the table row that
   would have caught it, then break it once to prove the row works.

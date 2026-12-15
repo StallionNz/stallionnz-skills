@@ -2,7 +2,7 @@
 
 **What it does:** Python error handling
 
-**When to load it:** Handle Python errors well: validate input, use clear exception types, and handle partial batch failures. Use when designing validation, exception rules or robust APIs.
+**When to load it:** Handle Python errors well: validate input, use clear exception types, and handle partial batch failures. Use when designing validation, exception rules or APIs that handle errors well.
 
 **Category:** Python · **Install:** `npx skills add StallionNz/stallionnz-skills --skill python-error-handling`
 

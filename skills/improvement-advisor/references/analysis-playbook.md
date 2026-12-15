@@ -31,7 +31,7 @@ Budget roughly one third of the available effort on steps 1–2 and the rest on 
 
 Language-independent. Most real findings live here.
 
-**Silent failure.** Anything that swallows an error: bare `except`/`catch {}`, `pass` on exception, `|| true`, ignored exit codes, discarded return values, `_ =` on something that can fail, a callback whose error branch does nothing. The symptom is not the crash the user sees. It is the crash they *don't* see, followed by corrupted state or a mystery later. The fix is rarely "log it everywhere". It is to decide, at each site, whether the failure is fatal, retryable, or ignorable, and to say so in code.
+**Silent failure.** Look for anything that swallows an error. Examples: bare `except`/`catch {}`, `pass` on exception, `|| true`, ignored exit codes, discarded return values, `_ =` on something that can fail, or a callback whose error branch does nothing. The symptom is not the crash the user sees. It is the crash they *don't* see, followed by corrupted state or a mystery later. The fix is rarely "log it everywhere". It is to decide, at each site, whether the failure is fatal, retryable, or ignorable. To say so in code.
 
 **Boundaries.** Input validation belongs at the edge, once. Look for: validation duplicated in three callers (drifts apart). No validation at all on data that arrives from a file, a socket, or a subprocess. Parsing that assumes a shape (`.split(":")[1]`, `json["a"]["b"]`) where the producer is not under your control. Encoding assumed rather than declared. Paths built by string concatenation rather than a path API.
 
@@ -59,7 +59,7 @@ Language-independent. Most real findings live here.
 
 **Threading and the GIL.** Work that blocks a UI thread. `time.sleep` in a worker used as a handshake. Shared mutable state touched from two threads without a lock. A `threading.Event` never set. So a worker never exits. Daemon threads holding resources at interpreter shutdown. For `tkinter`/Qt apps, look for widget updates from a non-UI thread — that is a crash waiting for a slow machine.
 
-**Packaging.** PyInstaller/PyOxidizer specs with hard-coded absolute paths, missing `hiddenimports`, data files referenced by relative path that only exists in a dev tree, `sys._MEIPASS` handling missing or wrong. A build that has drifted from the source layout. For frozen apps, `__file__` behaviour and working-directory assumptions are a reliable source of "works on my machine" bugs.
+**Packaging.** Check PyInstaller/PyOxidizer specs for hard-coded absolute paths and missing `hiddenimports`. Check data files referenced by a relative path that only exists in a dev tree. Look for missing or wrong `sys._MEIPASS` handling. A build can drift from the source layout. For frozen apps, `__file__` behaviour and working-directory assumptions often cause "works on my machine" bugs.
 
 **Configuration.** `config.json`/`.ini`/env read in several places with different defaults. A key that nothing reads (dead feature). No schema or validation on load. So a typo silently yields a default. Writes that are not atomic (a crash mid-write truncates the file). Atomic writes. Write to a temp file, `os.replace`. Are a small, cheap, high-confidence Enhance whenever a config or state file matters.
 
@@ -93,15 +93,15 @@ Language-independent. Most real findings live here.
 
 ## 6. Other stacks, briefly
 
-**Go.** Ignored `error` returns (`_ =`), a goroutine with no exit condition, `defer` inside a loop (runs at function exit, not iteration), `context` not propagated so cancellations are lost, a `sync.WaitGroup` used without `Add` before the goroutine starts.
+**Go.** Look for ignored `error` returns (`_ =`) and goroutines with no exit condition. Check for `defer` inside a loop (it runs at function exit, not each iteration). Check that `context` is passed on so cancellations arrive, and that `sync.WaitGroup.Add` runs before the goroutine starts.
 
-**Rust.** `unwrap()`/`expect()` on inputs the program does not control, `clone()` used to escape the borrow checker in a hot path, blocking work inside an async runtime, a lock held across an `await`.
+**Rust.** Look for `unwrap()`/`expect()` on inputs the program does not control. Check for `clone()` used to escape the borrow checker in a hot path. Look for blocking work inside an async runtime, and locks held across an `await`.
 
 **C# / Java.** `catch (Exception e) {}`. `async void` outside event handlers. Disposable resources not disposed. `Task.Result` or `.Wait()` on an async path (deadlock under a synchronisation context). Connection pools left unbounded.
 
-**C / C++.** Missing bounds checks on buffers filled from outside, unchecked allocation, ownership that is unclear between caller and callee, `strcpy`/`sprintf` families, integer overflow in size arithmetic.
+**C / C++.** Look for missing bounds checks on buffers filled from outside, and unchecked allocation. Check for unclear ownership between caller and callee. Look for `strcpy`/`sprintf` families and integer overflow in size arithmetic.
 
-**Shell.** Unquoted expansions (`rm -rf $DIR` with an empty or space-containing variable), missing `set -euo pipefail`, a `cd` that can fail and leave the script in the wrong directory, `rm` without an explicit guard, temp files with predictable names.
+**Shell.** Look for unquoted expansions, such as `rm -rf $DIR` with an empty or space-containing variable. Check for a missing `set -euo pipefail`, and for a `cd` that can fail and leave the script in the wrong directory. Look for `rm` with no explicit guard, and temp files with predictable names.
 
 ## 7. Subsystem playbooks
 
@@ -129,8 +129,11 @@ Language-independent. Most real findings live here.
 
 Rework is the highest-value and highest-risk track, so it needs the most discipline. A Rework proposal is not "this code is ugly"; it is "this code was designed for a world that no longer exists". Work through this in order.
 
-1. **Name the original assumption** in one sentence. "A plugin is a function called once at boot." "There is one config file, written by one process." "The user has one session." If you cannot state it, you have a feeling, not a proposal.
-2. **Show the code that violates it.** Grep for the workarounds: special cases keyed by name, flags that only exist for one caller, `if plugin_name == ...`, a lock added to serialise writes that were assumed to be single-writer. Violations are the evidence; count them.
+1. **Name the original assumption** in one sentence. For example:
+   "A plugin is a function called once at boot." Or "One process writes one
+   config file." Or "The user has one session." If you cannot state it, you have
+   a feeling, not a proposal.
+2. **Show the code that violates it.** Grep for the workarounds. Look for special cases keyed by name, flags that exist for only one caller, and `if plugin_name == ...`. Look for a lock added to serialise writes that were assumed to have one writer. Violations are the evidence. Count them.
 3. **Check the archaeology.** `git log --follow` on the file, the number of recent commits, the phase-suffixed tests, the changelog entries for that feature. A feature with five patch-points and a phase-6 test file is telling you it has been extended past its design repeatedly. That is a much stronger case than any code-cleanliness argument.
 4. **State the new design in two or three load-bearing decisions**, not a full specification. "Plugins register hooks. Each plugin has its own config namespace. The host never names a plugin." Naming the decisions is what makes the proposal debatable. The user can disagree with a decision. But not with a vibe.
 5. **Define the migration path.** Options, roughly in order of risk: a compatibility shim that adapts old plugins to the new interface (usually right). Dual-run with the old path still active behind a flag. A conversion script for persisted data. A big-bang swap with the existing tests as the net. Say what happens to data already written by users, and whether the old format must still be readable.
@@ -155,4 +158,4 @@ These appear in nearly every generated "improvement" list and are almost never r
 - **New documentation** when the project's rules say not to create it, or when the user has not asked.
 - **Anything whose justification is that it would look better to a reviewer** rather than change what the software does.
 
-The test that catches nearly all of these: *what does the user of this software experience differently if this ships?* If the honest answer is "nothing", it is not a recommendation.
+Use this test for nearly all of these. Ask: what does the user experience differently if this ships? If the honest answer is "nothing", it is not a recommendation.

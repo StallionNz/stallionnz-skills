@@ -17,6 +17,7 @@ jobs:
       - name: Contract, links, scripts and evals
         run: |
           python tools/validate.py
+          python tools/check_plain_english.py
           python tools/check_links.py
           python tools/run_evals.py
       - name: Install smoke test

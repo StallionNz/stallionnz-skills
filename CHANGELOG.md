@@ -23,11 +23,14 @@ own StallionNz MIT licence; see `PROVENANCE.md` and `LICENCES.md`.
 - Curated eval sets for the remaining 28 skills (all 53 skills now have curated evals; 83 eval items total).
 - Per-skill README Invocation metadata, eval JSON Schema (`schemas/eval.schema.json`), `tools/search.py` catalogue search, refresh/deprecation/maintenance/tested docs, and ADR 0002.
 - Validation: README structure fields, fixture hygiene, shebang checks, oversized-skill exception list, house-style full stops and US-spelling warnings.
+- `tools/check_plain_english.py` checks skill prose, references, templates and evals for jargon and wordy phrases; long sentences fail in `SKILL.md` and warn in supporting references and templates. Wired into `make check` and CI.
 
 ### Changed
 
 - Category "Review, audit and debugging" renamed to "Review, testing and debugging" so `tdd` is correctly placed.
 - `build_index.py`: understands "Use when/whenever/for", parses quoted and nested frontmatter, no longer truncates triggers at 190 chars, adds strict checks and emits `catalog.json`.
+- All 53 skills now use the StallionNz MIT licence; old `LICENSE.txt` files were folded into `LICENSE`.
+- All `SKILL.md` files, supporting references, templates and eval prompts were rewritten in plain English; old author attribution was removed from docs and records.
 - Repaired broken references, stale paths, invalid snippets and portability issues across skills (see `PROVENANCE.md` for the exact list).
 - `ask-stallionnz` now routes the whole 53-skill collection and no longer references the missing `/handoff` skill.
 - `research`, `anti-ui-slop` and `emil-design-eng` content clarified/expanded; `android-cli` help dump moved to `references/cli-help.md`.

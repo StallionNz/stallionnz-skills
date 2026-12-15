@@ -2,9 +2,7 @@
 
 One definition governs every mode.
 
-> A finding is a claim that this code, at this commit, produces a specific
-> wrong outcome for a specific input or situation, and that the owner would fix
-> it if they knew.
+> A finding is a claim that this code, at this commit, produces a specific wrong outcome for a specific input or situation. That the owner would fix it if they knew.
 
 Anything that cannot be written in that form is advice, a question, or nothing.
 Advice belongs in a clearly-labelled "worth considering" line, never numbered
@@ -37,9 +35,7 @@ the exact missing fact named.
 | `needs_validation` | A source-grounded hypothesis is blocked by a decisive fact that is not in the repository (deployment config, proxy, runtime, provider, hardware, external service). | **No** | separate section |
 | `rejected` | Considered and refuted by source, a visible control, impossible prerequisites or absent impact. | No | discard list, kept so the next run does not re-litigate it |
 
-`needs_validation` is not a parking place for a guess. It must name: the blocked
-step, the exact fact that would resolve it, an **exposure tag** (`public` = internet/client reachable, `boundary` = inter-service/tenant boundary, `internal` = local/admin/internal only) to allow teams to prioritize triage. A safe way to get it (source
-search, owner question, sandboxed fixture) — never a live probe.
+`needs_validation` is not a parking place for a guess. It must name the blocked step. It must also name the exact fact that would resolve it. Add an **exposure tag** so teams can rank triage: `public` = internet or client reachable, `boundary` = between services or tenants, `internal` = local, admin or internal only. A safe way to get it (source search, owner question, sandboxed fixture). Never a live probe.
 
 ---
 
@@ -51,7 +47,7 @@ novelty, or how bad the pattern sounds.
 | Severity | Anchor |
 |---|---|
 | **critical** | Unauthenticated code execution, full data-store compromise, takeover of arbitrary accounts, or irreversible loss of the system's data. |
-| **high** | An explicit security control is fully defeated with real consequences (auth bypass, cross-tenant read/write, stored script execution, authenticated code execution, unauthenticated remote stop of a shared service). Or the product corrupts or loses user data on a normal path. Or it fails at the load it is expected to serve. |
+| **high** | An explicit security control is fully defeated with real consequences. Examples: auth bypass, cross-tenant read/write, stored script execution, authenticated code execution, unauthenticated remote stop of a shared service. Or the product corrupts or loses user data on a normal path. Or it fails at the load it is expected to serve. |
 | **medium** | A real boundary violation or defect with limited blast radius, uncommon preconditions, or narrow consequences. A wrong result that a user notices but can work around. Meaningful slowdown on a real path. |
 | **low** | Disclosure of non-secret internals; a defect needing sustained effort for minimal gain; a real but small cost. |
 | **info** | Confirmed and minimal impact; useful mainly as a prerequisite inside a larger finding. |
@@ -60,11 +56,7 @@ The high/medium discriminator: does the showed result *fully defeat* an
 explicit control for an action with real consequences, or only weaken it? If the
 concrete damage cannot be stated, it is lower than it feels.
 
-**Raise severity when** the risky path has no test that would fail, the defect
-is reachable from an untrusted entry point, or the code is on a path the project
-expects to serve at scale.
-**Do not raise severity** because the fix is annoying, because the code is ugly,
-or because a similar pattern was exploited somewhere else.
+**Raise severity when** the risky path has no test that would fail. Also raise it when an untrusted entry point can reach the defect. Or when the code runs on a path the project expects to serve at scale. **Do not raise severity** because the fix is annoying. This is because the code is ugly, or because a similar pattern was exploited somewhere else.
 
 ---
 
@@ -98,17 +90,20 @@ config that would confirm this is not in the repo".
   belong in `needs_validation`, not in the findings list.
 
 For security findings, confidence follows the **validation method**, not the
-bug class: a crashing proof or sanitizer report is stronger than a focused
-test, which is stronger than an interface reproduction, which is stronger than
-a static trace. Say which one produced the finding. A memory-corruption class
-validated only by reading is still `medium` confidence.
+bug class. Rank them from strongest to weakest: a crashing proof or sanitizer
+report, a focused test, an interface reproduction, then a static trace. Say
+which one produced the finding. A memory-corruption bug checked only by
+reading is still `medium` confidence.
 
-For multi-location security findings, label the locations rather than listing
-them flat: `entrypoint` (where lower-trust input enters), `root_control` (the
-check that should have stopped it), `sink` (the dangerous operation), and
-`concrete_implementation` (the subclass, codec, route branch or handler that
-actually runs). The root control is the line a fix must change; a fix at the
-wrapper alone usually leaves the sibling paths open.
+For security findings in several places, label each location instead of listing
+them flat:
+- `entrypoint`: where lower-trust input enters.
+- `root_control`: the check that should have stopped it.
+- `sink`: the dangerous operation.
+- `concrete_implementation`: the subclass, codec, route branch or handler that
+  actually runs.
+The root control is the line a fix must change. A fix only at the wrapper
+usually leaves the sibling paths open.
 
 ---
 

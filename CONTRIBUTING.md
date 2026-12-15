@@ -8,11 +8,12 @@ the contract; this page is the quick version for contributors.
 ```bash
 python tools/build_index.py --check --strict
 python tools/validate.py
+python tools/check_plain_english.py
 python tools/check_links.py
 python tools/run_evals.py
 ```
 
-Or `make check`, which runs all four (and regenerates the index first).
+Or `make check`, which runs all of these checks (and regenerates the index first).
 
 ## Adding a skill
 

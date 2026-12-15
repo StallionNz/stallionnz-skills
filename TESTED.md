@@ -8,13 +8,15 @@ Honest record of what has and has not been verified for this repository.
 - Verified on 2026-12-15:
   - `python tools/build_index.py --check --strict` — pass
   - `python tools/validate.py` — pass (53 skills, 0 errors, 0 warnings)
+  - `python tools/check_plain_english.py` — pass (0 errors, 0 warnings)
   - `python tools/check_links.py` — pass
   - `python tools/run_evals.py` — pass (all eval specs valid; deterministic fixture/script checks pass)
   - `python tools/new_skill.py` scaffolder tested in a throwaway repo copy
   - `python skills/living-docs-check/scripts/check_docs.py` fixture exits 1 with exactly two problems
   - `python skills/dj-setup/scripts/init_dj.py` + `verify_dj.py` pass in a throwaway directory and create `CHANGELOG.md`
   - `python skills/skill-creator/scripts/quick_validate.py` accepts all 53 skill folders without PyYAML
-- CI (`.github/workflows/check.yml`) mirrors the offline checks. Its `npx skills add ... --list` step is best-effort and has **not** been verified offline.
+- Smoke-test steps 1–5 passed on 2026-12-15 (step 3 fixture exited 1 with the 2 expected problems; step 4 passed in a writable temp directory, since `/tmp` is not writable in this Termux environment).
+- CI (`.github/workflows/check.yml`) mirrors the offline checks. Its `npx skills add ... --list` step is best-effort and could not be verified: `npx` exited 127 in this environment.
 
 ## Not verified here
 

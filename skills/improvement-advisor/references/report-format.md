@@ -4,7 +4,7 @@ The exact shape of the deliverable. Follow it. Consistency is what makes a long 
 
 ## Where it goes
 
-Default to **writing the report in the conversation**. Do not create a file unless the user asked for one, or the report is genuinely too long to read inline, or the project's own rules invite it.
+Default to **writing the report in the conversation**. Create a file only if the user asked for one. You can also create one if the report is too long to read inline, or if the project's rules invite it.
 
 Two reasons this matters. First, many projects explicitly forbid unsolicited documentation files. A rule like "never create documentation files unless explicitly requested" is common. And a report file left in a repo is a maintenance liability the user did not agree to. Second, the user asked for advice, not a deliverable artefact. They will act on the top item and the rest will go stale in the tree.
 
@@ -89,9 +89,9 @@ If the analysis produces twenty genuine findings, say so, present the shortlist 
 The template assumes a whole project. Adjust when it does not fit:
 
 - **One module or file**. Drop "What this is, as read" and the appendix, keep the shortlist small (one to three). Put the effort into the per-item evidence including line numbers. A single-file review earns its keep through precision.
-- **One feature**. Lead with a short restatement of what the feature now does, then run the three tracks against it: how it behaves poorly (Enhance), what it is missing relative to its purpose (Extend), whether its design still fits (Rework). This is the most common shape when the user says "look at my X system".
+- **One feature**. Restate in one or two sentences what the feature now does, then run the three tracks against it. How does it behave poorly (Enhance)? What is missing for its purpose (Extend)? Does its design still fit (Rework)? This is the most common shape when the user says "look at my X system".
 - **Before building something new** — the user may want advice on an unwritten feature. Then "What this is, as read" becomes "what exists in this area today". Rework collapses into Extend: how does this fit the existing design. What will have to change to accommodate it.
-- **A workspace of related projects**. Survey each, then report per project and add a short section on what they share, since duplicated code across sibling repos is usually the highest-value finding available and is invisible from inside any one of them.
+- **A workspace of related projects**. Survey each project, then report per project. Add a short section on what they share. Duplicated code across sibling repos is usually the highest-value finding, and you cannot see it from inside one repo.
 
 ## Tone
 

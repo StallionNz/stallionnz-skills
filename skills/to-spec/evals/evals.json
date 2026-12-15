@@ -9,7 +9,7 @@
         "Does not turn the synthesis into a new interview",
         "Separates stated decisions from open gaps",
         "Uses configured issue-tracker conventions",
-        "Produces actionable acceptance criteria"
+        "Produces clear acceptance criteria"
       ]
     },
     {

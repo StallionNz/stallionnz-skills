@@ -25,7 +25,7 @@ Inline command strings with backslashes, nested double quotes, or shell heredocs
 ## 2. Workspace scope & project root containment
 
 ### Symptom
-When asked to "scan project", "inspect files", or "audit codebase", a tool call probes an external or parent drive root rather than the active workspace root.
+When asked to "scan project", "inspect files" or "audit codebase", a tool call must not probe an external or parent drive root. It may only look at the active workspace root.
 
 ### Root cause
 The agent assumed an ambiguous or external root directory instead of anchoring strictly to the active workspace. Probing external volumes risks leaking unrelated files or hitting security filters.

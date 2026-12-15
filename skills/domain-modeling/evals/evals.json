@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Our codebase uses 'account' to mean a customer, a login identity, and a billing payer. Help clean up the domain language.",
-      "expected_output": "Identifies the overloaded term, proposes distinct canonical terms and their definitions, records the agreed vocabulary in CONTEXT.md. Offers an ADR for a hard-to-reverse decision without re-litigating settled ones.",
+      "expected_output": "Identifies the overloaded term, proposes distinct standard terms and their definitions, records the agreed vocabulary in CONTEXT.md. Offers an ADR for a hard-to-reverse decision without re-litigating settled ones.",
       "expectations": [
-        "Splits the overloaded term into clear canonical concepts",
+        "Splits the overloaded term into clear standard concepts",
         "Updates/creates CONTEXT.md glossary with definitions",
         "Offers ADR only for a consequential decision",
         "Checks existing docs/code usages rather than guessing"

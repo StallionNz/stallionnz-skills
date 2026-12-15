@@ -32,7 +32,7 @@ Realistic focused work for one developer, including tests and the boring parts.
 | 4 | A week; design decisions, migration, several integration points |
 | 5 | Multiple weeks; needs a phased plan of its own |
 
-Effort is where proposals most often lie to themselves. Estimate the version that is actually shippable. Including the tests, the migration, and the documentation change the project expects. Not the first commit that appears to work. If reality is unknowable, say the range and score the upper end, then explain the uncertainty in the Confidence justification rather than hiding it in Effort.
+Effort is where proposals most often lie to themselves. Estimate the version that is actually shippable. Including the tests, the migration. The documentation change the project expects. Not the first commit that appears to work. If reality is unknowable, give the range and score the upper end. Explain the uncertainty in the Confidence justification instead of hiding it in Effort.
 
 ### Risk
 
@@ -60,7 +60,11 @@ How sure are you that this is real, and that the fix produces the claimed result
 | 4 | You read the code, traced the call path, and can point at the specific line where it goes wrong |
 | 5 | You reproduced or measured it |
 
-Confidence is the honesty axis, and the one that collapses into optimism if you are not careful. A proposal built from a survey metric alone cannot be above 2. The metric told you where to look, not that anything is wrong there. If an item's Confidence is 1 or 2, either go read the code until it rises, or demote the item to the "worth a look" note at the end of the report rather than presenting it as a recommendation.
+Confidence measures honesty, and it drifts toward optimism if you are not
+careful. A proposal based on a survey number alone cannot score above 2. The
+number shows where to look, not that something is wrong there. If an item's
+Confidence is 1 or 2, read the code until it rises. Or move it to the "worth a
+look" note at the end instead of calling it a recommendation.
 
 ## Ranking and tie-breakers
 
@@ -94,7 +98,7 @@ The shortlist is the first screen of the report. Constraints:
 - **Everything is a 3 or a 4.** That is a refusal to prioritise. Force a spread by comparing items against each other rather than against an absolute scale: which is the biggest impact in this list? That one is a 5 relative to the others.
 - **Confidence inflated to match Impact** because you like the idea. Read the anchors again; if you did not read the code path, it is 2.
 - **Effort scored from the happy-path commit.** Add the tests and the integration.
-- **Risk scored as a gut feeling.** Ask the concrete question: if this ships broken, what does the user lose, and how would they find out?
+- **Risk scored as a gut feeling.** Ask the concrete question: if this ships broken, what does the user lose? How would they find out?
 - **Score theatre.** Four numbers with identical justifications across items are decoration. If two items score identically and for the same reasons, they are probably the same item — merge them.
 
 ## Presenting the numbers

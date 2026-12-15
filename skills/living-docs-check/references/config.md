@@ -52,9 +52,7 @@ regressing together.
 ]
 ```
 
-Each row is `[label, needle in matrix, needle in backlog, expected marker]`. Needles are
-case-insensitive substrings matched against the first line containing them — keep them
-short and distinctive so rewording the rest of the line does not break the check.
+Each row is `[label, needle in matrix, needle in backlog, expected marker]`. Needles are case-insensitive substrings matched against the first line containing them. Keep them short and distinctive so rewording the rest of the line does not break the check.
 
 ## readme_claims
 
@@ -84,10 +82,7 @@ literally repeats; a claim with `["x", "~"]` tolerates a documented limit.
 ]
 ```
 
-- `plan_done`: `[label, plan prose, [[doc, needle, allowed markers], ...]]`. The plan
-  prose must still exist (flattened, whitespace-collapsed, case-insensitive, so wrapped
-  lines and backtick formatting do not matter) and every backing row must be in an
-  allowed state.
+- `plan_done`: `[label, plan prose, [[doc, needle, allowed markers], ...]]`. The plan prose must still exist (flattened, whitespace-collapsed, case-insensitive. So wrapped lines and backtick formatting do not matter) and every backing row must be in an allowed state.
 - `plan_next`: `[label, plan prose, roadmap step needle or null, [[backlog needle,
   expected marker], ...]]`. Backlog rows must still be open; `null` means the item is not
   a numbered roadmap step, so it only needs its backlog rows.
@@ -122,10 +117,7 @@ Every `§N` reference in `refs_in` must have a `## N.` heading in `defined_in`.
 }
 ```
 
-The engine parses `compileSdk`, `targetSdk`, `minSdk`, `versionCode`, `versionName`,
-`VERSION_*` (JDK), the Gradle wrapper, AGP (inline version, `com.android.tools.build:gradle`,
-a plugin alias, or the catalog's application plugin), and dependencies from string
-coordinates plus `libs.*` accessors/bundles resolved through the version catalog.
+The engine parses `compileSdk`, `targetSdk`, `minSdk`, `versionCode`, `versionName`, `VERSION_*` (JDK), the Gradle wrapper, AGP (inline version, `com.android.tools.build:gradle`, a plugin alias, or the catalog's application plugin). Dependencies from string coordinates plus `libs.*` accessors/bundles resolved through the version catalog.
 
 `skip_line_patterns` are case-insensitive regexes; matching lines are exempt from version
 and metadata checks. Use them for docs that intentionally describe another build (a frozen

@@ -203,11 +203,7 @@ When the caller is a tool, a pipeline, or an agent, emit JSON instead of prose
 }
 ```
 
-Field rules: `schema` must be `"audit-findings/1"`; `verdict` ∈ {confirmed, needs_validation, rejected}; `severity` ∈
-{critical, high, medium, low, info} and absent for anything not `confirmed`;
-`priority` ∈ {P0..P3}; every location resolvable; `verify` never empty for a
-confirmed finding; `exposure` ∈ {public, boundary, internal} on `needs_validation`.
-Validate JSON reports with `python <skill-dir>/scripts/check_citations.py --report <report>.json --root .`.
+Field rules: `schema` must be `"audit-findings/1"`. `verdict` ∈ {confirmed, needs_validation, rejected}. `severity` ∈ {critical, high, medium, low, info} and absent for anything not `confirmed`. `priority` ∈ {P0..P3}. Every location resolvable. `verify` never empty for a confirmed finding. `exposure` ∈ {public, boundary, internal} on `needs_validation`. Validate JSON reports with `python <skill-dir>/scripts/check_citations.py --report <report>.json --root .`.
 
 ---
 

@@ -12,26 +12,24 @@
 | **DJ** | {{DJ_STATUS}} |
 
 <!--
-Fill every cell. "Unknown" is an acceptable value; a blank is not, because a blank
-reads as "fine" and this report must not imply more certainty than it has.
--->
+Fill every cell. "Unknown" is an acceptable value. A blank is not. This is because a blank reads as "fine" and this report must not imply more certainty than it has. -->
 
 ---
 
 ## 0. How to read this report
 
-- **Findings** are tagged: `[improved]` existing behaviour made better · `[upgraded]`
-  same capability raised to a materially better tier · `[new feature]` capability that
-  does not exist · `[UI/GUI/UX/GUX]` interface layer (visuals / desktop shell / flow and
-  accessibility / generative-adaptive layer).
+- **Findings** are tagged:
+  - `[improved]`: existing behaviour made better.
+  - `[upgraded]`: same capability raised to a much better level.
+  - `[new feature]`: capability that does not exist.
+  - `[UI/GUI/UX/GUX]`: interface layer (visuals, desktop shell, flow and
+    accessibility, or generative-adaptive layer).
 - Every finding carries `evidence (file:line)`, `consequence`, `confidence`,
   `impact/effort/risk` and a `verify with` command. A finding without evidence was
   removed, not softened.
 - **Coverage is stated, not implied.** Section 2 says exactly which files were read
   semantically and which were only profiled mechanically.
-- Score meanings — **impact** 1 (marginal) to 5 (users blocked or data at risk);
-  **effort** 1 (hours) to 5 (weeks); **risk** 1 (isolated, reversible) to 5 (touches
-  core behaviour or user data).
+- Score meanings. **impact** 1 (marginal) to 5 (users blocked or data at risk). **effort** 1 (hours) to 5 (weeks). **risk** 1 (isolated, reversible) to 5 (touches core behaviour or user data).
 
 ---
 
@@ -73,10 +71,7 @@ Reported straight from the sweep, never estimated.
 - **Not covered at all, and why:** {{GAPS}}
 
 <!--
-If the semantic pass was split across modules or delegated to subagents, say which
-module was covered by which pass, and name any module that got only the mechanical
-treatment. An honest partial is useful; a silent partial is a liability.
--->
+If the semantic pass was split across modules or delegated to subagents, say which module was covered by which pass. Name any module that got only the mechanical treatment. An honest partial is useful. A silent partial is a liability. -->
 
 ---
 
@@ -160,13 +155,10 @@ boundaries, overflow, float comparison. If a category is genuinely empty, write
 
 ---
 
-## 6. Pass A — comprehensive critique
+## 6. Pass A — full critique
 
 <!--
-Every finding uses this exact record shape. Deleting a field is not allowed; if a
-field genuinely does not apply, write "n/a" so a reader can tell the difference
-between "not applicable" and "not considered".
--->
+Every finding uses this exact record shape. Deleting a field is not allowed. If a field genuinely does not apply, write "n/a" so a reader can tell the difference between "not applicable" and "not considered". -->
 
 #### {{TAG}} F-{{N}}: {{SHORT_TITLE}}
 - **Evidence:** `{{FILE}}:{{LINE}}` — {{WHAT_THE_CODE_DOES}}
@@ -270,8 +262,4 @@ for the mapping rules and the exact command form.
 **Scan limits and honest limits:** {{LIMITS}}
 
 <!--
-State what this scan could not see: runtime behaviour, hardware paths, third-party
-services, Tier-3 bulk trees, anything requiring credentials or a live device. A scan
-that claims to have covered the project end to end while these remain unexamined is
-misleading, and the reader will find out the hard way.
--->
+State what this scan could not see: runtime behaviour, hardware paths, third-party services, Tier-3 bulk trees, anything requiring credentials or a live device. A scan that claims to have covered the project end to end while these remain unexamined is misleading. The reader will find out the hard way. -->

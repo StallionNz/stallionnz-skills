@@ -32,9 +32,7 @@ or someone else's.
 
 ## Pushing back
 
-Push back when the suggestion breaks existing behaviour, lacks context, violates
-YAGNI (the feature is unused — grep first), is wrong for this stack, breaks a
-compatibility promise, or conflicts with a recorded architectural decision.
+Push back when the suggestion breaks existing behaviour or lacks context. Also push back when it violates YAGNI (the feature is unused. Grep first), is wrong for this stack, breaks a compatibility promise, or conflicts with a recorded architecture decision.
 
 How: technical reasoning, the failing/passing command, the line that proves it,
 and a specific question. If the disagreement is architectural, take it to the
@@ -57,15 +55,15 @@ legitimate answer to the finding.
 
 ## If you were asked to fix, not just report
 
-The default is still read-only: an audit reports. When the owner explicitly asks
-for fixes, verify each patch before offering it — an independent read of the
-diff, or a second pass with the finding hidden — and apply only the patches the
-owner accepted. A patch that makes the finding's `verify` step pass while
-breaking an untested caller is not a fix.
+The default is still read-only: an audit reports. If the owner asks for fixes,
+verify each patch before offering it. Do an independent read of the diff, or a
+second pass with the finding hidden. Apply only the patches the owner accepted.
+A patch that passes the finding's `verify` step but breaks an untested caller
+is not a fix.
 
 ## Reviewing someone else's fix
 
-Same bar, narrower scope: did it fix the cause or the symptom, does it introduce
-a new path with no test, does it hold at the assumed load, and did it quietly
-change an interface someone else depends on. Answer in the same finding format,
-with the same evidence requirement.
+Use the same bar with a narrower scope. Did it fix the cause or the symptom?
+Does it add a new path with no test? Does it hold at the assumed load? Did it
+quietly change an interface someone else depends on? Answer in the same
+finding format, with the same evidence requirements.

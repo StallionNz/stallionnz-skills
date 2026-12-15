@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Write an AGENTS.md for a small Python service and a SKILL.md for our deployment runbook.",
-      "expected_output": "Uses concise, actionable instructions targeted at agents, includes real commands/paths only, separates stable conventions from task-specific runbook steps, uses progressive disclosure for long detail. Avoids vague advice or duplicated docs.",
+      "expected_output": "Uses concise, clear instructions targeted at agents, includes real commands/paths only, separates stable conventions from task-specific runbook steps, uses progressive disclosure for long detail. Avoids vague advice or duplicated docs.",
       "expectations": [
-        "Applies agent-facing writing principles (specific, concise, actionable)",
+        "Applies agent-facing writing principles (specific, concise, clear)",
         "Does not invent commands or paths",
         "Uses progressive disclosure/references where appropriate",
         "Keeps AGENTS.md and SKILL.md scoped to their different purposes"

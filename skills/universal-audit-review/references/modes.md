@@ -10,9 +10,9 @@ Each mode fixes scope, the minimum axes, and the artifact. The law in
 **Scope.** Whatever the user named: uncommitted work, a branch, a commit, a PR,
 a file list. Unnamed: uncommitted changes, else the last commit.
 
-**Non-git fallback:** If the audited codebase is not a git repository (tarball,
-unpacked zip, exported release), resolve comparison points via directory diff
-tools or use `--paths <dir1,dir2>` to manually scope the mechanical sweep.
+**Non-git fallback:**
+  - If the audited codebase is not a git repository (tarball, unpacked zip, exported release).
+  - Resolve comparison points via directory diff tools or use `--paths <dir1,dir2>` to manually scope the mechanical sweep.
 
 ```bash
 git status --short
@@ -35,10 +35,7 @@ unavailable.
 
 **Steps.**
 
-1. Classify each changed hunk: HIGH (auth, crypto, secrets, value, input
-   validation, external calls, permissions, data deletion, concurrency),
-   MEDIUM (business logic, state, new public API), LOW (comments, tests, logs).
-   HIGH gets the full method; LOW gets a read.
+1. Classify each changed hunk. HIGH covers auth, crypto, secrets, value, input validation, external calls, permissions, data deletion and concurrency. MEDIUM covers business logic, state and new public API. LOW covers comments, tests and logs. HIGH gets the full method. LOW gets a read.
 2. For every removed or weakened check, run `git log -L` / `git blame` on that
    range. Removed code from a commit mentioning a CVE, "security" or "fix" is
    an escalation trigger, not a nit.
@@ -80,27 +77,26 @@ excluded and why.
    directories, anomaly and credential sections. Verify each bulk directory is
    really machine output; an authored `packages/` or `bin/` silently excluded
    guts the audit — include it and say so.
-2. Macro pass: manifests, README, build and deploy config, CI, entry points,
-   tests, license, lockfile, changelog. What is conspicuously absent (no CI, no
-   lockfile, 400 MB of binaries in git, two entry points that disagree) is a
-   finding class of its own.
-3. Micro pass: every Tier 1 file read in full, Tier 2 where it carries claims,
-   Tier 3 by inventory reasoning only ("why is a 390 MB `.pdb` checked in?").
-   When Tier 1 exceeds one context window, delegate per top-level module with
-   the digest plus the finding shape, or run several labelled passes and keep a
-   running findings file. Never quietly sample.
-4. Pico pass: interpret the sweep's character and number tables — invisible and
-   bidi codepoints, homoglyphs in identifiers, NBSP or smart quotes inside
-   source, mixed endings, magic constants, unit mismatches (ms vs s, bytes vs
-   MiB), off-by-one, float equality, hardcoded ports and versions. Separate
-   informational hits (accented text in a fixture) from dangerous ones
-   (a Cyrillic letter in an identifier).
-5. Improvements, not just defects. Three tracks, each needing evidence:
-   **Enhance** (observable defect or cost in code that exists), **Extend**
-   (something in the repo points at the gap — TODO, unread config key,
-   half-built module, README promise, sibling feature), **Rework** (a named
-   design assumption now violated, plus a migration path — no migration path
-   means it is a rewrite the owner cannot afford, so cut it).
+2. Macro pass: read manifests, README, build and deploy config, CI, entry
+   points, tests, license, lockfile and changelog. Also note what is clearly
+   missing. No CI, no lockfile, 400 MB of binaries in git, or two entry points
+   that disagree are findings of their own.
+3. Micro pass: read every Tier 1 file in full. Read Tier 2 files where they
+   carry claims. Judge Tier 3 by inventory only ("why is a 390 MB `.pdb`
+   checked in?"). If Tier 1 exceeds one context window, delegate per top-level
+   module with the digest and finding shape. Or run labelled passes and keep a
+   findings file. Never quietly sample.
+4. Pico pass: read the sweep's character and number tables. Look for invisible and bidi codepoints, homoglyphs in identifiers, and NBSP or smart quotes in source. Check for mixed line endings, magic constants and unit mismatches (ms vs s, bytes vs MiB). Check for off-by-one errors, float equality, and hardcoded ports and versions. Separate harmless hits (accented text in a fixture) from dangerous ones (a Cyrillic letter in an identifier).
+5. Look for improvements, not just defects. Each track needs evidence:
+   - **Enhance:** a real defect or cost in code that exists.
+   - **Extend:**
+     - Something in the repo points at a gap.
+     - Such as a TODO.
+     - An unread config key.
+     - A half-built module.
+     - A README promise or a sibling feature.
+   - **Rework:** a named design assumption is now violated, with a migration
+     path. No migration path means a rewrite the owner cannot afford, so cut it.
 6. Score survivors: impact, effort, risk, confidence, each 1–5 with a reason.
    Rank by impact × confidence ÷ (effort × risk). Shortlist the top 3–5, force
    at least one item with effort ≤ 2, and vary the tracks.
@@ -124,10 +120,7 @@ excluded and why.
 a local-only CLI does not need a full threat model, an internet-facing daemon
 does.
 
-**Output:** `AUDIT_<PROJECT>_REPO_<YYYYMMDD>.md` in the project root (suffix
-rather than overwrite an existing same-day file), then a short chat summary:
-path, files profiled, files read in full, top three, and any limitation that
-changes how the report should be read. Do not paste the report into chat.
+**Output:** `AUDIT_<PROJECT>_REPO_<YYYYMMDD>.md` in the project root. Add a suffix instead of overwriting a same-day file. Then post a short chat summary: the path, files profiled, files read in full, the top three findings. Any limit that changes how to read the report. Do not paste the report into chat.
 
 ---
 
@@ -137,35 +130,20 @@ changes how the report should be read. Do not paste the report into chat.
 commit and whether the worktree is dirty; unreviewed local edits are not a
 second revision.
 
-**Mindset.** A security finding is a boundary violation, not a missing best
-practice. For each candidate name all of: the lower-trust principal, the
-accepted input or action, the intended control, the boundary crossed, the
-affected principal or resource, and the observed or owner-observable result.
-If any of those is missing, it is not a confirmed finding.
+**Mindset.** A security finding is a boundary violation, not a missing best practice. For each candidate, name the lower-trust principal, the accepted input or action, and the intended control. Also name the boundary crossed, the affected principal or resource, and the observed or owner-visible result. If any of those is missing, it is not a confirmed finding.
 
-**Pipeline.** `references/security-pipeline.md` carries the detail: threat
-model, candidate ledger with labelled locations, the validation ladder
-(crash → sanitizer/debugger → focused test → real interface → static trace),
-the counterevidence pass, severity/policy calibration, and variance reduction.
-Read it before hunting anything larger than a focused review.
+**Pipeline.** `references/security-pipeline.md` has the full steps. It covers the threat model and a candidate list with labelled locations. It also covers the validation ladder (crash -> sanitizer/debugger -> focused test -> real interface -> static trace), a counterevidence pass, severity and policy calibration, and variance reduction. Read it before hunting anything larger than a focused review.
 
 **Steps.**
 
-1. Map surfaces and trust zones from source: entry points (network, files, CLI,
-   IPC, deserialization, FFI, env), the controls each one passes, the sinks
-   they reach (queries, writes, renders, logs, subprocesses), and deployment
-   controls the repository does not contain.
+1. Map surfaces and trust zones from source. List entry points (network, files, CLI, IPC, deserialization, FFI, env), the controls each one passes. The sinks they reach (queries, writes, renders, logs, subprocesses). Note deployment controls the repo does not contain.
 2. Build a coverage plan before hunting: units of *surface × boundary × attack
    class*. Assign them, and update the ledger after each result. A single pass
    never exhausts a target; say so.
 3. Hunt per unit against `checklists.md` §Security, plus the language section
    for the stack. Prefer a few evidenced paths to a checklist
    dump.
-4. Trace each candidate from entrypoint to sink with exact lines, and reconstruct
-   the strongest controls already on the path (validation, identity,
-   authorization, normalization, framework, containment). A control you cannot
-   see is not a control you may assume away: `needs_validation`, with the exact
-   missing fact and a safe plan to get it.
+4. Trace each candidate from entrypoint to sink with exact lines. Reconstruct the strongest controls already on the path (validation, identity, authorization, normalization, framework, containment). A control you cannot see is not a control you may assume away. Mark it `needs_validation` with the exact missing fact and a safe plan to get it.
 5. Reproduce locally when the boundary result can be shown with a fixture,
    harness, existing test or isolated loopback call. Stop at the minimum effect
    (wrong return, unauthorized dummy record, sanitizer hit). Never continue to
@@ -175,22 +153,24 @@ Read it before hunting anything larger than a focused review.
    corrections, keep one final record per fingerprint, and record rejections so
    a later run does not re-litigate them.
 
-Execution safety, if you run anything at all: target code only inside an
-OS-enforced sandbox with no external network, an empty allowlisted environment,
-read-only target and toolchain, writes confined to one scratch directory, and
-explicit CPU/memory/process/file-size/time limits. No dependency installation.
-If any of those controls cannot be enforced, do not execute; report the missing
-capability as a `needs_validation` blocker with a safe validation plan. Use
-dummy principals and fixtures; never deployed endpoints, shared services,
-production identities or other users' data.
+If you run anything, run it only in a sandbox enforced by the OS. Give it no
+external network and an empty allowlisted environment. Mount the target and
+toolchain read-only, and allow writes to one scratch directory only. Set limits
+for CPU, memory, processes, file size and time. Do not install dependencies.
+If you cannot enforce all of these, do not run the code. Report the missing
+control as a `needs_validation` blocker with a safe validation plan. Use dummy
+users and fixtures. Never use deployed endpoints, shared services, production
+identities or other people's data.
 
 **Severity anchors** are in `finding-standard.md`. Only `confirmed` records
 carry one.
 
-**Output:** `AUDIT_<PROJECT>_SECURITY_<YYYYMMDD>.md` with an executive summary
-(severity counts, recommendation, coverage), the confirmed findings, the
-`needs_validation` list with its exposure tags (`public` / `boundary` / `internal`) and exact blockers, the rejected list, the coverage
-ledger, and the methodology and its limits. No live-probe instructions.
+**Output:** `AUDIT_<PROJECT>_SECURITY_<YYYYMMDD>.md`. Include an executive
+summary with severity counts, recommendation and coverage. List confirmed
+findings, then the `needs_validation` list with its exposure tags (`public`,
+`boundary` or `internal`) and exact blockers. Add the rejected list, the
+coverage ledger, and the method and its limits. Do not include live-probe
+instructions.
 
 ---
 
@@ -206,13 +186,7 @@ smell. Then apply the code-smell baseline in `checklists.md` §Lean as labelled
 heuristics ("possible Feature Envy"), never as violations. Skip anything tooling
 enforces.
 
-**Axis 2 — Spec.** Locate the originating spec: issue reference in commit
-messages, a path the user gave, a spec/plan file matching the branch, the
-dj track for this work. If none exists and the user says there is none,
-skip this axis and say so — do not invent a spec from the diff. Report missing
-or partial requirements, behaviour nobody asked for (scope creep), and
-requirements that look implemented but are implemented wrongly. Quote the spec
-line for each.
+**Axis 2. Spec.** Locate the originating spec. Check issue references in commit messages. Also check a path the user gave, a spec or plan file matching the branch, or the dj track for this work. If none exists and the user says there is none, skip this axis and say so. Do not invent a spec from the diff. Report missing or partial requirements, and behaviour nobody asked for (scope creep). Also report requirements that look implemented but are implemented wrongly. Quote the spec line for each.
 
 **Output:** `## Standards` and `## Spec` sections side by side, not merged and
 not reranked, then one line per axis: count and the worst item *within* that
@@ -230,23 +204,18 @@ and concurrency it runs at.
 
 1. Intake: symptom (latency, memory growth, CPU, jank, throughput), reproduction,
    environment, data scale, build type (debug builds lie about performance).
-2. Code-first: look for work repeated per item (N+1 queries, per-item syscalls,
-   re-parse per call), O(n²) over growing input, unbounded caches or lists,
-   work on the wrong thread (blocking a UI or event loop), serial I/O that could
-   be concurrent, allocation in hot loops, missing indexes, payloads that grow
-   with history.
-3. Web surfaces also: Core Web Vitals — LCP, INP (field responsiveness;
-   TBT is its lab proxy), CLS, FCP, and Speed Index — plus render-blocking
-   resources, network dependency chains, oversized or unbundled payloads,
-   layout shifts from late content, cache headers, and hydration cost. Separate
-   lab measurement (Lighthouse/trace) from field data (CrUX/RUM) and say which
-   one you have. Thresholds and metric definitions change: confirm current
-   numbers from current docs rather than quoting them from memory.
+2. Code-first: look for work repeated for each item, such as N+1 queries, per-item syscalls or parsing on every call. Look for O(n²) work over growing input, caches or lists with no limit. Work on the wrong thread (blocking a UI or event loop). Check serial I/O that could run at the same time, allocation in hot loops, missing indexes. Payloads that grow with history.
+3. For web surfaces, check Core Web Vitals: LCP, INP (TBT is its lab proxy),
+   CLS, FCP and Speed Index. Also check render-blocking resources, network
+   dependency chains, oversized or unbundled payloads, layout shifts from late
+   content, cache headers and hydration cost. Keep lab data (Lighthouse or a
+   trace) separate from field data (CrUX or RUM), and say which one you have.
+   Thresholds and metric definitions change, so confirm current numbers from
+   current docs rather than memory.
 4. Separate suspicion from measurement. Cite the loop and count its iterations;
    do not say "this may be slow". If runtime evidence is needed and
    unavailable, say exactly which measurement would settle it.
-5. Fix with the smallest change that removes the cost, and state how to verify:
-   the command, the input size, the metric, and the before/after you expect.
+5. Fix with the smallest change that removes the cost. State how to verify: the command, the input size, the metric. The before/after you expect.
 
 **Output:** inline: symptoms observed, root cause with `path:line`, measured or
 clearly-labelled-unmeasured effect, fix, verification plan. Never claim a
@@ -266,14 +235,18 @@ speed-up you have not measured.
 2. Walk needed states. Every data surface needs empty, loading, error,
    partial/failed, and offline/pending. Missing or indistinguishable states are
    findings — and a failure rendered as an empty success is the most common one.
-3. Check interaction: keyboard reachability and order, focus visibility and
-   restoration, destructive-action confirmation, disabled vs read-only vs
-   hidden, undo for anything irreversible, copy that names the object acted on.
-4. Accessibility quick pass (WCAG 2.2 AA): text contrast, non-text contrast,
-   visible labels rather than placeholder-only, error identification and
-   suggestion, target size, no keyboard trap, no motion-only meaning, language
-   and heading structure, alt text for meaningful images, status messages
-   announced.
+3. Check interaction:
+   - Keyboard reachability and order.
+   - Focus visibility and restoration.
+   - Destructive-action confirmation.
+   - Disabled vs read-only vs hidden.
+   - Undo for anything irreversible.
+   - Copy that names the object acted on.
+4. Accessibility quick pass (WCAG 2.2 AA): Check text and non-text contrast,
+   target size, keyboard traps, and visible labels instead of placeholder-only
+   fields. Check errors with a suggested fix, and make sure motion or colour is
+   not the only signal. Check page language, heading order, alt text for
+   meaningful images, and status messages read out by screen readers.
 5. Judge the flow, not the paint: extra steps, unclear defaults, silent scope
    changes, irreversible paths without warning, states the user cannot recover
    from.

@@ -6,6 +6,7 @@ Run these on a fresh clone to verify the collection end-to-end offline.
 # 1. Generated index and catalog are in sync, strict contract checks pass
 python tools/build_index.py --check --strict
 python tools/validate.py
+python tools/check_plain_english.py
 python tools/check_links.py
 
 # 2. Eval specs validate and deterministic script checks pass
@@ -30,8 +31,8 @@ for d in skills/*/; do python skills/skill-creator/scripts/quick_validate.py "$d
 npx skills add StallionNz/stallionnz-skills --list
 ```
 
-Expected: steps 1–5 exit cleanly (step 3 exits 1 by design because the fixture
-has two planted problems). Step 6 is the only network-dependent check.
+Expected: steps 1–5 exit cleanly (the fixture command in step 3 exits 1 by design
+because it has two planted problems). Step 6 is the only network-dependent check.
 
 ## What is not covered
 
