@@ -20,3 +20,6 @@ _xray_scan/
 _audit/
 SCAN_REPORT_*.md
 AUDIT_*.md
+
+# Generated model-eval files
+.model-evals/

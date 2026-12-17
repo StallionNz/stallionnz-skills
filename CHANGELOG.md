@@ -5,6 +5,13 @@ own StallionNz MIT licence; see `PROVENANCE.md` and `LICENCES.md`.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-18
+
+### Added
+
+- `tools/model_evals.py` builds a Promptfoo config to test skill routing with a model. The first run is recorded in `docs/model-evals.md`.
+- A unit test for the routing config generator.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

@@ -256,6 +256,27 @@ class CommandListTests(unittest.TestCase):
             self.assertIn(command, smoke, "smoke test is missing: " + command)
 
 
+class ModelEvalExportTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="model-evals-"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_builds_promptfoo_config(self):
+        result = run(ROOT / "tools" / "model_evals.py", "--out", self.tmp, "--max-tests", "5")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        config = (self.tmp / "promptfooconfig.yaml").read_text(encoding="utf-8")
+        self.assertEqual(config.count("\n  - description:"), 5)
+        self.assertIn("file://assert_route.js", config)
+        self.assertIn('expected: "none"', config)
+        prompt = (self.tmp / "prompt.txt").read_text(encoding="utf-8")
+        self.assertIn("{{prompt}}", prompt)
+        self.assertIn("resume-or-advance:", prompt)
+        script = (self.tmp / "assert_route.js").read_text(encoding="utf-8")
+        self.assertIn("module.exports", script)
+
+
 class RuleCheckTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="rule-check-test-"))

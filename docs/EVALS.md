@@ -7,7 +7,7 @@ All 53 skills have `evals/evals.json` (137 eval items total: 84 positive cases a
 - Every skill must have at least one positive and at least one near-miss or negative case. `tools/run_evals.py` and `tools/validate.py` enforce this.
 - **Curated** evals are written for the skill. **Baseline** evals are auto-generated starter cases. None remain currently, but new skills scaffolded by `tools/new_skill.py` start baseline until curated.
 - `python tools/run_evals.py` validates all eval files and runs offline deterministic checks (living-docs-check fixture, dj-setup init/verify + CHANGELOG, skill-creator validator on all 53 folders, `--help` on shipped scripts).
-- Agent-in-the-loop eval runs need a model harness and are not run by the repository checks.
+- Agent-in-the-loop eval runs need a model harness and are not run by the repository checks. [Model routing evals](model-evals.md) gives the optional Promptfoo check and its first result.
 
 | Skill | Items | Positive | Near-miss | Kind |
 | --- | --- | --- | --- | --- |

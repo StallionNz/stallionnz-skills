@@ -48,7 +48,7 @@ Honest record of what has and has not been verified for this repository.
   - `python tools/check_rules.py` — pass (5 rules, 33 citations in 53 SKILL.md files, 0 warnings)
   - `python tools/check_docs.py` — pass (64 checks, 14 docs)
   - `python tools/run_evals.py` — pass (137 eval items)
-  - `python -m unittest discover -s tests -v` — pass (20 tests)
+  - `python -m unittest discover -s tests -v` — pass (21 tests)
 
 ## Not verified here
 
