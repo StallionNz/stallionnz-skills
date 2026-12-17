@@ -18,7 +18,7 @@
     ]
   },
   "stale": {
-    "83 eval items": "old eval count; the repo now has 136 eval items (83 positive, 53 near-miss)"
+    "83 eval items": "old eval count; the repo now has 137 eval items (84 positive, 53 near-miss)"
   },
   "required_phrases": [
     [
@@ -38,12 +38,12 @@
     ],
     [
       "docs/smoke-test.md",
-      "136 eval items",
+      "137 eval items",
       "smoke test does not state the current eval total"
     ],
     [
       "docs/EVALS.md",
-      "136 eval items",
+      "137 eval items",
       "EVALS.md does not state the current eval total"
     ],
     [

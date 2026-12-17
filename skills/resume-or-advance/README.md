@@ -8,11 +8,11 @@
 
 **Invocation:** model- or user-invoked as needed.
 
-**In the folder:** `SKILL.md`, `LICENSE`, `evals/` (1 file).
+**In the folder:** `SKILL.md`, `LICENSE`, `evals/` (1 file), `assets/` (1 file).
 
 **Licence:** MIT (`LICENSE`) — source: in-house (StallionNz) (Copyright (c) 2026 StallionNz).
 
-**Local changes:** none.
+**Local changes:** Added a short HANDOFF.md template in assets/templates/HANDOFF.md.template.
 
 **Related skills:** [`wait-what`](../wait-what/SKILL.md), [`ask-stallionnz`](../ask-stallionnz/SKILL.md).
 

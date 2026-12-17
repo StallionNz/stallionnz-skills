@@ -2,7 +2,7 @@
 """Cross-check living project docs against the code, tests and build files.
 
 Usage:
-    python scripts/check_docs.py [--config tools/docs_check.json] [--root .]
+    python check_docs.py [--config tools/docs_check.json] [--root .]
 
 The JSON config holds every project-specific choice. These include doc names,
 feature and backlog map tables, claim patterns, build file layout, and what

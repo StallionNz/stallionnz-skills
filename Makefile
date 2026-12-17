@@ -45,3 +45,4 @@ check: index
 	$(PYTHON) tools/check_rules.py
 	$(PYTHON) tools/check_docs.py
 	$(PYTHON) tools/run_evals.py
+	$(PYTHON) -m unittest discover -s tests

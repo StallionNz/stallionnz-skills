@@ -229,6 +229,33 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+class SharedToolTests(unittest.TestCase):
+    def test_check_docs_copies_match(self):
+        repo_copy = (ROOT / "tools" / "check_docs.py").read_text(encoding="utf-8").replace("\r\n", "\n")
+        skill_copy = (
+            ROOT / "skills" / "living-docs-check" / "scripts" / "check_docs.py"
+        ).read_text(encoding="utf-8").replace("\r\n", "\n")
+        self.assertEqual(repo_copy, skill_copy)
+
+
+class CommandListTests(unittest.TestCase):
+    def test_make_check_lists_match_ci_and_smoke(self):
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        check_block = makefile.split("check: index", 1)[1]
+        commands = []
+        for line in check_block.splitlines():
+            line = line.strip()
+            if line.startswith("$(PYTHON)"):
+                commands.append(line.replace("$(PYTHON)", "python", 1))
+        commands.append("python -m unittest discover -s tests")
+        self.assertTrue(commands)
+        ci = (ROOT / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
+        smoke = (ROOT / "docs" / "smoke-test.md").read_text(encoding="utf-8")
+        for command in commands:
+            self.assertIn(command, ci, "CI workflow is missing: " + command)
+            self.assertIn(command, smoke, "smoke test is missing: " + command)
+
+
 class RuleCheckTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="rule-check-test-"))

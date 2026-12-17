@@ -1,6 +1,6 @@
 # Evals
 
-All 53 skills have `evals/evals.json` (136 eval items total: 83 positive cases and 53 near-miss cases).
+All 53 skills have `evals/evals.json` (137 eval items total: 84 positive cases and 53 near-miss cases).
 
 - **Positive** evals ask for something the skill should handle. They have `"type": "positive"` and `"should_trigger": true`.
 - **Near-miss** and **negative** evals ask for something a neighbour skill should handle instead. They have `"type": "near_miss"` or `"negative"` and `"should_trigger": false`.
@@ -43,7 +43,7 @@ All 53 skills have `evals/evals.json` (136 eval items total: 83 positive cases a
 | `python-testing-patterns` | 2 | 1 | 1 | curated |
 | `research` | 3 | 2 | 1 | curated |
 | `resolving-merge-conflicts` | 3 | 2 | 1 | curated |
-| `resume-or-advance` | 3 | 2 | 1 | curated |
+| `resume-or-advance` | 4 | 3 | 1 | curated |
 | `scaffold-exercises` | 3 | 2 | 1 | curated |
 | `setup-pre-commit` | 2 | 1 | 1 | curated |
 | `setup-stallionnz-skills` | 2 | 1 | 1 | curated |

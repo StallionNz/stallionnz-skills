@@ -29,7 +29,7 @@ That first pass only asked whether the ideas exist. It did not look for methods 
 | Model-eval runner (4.3) | Promptfoo, NVIDIA SkillEvaluator, skills-eval SDK, skill-eval-harness | Several 2026 eval tools went quiet, archived or shut down. | Do not build; use Promptfoo later |
 | Dry-run everywhere (4.3) | Done for the four write-heavy scripts in this pass | Useful and cheap. | Done |
 | Multi-harness export (4.3) | `agents/openai.yaml` now exists for all 53 skills | Done. | Done |
-| Prompt budget guard (4.3) | Longest `SKILL.md` is 82 lines | Cheap warning if we want it. | Optional |
+| Prompt budget guard (4.3) | Longest `SKILL.md` is 83 lines (2026-12-18) | Warning over 200 lines added in `tools/validate.py`. | Done |
 | Tags and search (4.3) | `tools/search.py`, `catalog.json`, skills CLI search | Small gain. | Optional |
 
 ## Findings
@@ -116,7 +116,8 @@ A new `agent-styles` skill would copy host features and push weak patterns.
 
 1. Do not build the flow engine, `agent-styles`, `skill-lint`, or the other new skills. Most exist, and evidence for gain is weak.
 2. Keep `docs/recipes.md` as the flow guide.
-3. Optional, only on real pain:
+3. Status (2026-12-18): the prompt-budget warning and the `HANDOFF.md` template are done. Model evals stay for later.
+4. Optional, only on real pain:
    - Add a short `HANDOFF.md` template and one line in `resume-or-advance`.
    - Add a prompt-budget warning to `validate.py`.
    - Use Promptfoo or SkillEvaluator later to measure skill triggers.
@@ -124,7 +125,7 @@ A new `agent-styles` skill would copy host features and push weak patterns.
 
 ## New methods: make the library measure itself
 
-This repo has data that most skill libraries do not have: 136 typed evals, 53 skill descriptions, one router, and a strict offline checker. Four methods use that data in a new way. None copies a flow engine, a style skill, or an eval runner.
+This repo has data that most skill libraries do not have: 137 typed evals, 53 skill descriptions, one router, and a strict offline checker. Four methods use that data in a new way. None copies a flow engine, a style skill, or an eval runner.
 
 | Method | What is new | Cost | When |
 | --- | --- | --- | --- |

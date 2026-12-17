@@ -43,5 +43,5 @@ because it has two planted problems). Step 6 is the only network-dependent check
 
 Agent-in-the-loop evals (whether models actually follow each skill and trigger
 it correctly) need a harness/model and are not run by `run_evals.py`. The 53
-`evals/evals.json` files (136 eval items: 83 positive and 53 near-miss, all curated)
+`evals/evals.json` files (137 eval items: 84 positive and 53 near-miss, all curated)
 are the inputs for those runs (see `docs/EVALS.md`).

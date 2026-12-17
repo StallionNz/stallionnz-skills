@@ -27,6 +27,8 @@ stay in sync when you fix a bug in one:
   `skills/project-xray-deep-scan-triscale-audit/scripts/check_report_citations.py`.
 - Sweeps: `skills/universal-audit-review/scripts/audit_sweep.py` and
   `skills/project-xray-deep-scan-triscale-audit/scripts/xray_sweep.py`.
+- Doc checks: `tools/check_docs.py` and `skills/living-docs-check/scripts/check_docs.py`
+  (these two copies must stay identical; `tests/test_skill_scripts.py` checks this).
 
 Each has a different report format and CLI, so do not merge them yet. Fix the
 same root cause in every copy, and note the change in `CHANGELOG.md`.

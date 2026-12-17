@@ -25,8 +25,8 @@ and one consistent licence.
    (`disable-model-invocation`, `argument-hint`) and a Local changes line that must
    match `provenance.json` (enforced by validation).
 6. **`SKILL.md` files stay under 400 lines.** `tools/validate.py` keeps an
-   exception list, which is currently empty. Long detail goes in linked
-   reference files.
+   exception list, which is currently empty. It warns over 200 lines to guard
+   the prompt budget. Long detail goes in linked reference files.
 7. **Repo-owned docs use British spelling and sentence-case table rows**; validation
    checks README table purposes end with a full stop and warns on American spellings
    in repo-owned docs/tools.

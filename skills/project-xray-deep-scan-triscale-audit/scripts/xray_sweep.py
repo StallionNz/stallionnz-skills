@@ -871,9 +871,9 @@ def analyze(root: str, args) -> dict:
     sizes = sorted(records, key=lambda r: -r["bytes"])[:15]
     longest = sorted([r for r in records if r.get("max_line")], key=lambda r: -r["max_line"])[:10]
 
-    # Mechanical test-gap signal: source files whose stem never appears in any
-    # test-looking path. This is cheap, and it points the full read at the files
-    # most likely to hide regressions.
+    # Mechanical test-naming signal: source files whose stem never appears in
+    # any test-looking path. This is cheap and is not a coverage measure;
+    # tests may call these files by path from a shared test file.
     test_blob = " ".join(r["path"].lower() for r in records if r.get("tests"))
     untested = []
     for r in records:
@@ -1047,8 +1047,9 @@ def digest_md(d: dict, max_lines: int = 260) -> str:
         a("Symbol flags: " + ", ".join(f"`{k}` x{v}" for k, v in list(d["symbols"].items())[:24]))
         a("")
     if d.get("untested_source_count"):
-        a(f"Test-gap signal: {d['untested_source_count']} Tier-1 source files whose name appears "
-          f"nowhere in a test path. First: " + ", ".join(f"`{p}`" for p in d["untested_source"][:8]))
+        a(f"Test-naming signal: {d['untested_source_count']} Tier-1 source files whose name appears "
+          f"nowhere in a test path (not a coverage measure; shared tests can still call them). First: "
+          + ", ".join(f"`{p}`" for p in d["untested_source"][:8]))
         a("")
     if d["duplicates"]:
         a(f"Duplicate content: {len(d['duplicates'])} hash group(s), ~{bsize(d['duplicate_wasted_bytes'])} in redundant copies. Top:")

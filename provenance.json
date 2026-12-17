@@ -183,7 +183,8 @@
       "licence": "MIT",
       "licence_file": "LICENSE",
       "local_modifications": [
-        "Link check resolves relative links from the doc's own folder"
+        "Link check resolves relative links from the doc's own folder",
+        "Script usage line in the docstring is repo-neutral"
       ]
     },
     "loop-me": {
@@ -301,7 +302,7 @@
       "pinned_revision": null,
       "licence": "MIT",
       "licence_file": "LICENSE",
-      "local_modifications": []
+      "local_modifications": ["Added a short HANDOFF.md template in assets/templates/HANDOFF.md.template"]
     },
     "scaffold-exercises": {
       "source": "in-house (StallionNz)",

@@ -123,6 +123,15 @@ def check_skill_validator():
 
 
 def check_scripts_help():
+    # These scripts take a path argument and have no --help flag.
+    # quick_validate.py is checked for every skill by check_skill_validator().
+    no_help = {
+        "improve_description.py",
+        "package_skill.py",
+        "quick_validate.py",
+        "run_eval.py",
+        "run_loop.py",
+    }
     for folder in sorted(os.listdir(SKILLS)):
         scripts_dir = os.path.join(SKILLS, folder, "scripts")
         if not os.path.isdir(scripts_dir):
@@ -131,7 +140,7 @@ def check_scripts_help():
             if not filename.endswith(".py"):
                 continue
             path = os.path.join(scripts_dir, filename)
-            if filename in ("__init__.py",) or folder == "skill-creator":
+            if filename == "__init__.py" or filename in no_help:
                 continue
             result = run([sys.executable, path, "--help"])
             if result.returncode != 0:

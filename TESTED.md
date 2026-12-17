@@ -35,6 +35,21 @@ Honest record of what has and has not been verified for this repository.
   - `python -m unittest discover -s tests -v` — pass (18 tests)
   - `bash -n` on all 5 shell files — pass
 
+## Offline checks after scan follow-up (verified)
+
+- Environment: Windows, Python 3.14.6, Git Bash.
+- Verified on 2026-12-18:
+  - `python tools/build_index.py --check --strict` — pass
+  - `python tools/validate.py` — pass (53 skills, 0 errors; shell syntax skipped with 5 Windows warnings)
+  - `python tools/check_plain_english.py` — pass (0 errors, 0 warnings)
+  - `python tools/check_links.py` — pass
+  - `python tools/check_skill_files.py` — pass (93 files)
+  - `python tools/check_triggers.py` — pass (53 skills, 47 near-miss routes checked, 6 skip near-misses, 4 tie warnings)
+  - `python tools/check_rules.py` — pass (5 rules, 33 citations in 53 SKILL.md files, 0 warnings)
+  - `python tools/check_docs.py` — pass (64 checks, 14 docs)
+  - `python tools/run_evals.py` — pass (137 eval items)
+  - `python -m unittest discover -s tests -v` — pass (20 tests)
+
 ## Not verified here
 
 - Actual model-harness execution of the 53 evals (`evals/evals.json`); these are specs for an agent-in-the-loop runner.

@@ -42,6 +42,20 @@
         "Does not load the resume-or-advance skill for this request",
         "Points to the skill that fits the request"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "The previous turn stopped mid-task after a dropped connection. HANDOFF.md is in the project root. Continue the work, and write a new handoff note when you stop.",
+      "expected_output": "Reads HANDOFF.md first, checks the listed state against the files, continues from the next step, and writes a new HANDOFF.md from the template before stopping if work remains.",
+      "files": [],
+      "expectations": [
+        "Reads HANDOFF.md in the project root before other checks",
+        "Verifies the state listed in HANDOFF.md against the real files before continuing",
+        "Does not repeat steps the handoff says are done",
+        "Writes HANDOFF.md using assets/templates/HANDOFF.md.template when work stops mid-task"
+      ],
+      "type": "positive",
+      "should_trigger": true
     }
   ]
 }

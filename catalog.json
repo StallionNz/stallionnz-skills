@@ -885,6 +885,7 @@
         "README.md",
         "SKILL.md",
         "agents/openai.yaml",
+        "assets/templates/HANDOFF.md.template",
         "evals/evals.json"
       ],
       "licence": {

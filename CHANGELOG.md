@@ -5,6 +5,23 @@ own StallionNz MIT licence; see `PROVENANCE.md` and `LICENCES.md`.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
+### Added
+
+- Prompt-budget warning in `tools/validate.py` when a `SKILL.md` is over 200 lines.
+- Short `HANDOFF.md` template shipped with `resume-or-advance`, plus one line in the skill to read and write it.
+- Eval case for the HANDOFF step in `resume-or-advance`.
+- Tests that the `check_docs.py` copies match and that `Makefile`, CI and `docs/smoke-test.md` command lists agree.
+
+### Fixed
+
+- `make check` now runs the unit tests.
+- `docs/MAINTENANCE.md` lists the `check_docs.py` copy pair, and the repo copy's usage line is corrected.
+- `tools/run_evals.py` no longer hides `skill-creator` scripts: scripts with no `--help` flag are listed explicitly.
+- The sweep test-gap label now says it is a naming signal, not a coverage measure.
+- The longest `SKILL.md` count in the research doc is now 83 lines.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

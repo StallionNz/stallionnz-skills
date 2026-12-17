@@ -8,6 +8,8 @@ license: MIT
 
 ## If the last turn was cut off
 
+Read `HANDOFF.md` in the project root first, if it exists. Write one with [assets/templates/HANDOFF.md.template](assets/templates/HANDOFF.md.template) when work stops mid-task.
+
 1. Find the last completed step. Check the todo list, file state, shell output and `git status` or `git log`.
 2. Confirm what is done before doing it again. Do not repeat steps that already succeeded.
 3. If a file write or commit was half done, check its real state first.

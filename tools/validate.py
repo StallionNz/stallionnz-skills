@@ -318,6 +318,7 @@ def check_generated():
 
 
 HUGE_SKILL_EXCEPTIONS = set()
+PROMPT_BUDGET_LINES = 200
 AMERICAN_SPELLINGS = [
     "organize", "organized", "organization", "prioritize", "prioritized",
     "optimize", "optimized", "optimization", "behavior", "behaviors",
@@ -337,6 +338,8 @@ def check_hygiene_and_style():
             lines = len(open(skill_md, encoding="utf-8").read().splitlines())
             if lines > 400 and folder not in HUGE_SKILL_EXCEPTIONS:
                 error("SKILL.md over 400 lines without documented exception: %s (%d)" % (folder, lines))
+            elif lines > PROMPT_BUDGET_LINES:
+                warn("SKILL.md over %d lines may waste prompt budget: %s (%d)" % (PROMPT_BUDGET_LINES, folder, lines))
         scripts_dir = os.path.join(skill_dir, "scripts")
         if os.path.isdir(scripts_dir):
             for base, dirs, files in os.walk(scripts_dir):
