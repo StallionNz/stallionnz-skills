@@ -57,7 +57,8 @@ Rules of thumb:
 - `LICENCES.md` at the root records the MIT licence for every skill. Update its table
   whenever a skill arrives or leaves; use the same StallionNz MIT licence file.
 - Every skill also has `evals/evals.json` (curated or baseline; see `docs/EVALS.md`),
-  a `README.md` with licence/source/backlinks, and an entry in `provenance.json`.
+  with at least one positive and one near-miss eval, a `README.md` with
+  licence/source/backlinks, and an entry in `provenance.json`.
 - Local modification record: `provenance.json` (machine-readable) and `PROVENANCE.md`. Keep
   the per-skill README's "Local changes" line in step.
 
@@ -96,7 +97,12 @@ python tools/build_index.py                    # regenerate categories/ and cata
 python tools/validate.py                       # structure, READMEs, licences, evals, links, syntax
 python tools/check_plain_english.py            # plain-English wording and sentence length
 python tools/check_links.py                    # relative Markdown links resolve
+python tools/check_skill_files.py              # support files are named in SKILL.md
+python tools/check_triggers.py                 # near-miss prompts route to the named skill
+python tools/check_rules.py                    # shared rules keep one wording and cite IDs
+python tools/check_docs.py                     # living docs: stale phrases, links, required phrases
 python tools/run_evals.py                      # eval specs + deterministic fixture/script checks
+python -m unittest discover -s tests           # tool and script tests
 npx skills add StallionNz/stallionnz-skills --list   # discovery (needs npm/network)
 make check                                     # all offline checks in one command
 ```
@@ -108,10 +114,16 @@ description without a trigger clause in `--strict`, or a category whose heading 
 disagrees with its rows. `--strict` does not truncate triggers; the full trigger appears on
 the category page.
 
+## DJ workspace
+
+Track plans and DJ workspace docs live in `dj/`. Read [`dj/tool_use_rules.md`](dj/tool_use_rules.md) for tool safety rules, and [`dj/tracks.md`](dj/tracks.md) for the active and archived track list.
+
 ## House style
 
 - British spellings: `organise`, `prioritised`, `optimisation`, `licences`.
 - Plain English in skills: keep sentences under 25 words in instructions, references and script comments/docstrings, and avoid jargon. Run `python tools/check_plain_english.py`. Long sentences fail in `SKILL.md` and warn in supporting files.
+- Shared rules live in `rules/guardrails.md`: one ID, one sentence, one `rule:<id>` citation per use. A skill that states a rule cites its ID on the same line. Run `python tools/check_rules.py` after changing rule text.
+- Living-doc claims live in `tools/docs_check.json`: stale phrases and required sentences checked by `python tools/check_docs.py`.
 - Table rows: one line, sentence case, ending in a full stop.
 - Category intros say what the group is for and when to start there — not what each skill
   does; the table below already does that.

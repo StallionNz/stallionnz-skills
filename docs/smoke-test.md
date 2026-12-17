@@ -8,10 +8,15 @@ python tools/build_index.py --check --strict
 python tools/validate.py
 python tools/check_plain_english.py
 python tools/check_links.py
+python tools/check_skill_files.py
+python tools/check_triggers.py
+python tools/check_rules.py
+python tools/check_docs.py
 
-# 2. Eval specs validate and deterministic script checks pass
+# 2. Eval specs validate, deterministic script checks pass, and tests pass
 python tools/run_evals.py
 python tools/run_evals.py --list
+python -m unittest discover -s tests -v
 
 # 3. Spot-check a deterministic skill fixture (must exit 1 with 2 problems)
 python skills/living-docs-check/scripts/check_docs.py \
@@ -38,5 +43,5 @@ because it has two planted problems). Step 6 is the only network-dependent check
 
 Agent-in-the-loop evals (whether models actually follow each skill and trigger
 it correctly) need a harness/model and are not run by `run_evals.py`. The 53
-`evals/evals.json` files (83 eval items, all curated) are the inputs for those runs
-(see `docs/EVALS.md`).
+`evals/evals.json` files (136 eval items: 83 positive and 53 near-miss, all curated)
+are the inputs for those runs (see `docs/EVALS.md`).

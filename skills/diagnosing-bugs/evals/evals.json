@@ -11,7 +11,9 @@
         "Redacts credentials in commands/output",
         "Uses history/bisection to narrow the change",
         "Produces a regression test or documented missing seam before closing"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -21,6 +23,19 @@
         "Does not over-engineer a simple failure",
         "Still establishes cause and a failing regression test before fixing",
         "Mentions systematic-debugging/tdd as companions when appropriate"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "We already found the cause. Add a failing regression test first.",
+      "expected_output": "No diagnosis is needed. Use tdd.",
+      "expectations": [
+        "Does not load the diagnosing-bugs skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

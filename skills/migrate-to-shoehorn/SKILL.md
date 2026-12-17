@@ -1,6 +1,7 @@
 ---
 name: migrate-to-shoehorn
 description: Replace `as` type casts in tests with `@total-typescript/shoehorn` partial test data. Use when the user mentions shoehorn or wants to remove `as` casts from tests.
+license: MIT
 ---
 
 # Migrate tests to shoehorn

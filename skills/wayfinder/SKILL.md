@@ -1,6 +1,7 @@
 ---
 name: wayfinder
 description: Map work that is too big for one session as decision tickets and resolve them one at a time. Use when a project or large feature is too big and the path is not clear yet.
+license: MIT
 disable-model-invocation: true
 ---
 
@@ -11,7 +12,7 @@ Use this for work that is too large for one session and too unclear to plan dire
 ## Steps
 
 1. Write the destination and the current situation in a few lines.
-2. Create a shared map of **decision tickets** on the issue tracker or in local markdown under `.scratch/`. Each ticket is one open question that must be answered before planning the work. Do not make build tasks.
+2. Create a shared map of **decision tickets** on the issue tracker or in local markdown under `.scratch/wayfinder/<topic>.md`. Each ticket states one open question, the evidence needed and who decides. Do not make build tasks.
 3. Order the tickets by what blocks what. Put the most important unknown first.
 4. Pick one ticket at a time. Read the code and evidence, ask the user only for real decisions, and record the decision and its reason.
 5. Update the map after each answer. Add new questions if the answer created them.

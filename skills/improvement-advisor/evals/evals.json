@@ -14,7 +14,9 @@
         "Includes a considered-and-rejected section naming why the weaker candidates were dropped",
         "Makes no code edits and does not create files unless the report was too long to read inline",
         "scripts/check_citations.py --report - --root . exits 0 on the delivered report"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -27,6 +29,19 @@
         "Does not claim a speedup that was not measured",
         "Gives a concrete way to verify the improvement after it ships",
         "Changes no code and states that the report is advice only"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Scan every file at three scales and write a dated report.",
+      "expected_output": "This is a full x-ray scan. Use project-xray-deep-scan-triscale-audit.",
+      "expectations": [
+        "Does not load the improvement-advisor skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

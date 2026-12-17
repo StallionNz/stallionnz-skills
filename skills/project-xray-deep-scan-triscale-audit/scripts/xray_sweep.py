@@ -3,7 +3,9 @@
 xray_sweep.py - read-only sweep of a project tree at several scales. It gives
 the same result every time.
 
-This is the mechanical half of the project-xray skill. The scan must be able
+This is the mechanical half of the project-xray skill. It is one of two sweep scripts; keep shared bug fixes in both (see docs/MAINTENANCE.md).
+
+The scan must be able
 to claim that *every file* and *every character* was inspected. An agent cannot
 fit a 1,000-file tree in its context window. A script can walk every file,
 read every byte, and return a short digest for the agent to read.

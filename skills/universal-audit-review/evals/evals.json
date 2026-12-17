@@ -14,7 +14,9 @@
         "States what was read in full, skimmed and not read",
         "Does not edit, revert or commit any file",
         "Any unverified hypothesis is labelled needs_validation and carries no severity"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -29,7 +31,9 @@
         "Any committed secret is recorded by path, line and pattern only, with no value reproduced",
         "python scripts/check_citations.py --report <report>.md --root . exits 0",
         "The chat summary repeats the one-line verdict rather than restating every finding"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 3,
@@ -42,6 +46,19 @@
         "Gives an explicit ship or do-not-ship verdict, not only a findings list",
         "Does not assign severity to anything it could not verify, and labels such items needs_validation",
         "States what was not checked, including anything that needed a machine or device it did not have"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Run a tri-scale scan of the whole repo and write a dated report.",
+      "expected_output": "This is the x-ray scan. Use project-xray-deep-scan-triscale-audit.",
+      "expectations": [
+        "Does not load the universal-audit-review skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # StallionNz Skills
 
-A working collection of [Agent Skills](https://skills.sh) — the `SKILL.md` folders I actually use day to day for planning, reviewing, debugging, designing, writing and tooling. 53 skills, collected from a handful of packs plus a few written in-house for this org.
+A working collection of [Agent Skills](https://skills.sh) — the `SKILL.md` folders I actually use day to day for planning, reviewing, debugging, designing, writing and tooling. 53 skills, maintained in-house by StallionNz.
 
 Nothing here is vendor-locked: a skill is just a folder with a `SKILL.md` (frontmatter + instructions), sometimes with `scripts/`, `references/` and `assets/` beside it.
 
@@ -36,6 +36,7 @@ The CLI finds skills at the repo root, under `skills/` (three levels deep at mos
 - [`categories/`](categories/README.md) — one index page per category: what the group is for, an install line for just those skills, and each skill's trigger.
 - `skills/<name>/README.md` — a plain-English summary beside every skill: what it does, when to load it, the install line, licence/source, related skills and what else is in the folder.
 - [`docs/recipes.md`](docs/recipes.md) — worked chains of skills (idea → ship, bug → fix, inherited repo, writing pipeline).
+- [`rules/guardrails.md`](rules/guardrails.md) — shared rule IDs and one sentence per rule; a skill cites `rule:<id>` where it states a rule. `ask-stallionnz` lists each ID and sentence for installed copies.
 - [`docs/glossary.md`](docs/glossary.md) · [`docs/compatibility.md`](docs/compatibility.md) · [`docs/EVALS.md`](docs/EVALS.md) · [`docs/HEALTH.md`](docs/HEALTH.md) · [`docs/smoke-test.md`](docs/smoke-test.md) — terms, harness notes, eval coverage, skill health table and the offline smoke test.
 - [`catalog.json`](catalog.json) — machine-readable catalogue generated from this README plus frontmatter.
 - [`LICENCES.md`](LICENCES.md) · [`PROVENANCE.md`](PROVENANCE.md) — licence sources and recorded local modifications; root tooling/docs are MIT ([`LICENSE`](LICENSE)), skill folders keep their own licences.
@@ -43,7 +44,7 @@ The CLI finds skills at the repo root, under `skills/` (three levels deep at mos
 - [`docs/REFRESHING.md`](docs/REFRESHING.md) · [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) · [`docs/DEPRECATIONS.md`](docs/DEPRECATIONS.md) · [`TESTED.md`](TESTED.md) — refresh/retire policy, quarterly checklist, rename history and what has actually been verified.
 - [`CHANGELOG.md`](CHANGELOG.md) · [`SECURITY.md`](SECURITY.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
-The category pages and `catalog.json` are generated from the tables below plus each `SKILL.md` frontmatter: change this README, then run `python tools/build_index.py`. Run `make check` (or CI) before committing: it validates structure, links, scripts, evals and generated files.
+The category pages and `catalog.json` are generated from the tables below plus each `SKILL.md` frontmatter: change this README, then run `python tools/build_index.py`. Run `make check` (or CI) before committing: it validates structure, links, scripts, evals, living-docs claims and generated files.
 
 ## What's inside
 
@@ -60,7 +61,7 @@ The category pages and `catalog.json` are generated from the tables below plus e
 | `grilling` | Stress-test a plan, decision or idea by being grilled about it relentlessly. |
 | `grill-me` | A relentless interview to sharpen a plan or design. |
 | `grill-with-docs` | The same interview, but it writes ADRs and a glossary as it goes. |
-| `ask-stallionnz` | Router skill: asks which skill or flow fits the situation, across this repo. |
+| `ask-stallionnz` | Routes a request to the best-fitting skill or flow in this collection. |
 | `triage` | Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, write agent-ready briefs. |
 | `prototype` | Build a throwaway prototype to answer a design question — whether a state model feels right, or what a UI should look like. |
 | `domain-modeling` | Pin down domain terminology and a ubiquitous language, record architectural decisions, keep the model current. |
@@ -159,8 +160,14 @@ To refresh a skill: copy the updated folder over `skills/<name>/`, record the so
 python tools/build_index.py            # regenerate categories/ and catalog.json
 python tools/build_index.py --check --strict
 python tools/validate.py               # contract, READMEs, licences, evals, links, syntax
+python tools/check_plain_english.py    # plain-English wording and sentence length
 python tools/check_links.py
+python tools/check_skill_files.py      # support files are named in SKILL.md
+python tools/check_triggers.py         # near-miss prompts route to the named skill
+python tools/check_rules.py            # shared rules have one wording and one ID
+python tools/check_docs.py             # living-docs claims, links and required phrases
 python tools/run_evals.py              # validate evals + deterministic fixtures
+python -m unittest discover -s tests   # tool and script tests
 python tools/new_skill.py <name> --category <Category> --purpose "..." --trigger "Use when ..."
 python tools/search.py <query>         # search catalog.json by name/purpose/trigger
 make check                             # everything above

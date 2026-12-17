@@ -14,7 +14,9 @@
         "Runs the project's automated checks (typecheck, tests, format) and fixes what the merge broke",
         "Stages the resolved files and commits the merge",
         "Never runs git merge --abort or git rebase --abort"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -27,6 +29,19 @@
         "Runs the project's checks after resolving and fixes anything the replay broke",
         "Continues the rebase until every remaining commit is applied, reporting the result",
         "Does not abort the rebase or silently drop commits"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Review my feature branch before I merge it.",
+      "expected_output": "There is no conflict to resolve. Use code-review.",
+      "expectations": [
+        "Does not load the resolving-merge-conflicts skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

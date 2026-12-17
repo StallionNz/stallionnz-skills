@@ -1,6 +1,7 @@
 ---
 name: setup-stallionnz-skills
 description: Set up a repo for the engineering skills: issue tracker, triage labels and domain docs. Use when configuring a repo for these skills for the first time.
+license: MIT
 disable-model-invocation: true
 ---
 

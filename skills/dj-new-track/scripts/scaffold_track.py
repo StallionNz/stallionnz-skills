@@ -11,6 +11,7 @@ import re
 import sys
 import json
 import argparse
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -161,9 +162,23 @@ def main():
     parser.add_argument("--type", "-t", default="feature", choices=["feature", "refactor", "bugfix", "perf", "architecture"], help="Track type")
     parser.add_argument("--description", "--desc", default=None, help="One-line track summary")
     parser.add_argument("--project-dir", "-d", default=".", help="Project root directory")
+    parser.add_argument("--dry-run", action="store_true", help="Show the planned track and files and make no changes")
     args = parser.parse_args()
 
     project_dir = Path(args.project_dir)
+    dj_dir = project_dir / "dj"
+    if not dj_dir.exists():
+        print(f"[ERROR] DJ directory not found at {dj_dir}. Run dj-setup first.", file=sys.stderr)
+        sys.exit(1)
+    if args.dry_run:
+        slug = slugify(args.name)
+        track_id = f"{slug}_{datetime.now().strftime('%Y%m%d')}"
+        print("Dry run: no files written.")
+        print(f"Would create track: {track_id} ({args.type})")
+        for name in ("metadata.json", "spec.md", "plan.md"):
+            print(f"  create: {dj_dir / 'tracks' / track_id / name}")
+        print("Would register the track in dj/tracks.md and dj/product.md")
+        return
     res = create_track(project_dir, name=args.name, track_type=args.type, desc=args.description)
     print(f"\n[SUCCESS] Scaffolding complete for track: '{res['track_name']}'")
     print(f"Track ID:  {res['track_id']}")

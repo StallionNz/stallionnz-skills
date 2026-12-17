@@ -1,6 +1,7 @@
 ---
 name: universal-audit-review
 description: Audit or review a diff, branch, repo, security boundary, spec, API, performance path or UI with evidence and clear findings. Use when asked to review, audit, check or run a pre-ship gate.
+license: MIT
 ---
 
 # Universal audit and review
@@ -41,7 +42,7 @@ Read the references for your mode:
 6. **Verify again.** Re-check each confirmed finding in a separate pass or an adversarial re-read. Merge duplicates by root cause.
 7. **State coverage.** Record what you read in full, skimmed or not at all.
 8. **Check citations before sending.** Use `scripts/check_citations.py`.
-9. **Never print secrets.** Record path, line and pattern name only.
+9. **Never print secrets.** Record path, line and pattern name only (`rule:no-secrets-in-output`).
 10. **Stay in the sandbox.** Do not run code against live services, production data or the network.
 11. **Use plain English.** Explain technical terms once.
 12. **Tools win ties.** Do not report style issues a linter or CI already catches.
@@ -75,7 +76,7 @@ Read the references for your mode:
 - Numbers are measured, not guessed.
 - Uncertain items are separate and unranked.
 - Rejections and gaps are listed.
-- No secret value appears anywhere.
+- No secret value appears anywhere (`rule:no-secrets-in-output`).
 
 ## Handling findings from others
 

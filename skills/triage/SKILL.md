@@ -1,6 +1,7 @@
 ---
 name: triage
 description: Sort incoming issues and external PRs into clear roles and agent-ready briefs. Use when issues or PRs arrive and need checking, labelling and scoping.
+license: MIT
 disable-model-invocation: true
 ---
 
@@ -18,7 +19,7 @@ Move issues and external PRs through clear steps: sort, verify, ask if needed, a
 - Never close, merge, delete, force-push or bulk relabel issues unless the user asks for that specific action. Confirm before batch changes.
 - Keep the reporter's original text. Put your own notes in separate AI-labelled comments.
 - Use the tracker configured in `docs/agents/issue-tracker.md`. If it is missing, ask the user.
-- The five role names may map to different real labels. Check the label map set up by `setup-stallionnz-skills`.
+- The five roles are `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. Real label names may differ. Check the label map set up by `setup-stallionnz-skills`.
 
 ## Steps
 

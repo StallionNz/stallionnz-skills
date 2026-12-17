@@ -1,6 +1,7 @@
 ---
 name: monolith-split
 description: Split an oversized single-file Python module into smaller mixin modules without breaking imports or tests. Use when a Python file has grown too big and the user wants it split safely.
+license: MIT
 ---
 
 # Split a monolith module
@@ -33,3 +34,5 @@ Split a big Python file into smaller cohesive modules while keeping imports and 
 - Do not change behaviour while moving code.
 - Do not rename public classes or functions unless the user asks.
 - Delete the old code only after tests pass.
+- Check imports after each move: `python -c "import app"`.
+- Watch for shared classmethods, dataclasses and constants before you split a class.

@@ -10,6 +10,19 @@
         "Applies the deletion test / information-hiding reasoning",
         "Proposes a smaller interface at a clear seam",
         "Explains testability and adapter placement"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Split this 4,000-line Python file into smaller modules.",
+      "expected_output": "This is a monolith split. Use monolith-split.",
+      "expectations": [
+        "Does not load the codebase-design skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

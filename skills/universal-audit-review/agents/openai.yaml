@@ -1,0 +1,5 @@
+interface:
+  display_name: "Universal Audit Review"
+  short_description: "Evidence-backed audit and review modes"
+policy:
+  allow_implicit_invocation: true

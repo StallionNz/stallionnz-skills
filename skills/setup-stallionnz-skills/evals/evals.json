@@ -10,6 +10,19 @@
         "Handles no-GitHub case via local-markdown tracker",
         "Confirms choices with the user before writing",
         "Creates docs/agents config and domain layout files without inventing unrelated content"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Bootstrap the DJ framework in this repository.",
+      "expected_output": "This is DJ setup. Use dj-setup.",
+      "expectations": [
+        "Does not load the setup-stallionnz-skills skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

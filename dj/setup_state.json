@@ -1,0 +1,20 @@
+{
+  "schema": "dj-state/1",
+  "project_name": "StallionNz Skills",
+  "status": "initialized",
+  "last_step": "dj_setup_complete",
+  "initialized_at": "2026-12-16T20:35:07+00:00",
+  "detected_stack": {
+    "primary_language": "Markdown + Python 3",
+    "core_framework": "Agent Skills (SKILL.md folders, no framework)",
+    "test_framework": "unittest + tools/run_evals.py",
+    "storage_tech": "Git-tracked Markdown and JSON files",
+    "build_tool": "Make + Python tools",
+    "enforced_gates": {
+      "ci": [
+        "GitHub Actions (1 workflow(s))"
+      ]
+    }
+  },
+  "version": "1.1.0"
+}

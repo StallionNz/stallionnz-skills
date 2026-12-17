@@ -1,6 +1,7 @@
 ---
 name: setup-pre-commit
 description: Set up Husky, lint-staged, Prettier, type checks and tests to run before each commit. Use when the user wants pre-commit hooks or commit-time checks.
+license: MIT
 ---
 
 # Set up pre-commit checks
@@ -21,4 +22,5 @@ description: Set up Husky, lint-staged, Prettier, type checks and tests to run b
 
 - Do not skip or remove existing checks.
 - If checks are slow, tell the user and offer a fast check for pre-commit plus full checks in CI.
-- Never commit secrets or hook bypasses.
+- Never commit secrets or hook bypasses (`rule:no-secrets-in-commits`).
+- For Python or other repos without Husky, use the `pre-commit` framework or a plain `.git/hooks/pre-commit` script.

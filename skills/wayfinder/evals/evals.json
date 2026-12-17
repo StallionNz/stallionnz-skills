@@ -10,6 +10,19 @@
         "Resolves one decision at a time with linked evidence",
         "Records resolved decisions on the map",
         "Hands off to to-spec instead of implementing"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Turn the settled decisions into a spec.",
+      "expected_output": "The map is clear. Use to-spec.",
+      "expectations": [
+        "Does not load the wayfinder skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

@@ -1,6 +1,7 @@
 ---
 name: loop-me
 description: Grill the user about specs for workflows they want to build in this workspace. Use when the user wants to specify a recurring workflow.
+license: MIT
 disable-model-invocation: true
 argument-hint: "A workflow to design, or nothing to go find one"
 ---
@@ -20,7 +21,7 @@ Run a stateful **`grilling`** session. The output is workflow specs only.
 
 ## Notes
 
-Keep `NOTES.md` for the user's world: tools, channels and their own words. If it is thin, ask about their world first. Use their words in the specs.
+Keep `NOTES.md` for the user's world: tools, channels and their own words. If it is thin, ask about their world first. Use their words in the specs. Name each workflow file with kebab-case, for example `workflows/invoice-triage.md`.
 
 ## Steps
 

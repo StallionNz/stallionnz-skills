@@ -14,7 +14,9 @@
         "Scaffolds with scaffold_track.py rather than hand-writing the directory and templates",
         "python scripts/verify_track.py --track <track_id> --project-dir . exits 0",
         "No {{PLACEHOLDER}} tokens remain in the scaffolded files"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -27,6 +29,19 @@
         "References to files that do not exist yet are marked as planned, for example with (new) or [NEW]",
         "plan.md places a failing-test task before the fix task in the first phase",
         "verify_track.py exits 0 for the new track"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Archive the completed login track and update the changelog.",
+      "expected_output": "This closes a track. Use dj-archive-track.",
+      "expectations": [
+        "Does not load the dj-new-track skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

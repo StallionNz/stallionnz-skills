@@ -774,7 +774,8 @@ class Checker:
                 if target.startswith(("http://", "https://", "#", "mailto:")):
                     continue
                 rel = target.split("#", 1)[0]
-                self.report.check((self.root / rel).exists(), name,
+                target_path = (self.root / name).parent / rel
+                self.report.check(target_path.exists(), name,
                                   self.line_of(text, match.group(0)),
                                   f"link target is missing: {rel}")
 

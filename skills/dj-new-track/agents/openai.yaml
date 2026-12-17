@@ -1,0 +1,5 @@
+interface:
+  display_name: "DJ New Track"
+  short_description: "Scaffold a DJ track with spec and plan"
+policy:
+  allow_implicit_invocation: true

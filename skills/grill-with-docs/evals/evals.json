@@ -10,6 +10,19 @@
         "Captures glossary terms in CONTEXT.md and decisions as ADRs",
         "Respects existing ADRs/domain language",
         "Does not modify product code"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Stress-test my plan and do not write any files.",
+      "expected_output": "No repo docs are wanted. Use grill-me.",
+      "expectations": [
+        "Does not load the grill-with-docs skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

@@ -2,6 +2,8 @@
 """
 check_report_citations.py - validate a SCAN_REPORT against the tree it describes.
 
+This file is a shared copy. Keep it in sync with the other citation checkers; see docs/MAINTENANCE.md.
+
 Every finding in an x-ray report cites `path:line`. Readers check these citations
 first. They also go stale when a report is written from memory. This script
 resolves each citation against the project. It compares snippets to find lines

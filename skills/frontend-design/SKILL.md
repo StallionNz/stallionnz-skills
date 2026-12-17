@@ -21,3 +21,4 @@ license: MIT
 - Keep choices consistent across the page.
 - Do not copy another site's brand or layout.
 - State what you chose and why in one or two lines.
+- Next steps: use `anti-ui-slop` for the design contract and states, and `emil-design-eng` for motion and polish.

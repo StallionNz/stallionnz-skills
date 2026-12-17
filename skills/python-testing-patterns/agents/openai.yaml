@@ -1,0 +1,5 @@
+interface:
+  display_name: "Python Testing Patterns"
+  short_description: "Write pytest tests, fixtures and mocks"
+policy:
+  allow_implicit_invocation: true

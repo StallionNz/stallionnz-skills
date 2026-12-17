@@ -21,7 +21,9 @@
         "def analyze, def run_analysis, and def analysis_stats still appear in app.py source (source-content pin honored)",
         "every method present in the original app.py class body is byte-identical after the split (AST comparison, _app. indirection normalized)",
         "no method name appears in both app.py's class body and any new mixin module"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -42,6 +44,19 @@
         "test_integrations.py passes unmodified (patched helper functions honored)",
         "every method present in the original app.py class body is byte-identical after the split (AST comparison, _app. indirection normalized)",
         "no method name appears in both app.py's class body and any new mixin module"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Format app.py with ruff and fix lint warnings.",
+      "expected_output": "This is style work. Use python-code-style.",
+      "expectations": [
+        "Does not load the monolith-split skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

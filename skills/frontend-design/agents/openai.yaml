@@ -1,0 +1,5 @@
+interface:
+  display_name: "Frontend Design"
+  short_description: "Set a clear visual direction for new UI"
+policy:
+  allow_implicit_invocation: true

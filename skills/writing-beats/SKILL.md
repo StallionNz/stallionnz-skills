@@ -1,6 +1,7 @@
 ---
 name: writing-beats
 description: Turn raw notes into a clear sequence of beats, grounding each term before it is used. Use when you have raw material and want a story structure.
+license: MIT
 disable-model-invocation: true
 ---
 
@@ -21,3 +22,5 @@ Turn raw notes into a journey of beats.
 ## Output
 
 Give a numbered list of beats. Under each beat, add one or two lines on what it covers and which notes it uses. List missing pieces at the end.
+
+Example beat: start with the reader's problem, then show the old way and the new way.

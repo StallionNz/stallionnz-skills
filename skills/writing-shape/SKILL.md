@@ -1,6 +1,7 @@
 ---
 name: writing-shape
 description: Shape notes and beats into an article, one paragraph at a time. Use when you have the material and structure and need to write the piece.
+license: MIT
 disable-model-invocation: true
 ---
 

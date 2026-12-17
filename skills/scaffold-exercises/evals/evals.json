@@ -10,7 +10,9 @@
         "Creates requested variant folders with non-empty readme.md",
         "Runs lint when available and fixes failures",
         "Avoids .gitkeep/speaker-notes/broken links"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -20,6 +22,19 @@
         "Does not fail because external CLI is absent",
         "Applies the documented lint rules manually",
         "Tells the user lint was skipped and how to run it"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Write the landing page copy for my online course.",
+      "expected_output": "This is not exercise scaffolding. No skill is needed.",
+      "expectations": [
+        "Does not load the scaffold-exercises skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

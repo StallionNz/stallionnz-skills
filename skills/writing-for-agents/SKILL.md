@@ -1,6 +1,7 @@
 ---
 name: writing-for-agents
 description: Write clear docs for agents to read, such as skills, AGENTS.md and CLAUDE.md. Use when creating or editing docs that guide coding agents.
+license: MIT
 ---
 
 # Writing for agents
@@ -29,3 +30,9 @@ Agents read docs to act. Write for that.
 - Include common commands, code rules that are easy to miss, and links to deeper docs.
 - Keep it small enough to read at the start of every task.
 - Check the repo before editing. Remove duplicates and old advice.
+
+## More detail
+
+[SKILL-MECHANICS.md](SKILL-MECHANICS.md) explains how skill files are found and loaded by agents.
+
+Example: write "Run `pytest -q`" instead of "testing matters".

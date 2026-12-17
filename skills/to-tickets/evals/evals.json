@@ -10,7 +10,9 @@
         "Declares blocking edges for every ticket",
         "Includes verifiable acceptance criteria",
         "Uses tracker-native or local-markdown edge format correctly"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -20,6 +22,19 @@
         "Flags horizontal slicing as an anti-pattern",
         "Explains the reason (each ticket deliverable/verifiable)",
         "Offers vertical ticket breakdown with edges"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Triage these incoming GitHub issues and label them.",
+      "expected_output": "Issues came from outside. Use triage.",
+      "expectations": [
+        "Does not load the to-tickets skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

@@ -12,7 +12,7 @@
 
 **Licence:** MIT (`LICENSE`) — source: in-house (StallionNz) (Copyright (c) 2026 StallionNz).
 
-**Local changes:** none.
+**Local changes:** Link check resolves relative links from the doc's own folder.
 
 **Related skills:** the [Docs, specs and planning category page](../../categories/docs-specs-and-planning.md).
 

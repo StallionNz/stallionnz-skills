@@ -4,14 +4,16 @@
     {
       "id": 1,
       "prompt": "Build a discount-code feature in our checkout module test-first. We use pytest and the public Checkout.apply_code interface.",
-      "expected_output": "Confirms seams first, writes one failing test at the public interface before implementation, then minimal code, repeats in vertical slices, uses independent expected values. Does not refactor mid-loop.",
+      "expected_output": "Confirms seams first, writes one failing test at the public interface before implementation, then minimal code, repeats in vertical slices, uses independent expected values. Tidies the code with tests green after each small step.",
       "expectations": [
         "Agrees seams before writing tests",
         "Writes a failing test before each minimal implementation step",
         "Avoids tautological assertions and implementation-coupled mocks",
         "Uses vertical slices rather than bulk horizontal test writing",
-        "Does not bundle refactoring into red-green loop"
-      ]
+        "Tidies the code with tests green after each small step"
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -22,6 +24,19 @@
         "Only adds minimal code to pass the test",
         "Verification commands and outcomes reported",
         "Does not refactor unrelated code"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Organise our pytest suite and add shared fixtures.",
+      "expected_output": "This is general test setup. Use python-testing-patterns.",
+      "expectations": [
+        "Does not load the tdd skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

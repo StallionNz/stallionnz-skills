@@ -1,0 +1,5 @@
+interface:
+  display_name: "Android CLI"
+  short_description: "Drive the android CLI for apps and emulators"
+policy:
+  allow_implicit_invocation: true

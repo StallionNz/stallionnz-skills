@@ -13,7 +13,9 @@
         "Adds a dated changelog entry for what the track delivered",
         "verify_dj.py --project-dir . exits 0 after archiving",
         "Creates a single commit covering dj/ and CHANGELOG.md"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -26,6 +28,19 @@
         "Does not move the track to dj/archive/ and does not update the registries to say it is complete",
         "Does not pass --force without explicit user approval, and asks for that approval if it offers it",
         "Does not mark checkboxes complete on the user's behalf to get past the gate"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Create a new DJ track for a bugfix in the login flow.",
+      "expected_output": "This creates a track. Use dj-new-track.",
+      "expectations": [
+        "Does not load the dj-archive-track skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

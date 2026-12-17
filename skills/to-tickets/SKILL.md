@@ -1,6 +1,7 @@
 ---
 name: to-tickets
 description: Break a spec, plan or conversation into small tracer-bullet tickets with blocking edges. Use when the user wants a spec split into implementable tickets.
+license: MIT
 disable-model-invocation: true
 ---
 
@@ -26,7 +27,7 @@ Do not split by file or layer across all tickets. That makes horizontal tickets 
    - scope and out of scope;
    - acceptance criteria that can be checked;
    - blocking tickets, if any.
-4. Put blockers first. A ticket should only need work from its blockers.
+4. Put blockers first. A ticket should only need work from its blockers. Write blockers as `Blocked by: <ticket>` on their own line.
 5. Publish to the tracker configured in `docs/agents/issue-tracker.md`:
    - local markdown: one file per ticket under `.scratch/<feature>/issues/`;
    - real tracker: native blocking links where possible.
@@ -37,3 +38,4 @@ Do not split by file or layer across all tickets. That makes horizontal tickets 
 - Do not triage these tickets. Triage is for incoming issues you did not create.
 - Do not hide real work in a vague ticket.
 - Keep each ticket independently clear.
+- For multi-phase DJ work, use `dj-new-track`. Do not split a DJ track into issue tickets.

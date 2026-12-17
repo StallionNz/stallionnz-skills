@@ -327,9 +327,32 @@ def main():
     parser.add_argument("--name", "-n", default=None, help="Project name")
     parser.add_argument("--description", "--desc", default=None, help="One-line project description")
     parser.add_argument("--force", "-f", action="store_true", help="Overwrite existing dj files")
+    parser.add_argument("--dry-run", action="store_true", help="List the files that would be written and make no changes")
     args = parser.parse_args()
 
     project_dir = Path(args.project_dir)
+    if args.dry_run:
+        dj_dir = project_dir / "dj"
+        candidates = [
+            project_dir / "CHANGELOG.md",
+            dj_dir / "product.md",
+            dj_dir / "product-guidelines.md",
+            dj_dir / "tech-stack.md",
+            dj_dir / "workflow.md",
+            dj_dir / "tool_use_rules.md",
+            dj_dir / "tracks.md",
+            dj_dir / "setup_state.json",
+            project_dir / "AGENTS.md",
+        ]
+        print("Dry run: no files written.")
+        for path in candidates:
+            if path.exists() and not args.force:
+                print(f"  skip:    {path}")
+            elif path.exists():
+                print(f"  replace: {path}")
+            else:
+                print(f"  create:  {path}")
+        return
     res = setup_dj(project_dir, name=args.name, description=args.description, force=args.force)
     print(f"\n[SUCCESS] DJ initialized for '{res['project_name']}' in {res['project_dir']}")
     if res["created_files"]:

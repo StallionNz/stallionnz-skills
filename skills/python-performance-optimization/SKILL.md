@@ -1,6 +1,7 @@
 ---
 name: python-performance-optimization
 description: Profile and speed up Python code with cProfile and memory tools. Use when the user says Python code is slow or wants performance improvements.
+license: MIT
 ---
 
 # Python performance
@@ -9,10 +10,10 @@ Measure first. Do not guess where time goes.
 
 ## Steps
 
-1. Write down the current speed or resource use. Run a repeatable benchmark or the slow command.
+1. Write down the current speed or resource use. Run a repeatable benchmark or the slow command. Run each timing at least three times and report the median or the best run.
 2. Profile:
    - CPU: `python -m cProfile -s cumtime script.py` or `cProfile` in code.
-   - Memory: `tracemalloc` or a memory profiler.
+   - Memory: `tracemalloc` or a memory profiler. Call `tracemalloc.start()` before the work and compare two snapshots.
    - For web code, time the real request path and check database queries.
 3. Find the real bottleneck: one function, query, loop, copy or repeated call.
 4. Change one thing. Keep the code clear.

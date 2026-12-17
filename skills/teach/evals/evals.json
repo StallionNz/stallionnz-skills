@@ -10,6 +10,19 @@
         "Uses repo material as examples",
         "Does not solve exercises for the user",
         "Records progress in workspace if appropriate"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Grill me hard about my business plan.",
+      "expected_output": "This is a plan interview. Use grilling.",
+      "expectations": [
+        "Does not load the teach skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

@@ -475,6 +475,11 @@ def main() -> int:
         action="store_true",
         help="Archive even if tasks, manual checkpoints, or spec criteria are incomplete",
     )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Show the readiness report and what would change without moving files",
+    )
     args = parser.parse_args()
 
     project_dir = Path(args.project_dir)
@@ -487,7 +492,7 @@ def main() -> int:
             project_dir,
             args.track,
             notes=args.notes,
-            check_only=args.check,
+            check_only=args.check or args.dry_run,
             force=args.force,
         )
     except (FileNotFoundError, ValueError) as exc:
@@ -497,6 +502,12 @@ def main() -> int:
     print_readiness_report(res["track_id"], res["track_name"], res["report"])
 
     if res.get("check_only"):
+        if args.dry_run and not args.check:
+            if res["report"]["ready"]:
+                print("Dry run: would move the track to dj/archive and update dj/tracks.md and dj/product.md.")
+                return 0
+            print("Dry run: track is not ready to archive.")
+            return 1
         return 0 if res["report"]["ready"] else 1
 
     if res.get("aborted"):

@@ -1,6 +1,7 @@
 ---
 name: python-project-structure
 description: Organise Python projects: folder layout, module boundaries, public API and directory structure. Use when setting up a new Python project or cleaning up module layout.
+license: MIT
 ---
 
 # Python project structure
@@ -23,7 +24,7 @@ project/
 - Use one top-level package under `src/` for installable projects. For small scripts, a flat folder is fine.
 - Keep one job per module. Group related code in packages. Avoid huge modules with many unrelated helpers.
 - Keep `core` or domain code separate from infrastructure: web handlers, database code, files and external calls belong at the edge.
-- Expose a small public API in `__init__.py` using `__all__`.
+- Expose a small public API in `__init__.py` using `__all__`, for example `__all__ = ["App", "run"]`.
 - Keep helper modules private with a leading underscore.
 - Keep dependency direction one way: handlers and adapters call core code. Core code does not import the web framework or database driver.
 - Put shared settings in one config module. Use env vars for secrets.

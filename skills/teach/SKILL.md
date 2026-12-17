@@ -1,6 +1,7 @@
 ---
 name: teach
 description: Teach the user a skill or concept in this workspace instead of doing the work for them. Use when the user says they want to learn something.
+license: MIT
 disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---
@@ -24,3 +25,12 @@ Help the user learn a skill or concept. Do not do the work for them.
 - Do not dump a long lecture. One idea at a time.
 - Use plain words. Explain any new term once.
 - Check understanding with questions or small tasks.
+
+## More detail
+
+- [MISSION-FORMAT.md](MISSION-FORMAT.md) sets the learning goal.
+- [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md) keeps shared terms in one place.
+- [RESOURCES-FORMAT.md](RESOURCES-FORMAT.md) lists useful sources.
+- [LEARNING-RECORD-FORMAT.md](LEARNING-RECORD-FORMAT.md) records progress.
+
+Save progress notes where the user wants them, for example `learn/<topic>.md`.

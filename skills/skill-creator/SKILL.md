@@ -1,6 +1,7 @@
 ---
 name: skill-creator
 description: Create new skills, improve existing ones and test them with evals. Use when the user wants to build, edit or measure a skill.
+license: MIT
 ---
 
 # Skill creator
@@ -15,7 +16,7 @@ Help the user turn a workflow into a small, clear skill, then test it.
    - `name`: short kebab-case.
    - `description`: one line, under 1024 characters, with an explicit `Use when` / `Use whenever` / `Use for` clause and no angle brackets.
    Then write short instructions: steps, examples, output contract and guardrails. Move long detail to `references/`.
-4. **Write evals.** Add `evals/evals.json` with realistic positive prompts and near-miss negative prompts. Include expected outputs and checks. Use the shape in `references/schemas.md`.
+4. **Write evals.** Add `evals/evals.json` with realistic positive prompts and near-miss negative prompts. Set `type` and `should_trigger` on each item. Every skill needs at least one positive and one near-miss eval. Include expected outputs and checks. Use the shape in `references/schemas.md`.
 5. **Validate.** Run:
    ```bash
    python <skill-dir>/scripts/quick_validate.py <skill-folder>
@@ -23,6 +24,15 @@ Help the user turn a workflow into a small, clear skill, then test it.
    This script uses only the Python standard library.
 6. **Test and improve.** If a model harness is available, run the eval loop or review runs. If not, say that model tests were not run and review the skill by hand.
 7. **Keep it small.** Cut repeated text. Keep one job per skill. Update the skill's `README.md` and licence if you add a skill to this repo.
+
+## Tools in this folder
+
+- `scripts/run_eval.py`, `scripts/run_loop.py` and `scripts/aggregate_benchmark.py` run and combine evals.
+- `scripts/improve_description.py` and `scripts/generate_report.py` help refine the trigger text and show results.
+- `scripts/package_skill.py` bundles a skill folder for sharing.
+- `scripts/utils.py` holds shared helpers. `scripts/__init__.py` marks the scripts as a package.
+- `eval-viewer/generate_review.py` and `eval-viewer/viewer.html` show eval runs, with `assets/eval_review.html` as the page template.
+- `agents/analyzer.md`, `agents/comparator.md` and `agents/grader.md` hold the reviewer agent prompts.
 
 ## Host notes
 
@@ -33,5 +43,5 @@ Help the user turn a workflow into a small, clear skill, then test it.
 ## Rules
 
 - Do not overwrite a skill's licence or invent licence text.
-- Do not claim triggering is fixed without tests.
+- Do not claim triggering is fixed without tests (`rule:verify-before-claim`).
 - Keep descriptions concrete and testable.

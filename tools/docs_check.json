@@ -1,0 +1,55 @@
+{
+  "docs": {
+    "index": "README.md",
+    "living": [
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "TESTED.md",
+      "rules/guardrails.md",
+      "docs/EVALS.md",
+      "docs/smoke-test.md",
+      "docs/MAINTENANCE.md",
+      "docs/compatibility.md",
+      "docs/choosing-a-skill.md",
+      "docs/recipes.md",
+      "docs/glossary.md",
+      "docs/REFRESHING.md",
+      "docs/DEPRECATIONS.md"
+    ]
+  },
+  "stale": {
+    "83 eval items": "old eval count; the repo now has 136 eval items (83 positive, 53 near-miss)"
+  },
+  "required_phrases": [
+    [
+      "README.md",
+      "make check",
+      "README no longer tells readers to run make check"
+    ],
+    [
+      "docs/smoke-test.md",
+      "python tools/check_rules.py",
+      "smoke test omits the shared-rule check (tools/check_rules.py)"
+    ],
+    [
+      "docs/smoke-test.md",
+      "python tools/check_docs.py",
+      "smoke test omits the living-docs check (tools/check_docs.py)"
+    ],
+    [
+      "docs/smoke-test.md",
+      "136 eval items",
+      "smoke test does not state the current eval total"
+    ],
+    [
+      "docs/EVALS.md",
+      "136 eval items",
+      "EVALS.md does not state the current eval total"
+    ],
+    [
+      "docs/MAINTENANCE.md",
+      "Keep `Makefile`, `.github/workflows/check.yml` and `docs/smoke-test.md` commands in step.",
+      "MAINTENANCE no longer requires the check lists to stay in step"
+    ]
+  ]
+}

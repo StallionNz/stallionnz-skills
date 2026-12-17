@@ -43,11 +43,29 @@ def check_evals_present():
             continue
         if data.get("skill_name") != folder:
             FAILURES.append("%s: eval skill_name mismatch" % folder)
+        positives = 0
+        near_misses = 0
         for item in data.get("evals", []):
             total += 1
             for key in ("id", "prompt", "expected_output"):
                 if key not in item:
                     FAILURES.append("%s: eval missing %s" % (folder, key))
+            kind = item.get("type", "positive")
+            trigger = item.get("should_trigger")
+            if kind not in ("positive", "near_miss", "negative"):
+                FAILURES.append("%s: eval type must be positive, near_miss or negative" % folder)
+            if not isinstance(trigger, bool):
+                FAILURES.append("%s: eval should_trigger must be true or false" % folder)
+            elif trigger != (kind == "positive"):
+                FAILURES.append("%s: eval should_trigger does not match type %s" % (folder, kind))
+            if trigger is True:
+                positives += 1
+            elif kind in ("near_miss", "negative"):
+                near_misses += 1
+        if positives == 0:
+            FAILURES.append("%s: needs at least one positive eval" % folder)
+        if near_misses == 0:
+            FAILURES.append("%s: needs at least one near-miss or negative eval" % folder)
     if missing:
         FAILURES.append("skills without evals/evals.json: " + ", ".join(missing))
     return total, missing

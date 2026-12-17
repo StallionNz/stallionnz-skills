@@ -1,0 +1,5 @@
+interface:
+  display_name: "Python Code Style"
+  short_description: "Style, typing, linting and docstring rules"
+policy:
+  allow_implicit_invocation: true

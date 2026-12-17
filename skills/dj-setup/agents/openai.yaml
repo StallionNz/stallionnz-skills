@@ -1,0 +1,5 @@
+interface:
+  display_name: "DJ Setup"
+  short_description: "Set up the DJ framework in a repo"
+policy:
+  allow_implicit_invocation: true

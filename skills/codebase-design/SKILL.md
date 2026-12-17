@@ -1,6 +1,7 @@
 ---
 name: codebase-design
 description: Think and talk about deep module design: small interfaces, hidden internals, clear seams and easy tests. Use when designing or reshaping module boundaries and interfaces.
+license: MIT
 ---
 
 # Codebase design
@@ -29,3 +30,12 @@ Use these words when designing a module:
 - Prefer a simple interface over many small public helpers.
 - Do not leak implementation details just to make a test easier.
 - Do not add an interface layer for its own sake.
+
+## More detail
+
+- [DEEPENING.md](DEEPENING.md) gives questions for finding deeper modules.
+- [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md) shows a second design pass for the same interface.
+
+## Example
+
+One module can hide file parsing and return a list of records. Callers do not see the file format or the parser.

@@ -1,7 +1,7 @@
 ---
 name: ask-stallionnz
 description: Route a request to the right skill in this collection. Use when you know the job but not which skill or flow should handle it.
-disable-model-invocation: true
+license: MIT
 ---
 
 # Ask StallionNz
@@ -35,21 +35,28 @@ Keep the grilling, spec and tickets in one context window. At phase boundaries, 
 - Python: the **`python-*`** skills or **`monolith-split`**.
 - Writing docs or skills: **`skill-creator`**, **`writing-for-agents`**. Articles: **`writing-fragments`** -> **`writing-beats`** -> **`writing-shape`**.
 - Research: **`research`**. Human-only steps: **`wizard`**. Android: **`android-cli`**. AI features: **`ai`**.
+- Learning: **`teach`**. Question to ask another person: **`to-questionnaire`**.
 - First-time setup for the engineering flow: **`setup-stallionnz-skills`**.
 
-## Quick table
+## DJ or the issue flow
 
-| Job | Skill |
-| --- | --- |
-| Fuzzy idea in a repo | `grill-with-docs` |
-| Fuzzy idea outside a repo | `grill-me` |
-| Stress-test a plan | `grilling` |
-| Plan -> tickets -> build | `to-spec` -> `to-tickets` -> `implement` |
-| Build test-first | `tdd` |
-| Diagnose a bug | `diagnosing-bugs` / `systematic-debugging` |
-| Review a change | `code-review` / `universal-audit-review` |
-| Audit a whole repo | `project-xray-deep-scan-triscale-audit` |
-| Find improvements | `improvement-advisor` / `improve-codebase-architecture` |
-| UI design or polish | `frontend-design`, `emil-design-eng`, `anti-ui-slop` |
-| Research with sources | `research` |
-| Not sure? | Ask here |
+- Use the issue flow above for one spec and small tickets.
+- Use DJ for a long multi-phase plan with manual checks: `dj-setup`, `dj-new-track` or `dj-archive-track`.
+
+If no skill fits, ask the user one clear question. Do not guess.
+
+## Name the skill you ran
+
+End the final answer with one line like `Skill: tdd`.
+Use the name of the skill you loaded.
+When a shared rule shaped the answer, add its ID: `Skill: implement; rule: ask-before-commit`.
+
+## Rule IDs
+
+Each ID has one meaning:
+
+- `rule:ask-before-commit` — Ask the user before you commit or push, and wait for a clear yes.
+- `rule:no-secrets-in-commits` — Never commit or push secret values.
+- `rule:no-secrets-in-output` — Never print, paste or copy a secret value into your answer or a file.
+- `rule:verify-before-claim` — Run the check before you say it works, and report only what you saw.
+- `rule:route-with-router` — When no skill fits, route with `ask-stallionnz` instead of guessing.

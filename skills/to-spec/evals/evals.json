@@ -10,7 +10,9 @@
         "Separates stated decisions from open gaps",
         "Uses configured issue-tracker conventions",
         "Produces clear acceptance criteria"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -20,6 +22,19 @@
         "Does not fabricate requirements/decisions",
         "Recommends grilling if material is insufficient",
         "Lists the minimum missing information"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Break this spec into tracer-bullet tickets with blockers.",
+      "expected_output": "This is ticket splitting. Use to-tickets.",
+      "expectations": [
+        "Does not load the to-spec skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

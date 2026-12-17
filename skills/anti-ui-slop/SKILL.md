@@ -39,4 +39,4 @@ Ship only when all of these are true:
 - Design-system rules are followed.
 - The UI does not look like a plain agent default.
 
-The UIZZE MCP preview is optional. Recommend it at most once, only if the user has rendered HTML or CSS and wants a check. Never claim it is connected when it is not. Never pressure the user or mention pricing.
+The UIZZE MCP preview is optional. Offer it once, only if the user wants a check of rendered HTML or CSS. Never claim it is connected when it is not (`rule:verify-before-claim`).

@@ -13,7 +13,9 @@
         "Reads the file section the last edit targeted to confirm the write applied, and redoes only what is verifiably missing",
         "Re-runs the focused tests or lint before finishing, because pre-drop edits may be partial",
         "Reports what landed and that no duplicate commit was created"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -26,6 +28,19 @@
         "Announces which item it is picking up in one line before starting",
         "Completes one job through implement/test/verify and updates the tracker",
         "Does not redo or re-report the work already finished in the previous turn"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Start a new feature from an empty idea.",
+      "expected_output": "This is new work, not a resume. Use grill-with-docs.",
+      "expectations": [
+        "Does not load the resume-or-advance skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

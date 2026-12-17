@@ -1,18 +1,20 @@
 ---
 name: project-xray-deep-scan-triscale-audit
 description: Run a full project audit at three scales, critique it three times and write a dated SCAN_REPORT file. Use when the user wants a whole-project scan, deep review or list of what to fix and build next.
+license: MIT
 ---
 
 # Project X-ray
 
-Produce one report file: `SCAN_REPORT_<PROJECT>_<YYYYMMDD>.md` in the scanned project root.
+Produce one report file: `SCAN_REPORT_<PROJECT>_<YYYYMMDD>.md` in the scanned project root. Use `universal-audit-review` for a diff, security, API, performance or UI review. Use this skill for a whole-project scan with a dated report.
 
 ## Rules
 
 - Cover every file and every character in the mechanical scan. In the judgment passes, say exactly which files you read in full.
 - Every finding needs `file:line` evidence, a clear consequence, and a command to verify it. Remove anything you cannot prove.
-- Never print secrets. Record the path, line and pattern name only.
+- Never print secrets (`rule:no-secrets-in-output`). Record the path, line and pattern name only.
 - The scan is read-only. The only writes are `_xray_scan/` and the report. Ask before changing `.gitignore`.
+- Delete `_xray_scan/` after the report, or add it to `.gitignore`.
 
 ## Phase 0: run the sweep
 
@@ -28,11 +30,11 @@ Read `_xray_scan/digest.md` first. Query `inventory.json` for details. Then chec
 2. Enforced tools: do not report style issues a linter or CI already catches.
 3. Coverage table: find the tier 1 files you must read in full.
 4. Git state: note uncommitted changes in the report.
-5. Anomalies and credential hits: verify by hand. Never copy a secret value.
+5. Anomalies and credential hits: verify by hand. Never copy a secret value (`rule:no-secrets-in-output`).
 
 ## Phase 1: macro scan
 
-Describe the whole project: what it is, how it builds, tests and ships, and where the code and size sit. Also note what is missing, such as CI, a lockfile, a changelog or a licence. Verify each claim before writing it.
+Describe the whole project: what it is, how it builds, tests and ships, and where the code and size sit. Also note what is missing, such as CI, a lockfile, a changelog or a licence. Verify each claim before writing it (`rule:verify-before-claim`).
 
 ## Phase 2: micro scan
 
@@ -40,7 +42,7 @@ Read every tier 1 file in full. Read tier 2 files that carry important claims or
 
 ## Phase 3: pico scan
 
-Review the sweep's character, symbol and number tables. Look for hidden/bidi characters, smart quotes in source, mixed line endings, missing final newline, string control flow, fragile regex, magic numbers and unit mistakes. Verify with targeted reads.
+Review the sweep's character, symbol and number tables. The full list is in [references/scan-taxonomy.md](references/scan-taxonomy.md). Look for hidden/bidi characters, smart quotes in source, mixed line endings, missing final newline, string control flow, fragile regex, magic numbers and unit mistakes. Verify with targeted reads.
 
 ## Phase 4: direct critique (Pass A)
 

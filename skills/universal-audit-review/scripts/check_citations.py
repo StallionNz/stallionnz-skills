@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Validate an audit report before delivery.
 
+This file is a shared copy. Keep it in sync with the other citation checkers; see docs/MAINTENANCE.md.
+
 Checks:
 - Every `path:line` citation points to a real file and line.
 - All required sections exist.

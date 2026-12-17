@@ -1,6 +1,7 @@
 ---
 name: grilling
 description: Stress-test a plan, decision or idea with a focused interview. Use when the user wants to be grilled about their thinking.
+license: MIT
 ---
 
 # Grilling
@@ -23,9 +24,11 @@ Q1 - Short title: question body with choices if needed
 Suggested answer: ...
 ```
 
+Example first round: the goal, the users and the scope.
+
 ## Rules
 
 - One round at a time. Wait for answers.
 - Do not act on the plan until the user confirms.
-- If the user wants building or fixing instead, route with `ask-stallionnz`.
+- If the user wants building or fixing instead, route with `ask-stallionnz` (`rule:route-with-router`).
 - With a repo and docs to write: use `grill-with-docs`. Without a repo: use `grill-me`. For workflows: use `loop-me`.

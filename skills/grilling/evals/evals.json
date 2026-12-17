@@ -10,6 +10,19 @@
         "Looks up obtainable facts instead of asking the user",
         "Waits for user answers before continuing",
         "Ends only when frontier is empty and user confirms shared understanding"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Teach me how recursion works, step by step.",
+      "expected_output": "This is a learning request. Use teach.",
+      "expectations": [
+        "Does not load the grilling skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

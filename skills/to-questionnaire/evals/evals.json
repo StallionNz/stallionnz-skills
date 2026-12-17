@@ -10,6 +10,19 @@
         "Writes specific clear questions, not vague requests",
         "Groups/organises questions logically",
         "Does not invent vendor answers"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Write a spec from the conversation we just had.",
+      "expected_output": "This is spec writing. Use to-spec.",
+      "expectations": [
+        "Does not load the to-questionnaire skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

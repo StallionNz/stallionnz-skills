@@ -151,6 +151,10 @@ def check_evals():
                 if marker in seen_ids:
                     error("duplicate eval id in " + folder)
                 seen_ids.add(marker)
+            if "type" in item and item["type"] not in ("positive", "near_miss", "negative"):
+                error("eval type must be positive, near_miss or negative in " + folder)
+            if "should_trigger" in item and not isinstance(item["should_trigger"], bool):
+                error("eval should_trigger must be a boolean in " + folder)
             for key in ("files", "expectations"):
                 if key in item and not isinstance(item[key], list):
                     error("eval %s must be a list in %s" % (key, folder))
@@ -201,6 +205,9 @@ def check_python_and_shell():
                     except SyntaxError as exc:
                         error("Python syntax error in %s: %s" % (rel, exc))
                 elif filename.endswith(".sh") or filename == "pre-commit":
+                    if os.name == "nt" and os.environ.get("STALLIONNZ_BASH_CHECK") != "1":
+                        warn("shell syntax check skipped on Windows; use Git Bash or CI, or set STALLIONNZ_BASH_CHECK=1: " + rel)
+                        continue
                     try:
                         result = subprocess.run(
                             ["bash", "-n", path], capture_output=True, text=True
@@ -276,6 +283,7 @@ def check_docs_and_root():
         "schemas/eval.schema.json",
         "docs/decisions/0002-naming-evals-and-docs.md",
         "docs/smoke-test.md",
+        "rules/guardrails.md",
         "docs/decisions/0001-repository-structure.md",
         "templates/SKILL_README_TEMPLATE.md",
         ".github/workflows/check.yml",
@@ -309,7 +317,7 @@ def check_generated():
             error("generated files: " + line)
 
 
-HUGE_SKILL_EXCEPTIONS = {"emil-design-eng", "skill-creator"}
+HUGE_SKILL_EXCEPTIONS = set()
 AMERICAN_SPELLINGS = [
     "organize", "organized", "organization", "prioritize", "prioritized",
     "optimize", "optimized", "optimization", "behavior", "behaviors",

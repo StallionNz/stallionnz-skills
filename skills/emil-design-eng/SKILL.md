@@ -1,6 +1,7 @@
 ---
 name: emil-design-eng
 description: Review and improve UI polish, motion, components and small interaction details. Use when designing, building or reviewing UI and you want high-craft interaction details.
+license: MIT
 ---
 
 # UI design craft
@@ -37,7 +38,7 @@ Use this when you want interfaces that feel fast, clear and polished.
 
 ## When reviewing UI code
 
-Always return a Markdown table with these columns:
+Return a Markdown table with these columns:
 
 | Before | After | Why |
 | --- | --- | --- |
@@ -49,3 +50,4 @@ Add one row per issue. Do not use two-line "Before:" / "After:" text.
 
 - Ask what interface or interaction the user wants to improve when no specific question is given.
 - Do not judge taste without a reason. Tie feedback to frequency, clarity, speed or accessibility.
+- Use this skill for motion, interaction and component polish. For a new visual direction, use `frontend-design`.

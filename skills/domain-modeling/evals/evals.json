@@ -10,6 +10,19 @@
         "Updates/creates CONTEXT.md glossary with definitions",
         "Offers ADR only for a consequential decision",
         "Checks existing docs/code usages rather than guessing"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Interview me hard and find gaps in my plan.",
+      "expected_output": "This is a grilling session. Use grilling.",
+      "expectations": [
+        "Does not load the domain-modeling skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

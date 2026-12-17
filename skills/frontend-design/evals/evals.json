@@ -10,6 +10,19 @@
         "Chooses an intentional visual direction tied to the subject",
         "Avoids generic template defaults/decorative filler",
         "Uses real content rather than lorem ipsum"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Tune this button press animation and its hover delay.",
+      "expected_output": "This is motion and component polish. Use emil-design-eng.",
+      "expectations": [
+        "Does not load the frontend-design skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

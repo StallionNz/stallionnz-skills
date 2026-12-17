@@ -10,6 +10,19 @@
         "Adds a runnable script/CI hook",
         "Verifies existing violations and reports/handles them",
         "Asks before changing public entry points"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Add Husky and lint-staged checks before each commit.",
+      "expected_output": "This is commit gate setup. Use setup-pre-commit.",
+      "expectations": [
+        "Does not load the setup-ts-deep-modules skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

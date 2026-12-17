@@ -30,7 +30,11 @@ and which overlapping skill should I pick instead?**
 | Message didn't land | `wait-what` | — |
 | Setup before StallionNz pack flows | `setup-stallionnz-skills` | `setup-pre-commit`, `setup-ts-deep-modules` |
 | Design direction / UI polish | `frontend-design` | `emil-design-eng` for motion/detail, `anti-ui-slop` for the finish gate |
-| Python style/error/structure/testing/perf | `python-*` skills | `monolith-split` for oversized modules |
+| Python style, formatting and linting | `python-code-style` | `monolith-split` for oversized modules |
+| Python errors and validation | `python-error-handling` | — |
+| Python project layout and module boundaries | `python-project-structure` | — |
+| Python tests, pytest, fixtures and mocks | `python-testing-patterns` | `tdd` for test-first work |
+| Python slow code and profiling | `python-performance-optimization` | — |
 | Set up pre-commit gates | `setup-pre-commit` | — |
 | TS deep module boundaries | `setup-ts-deep-modules` | — |
 | Replace `as` assertions in tests | `migrate-to-shoehorn` | — |
@@ -40,6 +44,8 @@ and which overlapping skill should I pick instead?**
 | Research a question with sources | `research` | — |
 | Human-only steps / credentials / dashboards | `wizard` | — |
 | Android CLI automation | `android-cli` | — |
+| Learn a skill or concept instead of done-for-you work | `teach` | — |
+| Question only another person can answer | `to-questionnaire` | — |
 | Build an AI feature | `ai` | — |
 | DJ framework | `dj-setup` → `dj-new-track` → `dj-archive-track` | — |
 | Not sure? | `ask-stallionnz` | — |
@@ -87,6 +93,16 @@ independent and can all be used in one repo.
 
 ### UI: `frontend-design`, `emil-design-eng`, `anti-ui-slop`
 Visual direction → motion and component craft → design contract and finish gate.
+
+### DJ tracks vs the issue flow
+
+Both hold a spec and a plan, so pick by size and shape:
+
+- Use the issue flow (`to-spec` -> `to-tickets` -> `implement`) for one feature,
+  one spec and small tickets.
+- Use DJ (`dj-setup` -> `dj-new-track` -> `dj-archive-track`) for a long
+  multi-phase plan with manual checks and an archived record.
+- Do not run both for the same work.
 
 ## Related pages
 

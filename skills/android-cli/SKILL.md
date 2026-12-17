@@ -2,17 +2,6 @@
 name: android-cli
 description: Install and drive the `android` CLI to create apps, run APKs, manage emulators, take screenshots, inspect UI and manage SDK packages. Use when the user wants to work with Android apps or emulators from the command line.
 license: MIT
-metadata:
-  author: Google LLC
-  keywords:
-  - android-cli
-  - sdk
-  - emulator
-  - skills
-  - docs
-  - knowledge base
-  - project creation
-  - screenshots
 ---
 
 # Android CLI
@@ -21,6 +10,7 @@ Use the `android` CLI for Android project and device tasks. Do not guess flags. 
 
 ## Common jobs
 
+- Check that the tool is installed first: run `android --version`. If it is missing, use the install steps in the Android CLI docs.
 - Install or update the tool: use the install steps in the Android CLI docs (`android update` updates it).
 - Manage SDK packages: `android sdk` commands. Check what is installed before changing it.
 - Create a project: use the CLI project creation command and pick a template.

@@ -10,6 +10,19 @@
         "Isolates from production code",
         "Records the answer/learning explicitly",
         "Preserves prototype as primary source as described by the skill"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Implement this UI idea in the production app now.",
+      "expected_output": "This is production work, not a throwaway prototype. Use implement or frontend-design.",
+      "expectations": [
+        "Does not load the prototype skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

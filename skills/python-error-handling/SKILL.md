@@ -1,6 +1,7 @@
 ---
 name: python-error-handling
 description: Handle Python errors well: validate input, use clear exception types, and handle partial batch failures. Use when designing validation, exception rules or APIs that handle errors well.
+license: MIT
 ---
 
 # Python error handling
@@ -21,6 +22,7 @@ description: Handle Python errors well: validate input, use clear exception type
 - For structured API input, use a model library if the project already has one (for example Pydantic). Import its `ValidationError` when catching errors.
 - For retries, retry only temporary failures. Stop on permanent errors. Limit retries and add backoff.
 - For cleanup, use `try/finally` or context managers.
+- For a batch, return a clear shape such as `{"ok": [...], "failed": [{"item": item, "error": message}]}`.
 
 ## Detailed examples
 

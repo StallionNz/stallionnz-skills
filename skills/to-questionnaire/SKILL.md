@@ -1,6 +1,7 @@
 ---
 name: to-questionnaire
 description: Turn a decision you cannot answer into a clear questionnaire for someone else. Use when the needed answers live with another person or team.
+license: MIT
 disable-model-invocation: true
 ---
 

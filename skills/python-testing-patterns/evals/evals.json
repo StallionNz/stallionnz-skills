@@ -10,6 +10,19 @@
         "Covers retry/backoff and non-retry error paths",
         "Registers/uses markers sensibly",
         "Avoids tautological assertions"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Fix this bug with a failing regression test first.",
+      "expected_output": "This is the TDD workflow. Use tdd.",
+      "expectations": [
+        "Does not load the python-testing-patterns skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

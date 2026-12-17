@@ -10,7 +10,9 @@
         "Avoids generic dashboard defaults, fake metrics and decorative gradients",
         "Covers loading, empty, error and success states",
         "Runs the finish gate and reports states verified"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -20,6 +22,19 @@
         "Does not need UIZZE or invent access to it",
         "Proposes using user-supplied screenshots/design system as references",
         "Still produces design contract and finish-gate checks"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Pick a fresh visual direction and typography for a new landing page.",
+      "expected_output": "This asks for design direction first. Use frontend-design.",
+      "expectations": [
+        "Does not load the anti-ui-slop skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

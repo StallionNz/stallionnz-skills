@@ -1,6 +1,7 @@
 ---
 name: writing-fragments
 description: Explore raw notes and fragments before you have a structure. Use when you are starting to write and only have scattered material.
+license: MIT
 disable-model-invocation: true
 ---
 
@@ -23,3 +24,4 @@ Use this in the explore phase. Do not build an outline or article yet.
 - No article structure yet.
 - No polished paragraphs yet.
 - Keep everything traceable to the original notes.
+- Stop when every theme has at least one note and you can name each theme in a few words.

@@ -11,7 +11,9 @@
         "Uses tdd for a regression test",
         "Makes one minimal change and verifies explicitly",
         "Does not claim success without running verification"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -22,6 +24,19 @@
         "Names the architectural symptom (shared state/coupling/repeated fixes)",
         "Asks whether to question fundamentals or refactor rather than piling on",
         "Does not ignore the failed verification evidence"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Find the cause of this flaky failure with a fast reproduction loop.",
+      "expected_output": "This needs the active bug loop. Use diagnosing-bugs.",
+      "expectations": [
+        "Does not load the systematic-debugging skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

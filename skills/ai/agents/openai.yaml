@@ -1,0 +1,5 @@
+interface:
+  display_name: "AI Features"
+  short_description: "Build AI features with a small provider adapter"
+policy:
+  allow_implicit_invocation: true

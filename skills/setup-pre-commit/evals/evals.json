@@ -10,6 +10,19 @@
         "Runs formatter, typecheck and tests on commit",
         "Explains how to bypass/disable safely",
         "Asks/inspects repo before changing config"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Add module boundary rules for the TypeScript packages.",
+      "expected_output": "This is dependency-cruiser setup. Use setup-ts-deep-modules.",
+      "expectations": [
+        "Does not load the setup-pre-commit skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

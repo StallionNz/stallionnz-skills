@@ -1,0 +1,5 @@
+interface:
+  display_name: "Resume or Advance"
+  short_description: "Resume after a drop or take the next task"
+policy:
+  allow_implicit_invocation: true

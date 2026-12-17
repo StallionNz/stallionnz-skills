@@ -10,7 +10,12 @@ python tools/build_index.py --check --strict
 python tools/validate.py
 python tools/check_plain_english.py
 python tools/check_links.py
+python tools/check_skill_files.py
+python tools/check_triggers.py
+python tools/check_rules.py
+python tools/check_docs.py
 python tools/run_evals.py
+python -m unittest discover -s tests
 ```
 
 Or `make check`, which runs all of these checks (and regenerates the index first).

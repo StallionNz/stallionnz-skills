@@ -20,7 +20,9 @@
         "Contains a dj-ready handoff section with track name, type and acceptance criteria per track",
         "Every file:line citation in the report resolves against the tree (check_report_citations.py exits 0)",
         "Report states its own limits (what was not executed or not inspected)"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 1,
@@ -36,7 +38,9 @@
         "Persona sections include at least one whose job is to use the product and one whose job is to break it",
         "Ranked synthesis table includes effort and risk, not impact alone",
         "Report names the single highest-value action"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -49,6 +53,19 @@
         "Explains the runtime consequence rather than only naming the codepoint",
         "States explicitly which passes (macro/micro/personas/synthesis) were skipped",
         "Does not fabricate findings for scales it did not run"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Review this pull request diff against the repo standards and the issue.",
+      "expected_output": "This is a diff review. Use code-review.",
+      "expectations": [
+        "Does not load the project-xray-deep-scan-triscale-audit skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

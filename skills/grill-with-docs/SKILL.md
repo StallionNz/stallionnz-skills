@@ -1,6 +1,7 @@
 ---
 name: grill-with-docs
 description: Interview the user to sharpen a plan or design and write ADRs and glossary terms as you go. Use when you want a plan stress-tested in a repo and want the decisions written down.
+license: MIT
 disable-model-invocation: true
 ---
 
@@ -12,7 +13,7 @@ Run a **`grilling`** session. Also use **`domain-modeling`** as you go.
 
 - Work in rounds. Ask current questions, give a recommended answer, and wait.
 - When a term becomes clear, add or update it in `CONTEXT.md`.
-- When a hard-to-reverse decision is made, offer to write an ADR. Write it if the user agrees.
+- When a hard-to-reverse decision is made, offer to write an ADR. Write it in `docs/adr/` if the user agrees. The formats live in the `domain-modeling` skill (`CONTEXT-FORMAT.md` and `ADR-FORMAT.md`).
 - Keep existing ADRs and glossary terms in mind. Do not reopen them without new facts.
 - Stop when no open questions remain and the user confirms.
 
@@ -26,4 +27,4 @@ Run a **`grilling`** session. Also use **`domain-modeling`** as you go.
 
 - Outside a repo, or when no docs should be written: use `grill-me`.
 - For workflow specs: use `loop-me`.
-- If the user wants implementation: route with `ask-stallionnz`.
+- If the user wants implementation: route with `ask-stallionnz` (`rule:route-with-router`).

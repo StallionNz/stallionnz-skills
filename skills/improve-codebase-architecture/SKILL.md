@@ -1,6 +1,7 @@
 ---
 name: improve-codebase-architecture
 description: Find ways to make modules deeper and easier to test and navigate, present an HTML report, then design the chosen idea with the user. Use when you want to find architecture improvements in a codebase.
+license: MIT
 disable-model-invocation: true
 ---
 
@@ -14,7 +15,7 @@ Look for places where a module can hide more work behind a smaller interface.
 2. Read `CONTEXT.md` and relevant ADRs. Do not reopen a recorded decision without new facts.
 3. Use **`codebase-design`** words: module, interface, depth, seam, adapter, use, locality.
 4. For each idea, state the current problem, the proposed change, the gain and the risk. Apply the deletion test. Prefer simple interfaces and clean seams.
-5. Write a short visual HTML report of the ideas. Ask before overwriting an existing report or writing outside the agreed place.
+5. Write a short visual HTML report of the ideas using [HTML-REPORT.md](HTML-REPORT.md). Save it as `architecture-report.html` in the repo root unless the user picks another path. Ask before overwriting an existing report or writing outside the agreed place.
 6. Let the user choose one idea. Then run a **`grilling`** session to design it: constraints, shape, hidden parts, tests.
 7. Update `CONTEXT.md` and offer an ADR as decisions become clear.
 

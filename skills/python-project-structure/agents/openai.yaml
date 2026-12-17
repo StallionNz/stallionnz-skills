@@ -1,0 +1,5 @@
+interface:
+  display_name: "Python Project Structure"
+  short_description: "Plan folder layout, modules and public API"
+policy:
+  allow_implicit_invocation: true

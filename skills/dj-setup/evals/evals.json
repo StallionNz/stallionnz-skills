@@ -13,7 +13,9 @@
         "python scripts/verify_dj.py --project-dir . exits 0",
         "tech-stack.md names the language, test command and storage layer actually present in the repo rather than generic filler",
         "Runs the bundled init script rather than hand-writing the scaffold"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -26,6 +28,19 @@
         "Reports which existing files were skipped as already present instead of silently skipping them",
         "verify_dj.py exits 0 after the merge",
         "Does not pass --force without the user asking for it"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Write a plan for a new feature inside the existing dj folder.",
+      "expected_output": "DJ is already set up. Use dj-new-track.",
+      "expectations": [
+        "Does not load the dj-setup skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

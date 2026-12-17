@@ -10,7 +10,9 @@
         "Drafts skill with frontmatter name/description and concise procedure",
         "Creates realistic eval queries including near-miss negatives",
         "Uses portable validation/eval scripts and mentions host limits"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -21,6 +23,19 @@
         "Respects description constraints (single line, <=1024 chars, no angle brackets)",
         "Uses eval queries to verify triggering rather than guessing",
         "Does not overwrite licence or host-specific assumptions"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Write a clear AGENTS.md file for this repo.",
+      "expected_output": "This is agent documentation, not skill creation. Use writing-for-agents.",
+      "expectations": [
+        "Does not load the skill-creator skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

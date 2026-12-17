@@ -1,6 +1,7 @@
 ---
 name: scaffold-exercises
 description: Create course exercise folders with sections, problems, solutions and explainers. Use when the user wants to scaffold exercises or set up a course section.
+license: MIT
 ---
 
 # Scaffold exercises

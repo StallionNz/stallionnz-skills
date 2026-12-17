@@ -1,6 +1,7 @@
 ---
 name: resolving-merge-conflicts
 description: Resolve a merge or rebase conflict safely. Use when a git merge or rebase is paused with conflicts.
+license: MIT
 ---
 
 # Resolve merge conflicts
@@ -9,7 +10,7 @@ description: Resolve a merge or rebase conflict safely. Use when a git merge or 
 2. Find why each side changed. Read commit messages, PRs and issues. Understand what each side wanted.
 3. Resolve each conflict hunk by hunk. Keep both sides when they can work together. If they cannot, choose the side that matches the goal of this merge and note the trade-off. Do not invent new behaviour.
 4. Run the project's checks: type check, tests, then format. Fix what the merge broke.
-5. Finish the operation. Stage the files and commit. For a rebase, continue until all commits are applied.
+5. Finish the operation. Stage the files and commit. For a rebase, use `git rebase --continue` until all commits are applied. For a merge, use `git merge --continue`.
 
 ## Guardrails
 

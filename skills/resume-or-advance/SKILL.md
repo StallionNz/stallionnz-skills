@@ -1,6 +1,7 @@
 ---
 name: resume-or-advance
 description: Continue after a dropped turn or failed tool call, or move to the next job if the last one finished cleanly. Use when a session was cut off and the user says continue or resume.
+license: MIT
 ---
 
 # Resume or advance
@@ -19,6 +20,6 @@ Take the next task from the plan, ticket or todo list. If there is no next task,
 ## Rules
 
 - Verify state; do not assume. Do not create duplicate commits, files or messages.
-- Do not claim a step worked without checking.
+- Do not claim a step worked without checking (`rule:verify-before-claim`).
 - If the state is unclear or conflicts with the user's memory, stop and ask.
 - Keep the user informed in one short line while you work.

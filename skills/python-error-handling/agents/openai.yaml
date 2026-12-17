@@ -1,0 +1,5 @@
+interface:
+  display_name: "Python Error Handling"
+  short_description: "Validate input, pick clear errors, handle batches"
+policy:
+  allow_implicit_invocation: true

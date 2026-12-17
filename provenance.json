@@ -36,7 +36,9 @@
       "pinned_revision": null,
       "licence": "MIT",
       "licence_file": "LICENSE",
-      "local_modifications": []
+      "local_modifications": [
+        "Rule ID meanings added to SKILL.md for standalone installs"
+      ]
     },
     "code-review": {
       "source": "in-house (StallionNz)",
@@ -180,7 +182,9 @@
       "pinned_revision": null,
       "licence": "MIT",
       "licence_file": "LICENSE",
-      "local_modifications": []
+      "local_modifications": [
+        "Link check resolves relative links from the doc's own folder"
+      ]
     },
     "loop-me": {
       "source": "in-house (StallionNz)",

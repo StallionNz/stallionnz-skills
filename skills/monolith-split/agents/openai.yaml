@@ -1,0 +1,5 @@
+interface:
+  display_name: "Monolith Split"
+  short_description: "Split a big Python module into small mixins"
+policy:
+  allow_implicit_invocation: true

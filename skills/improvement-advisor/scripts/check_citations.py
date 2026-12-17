@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Validate an improvement-advisor report before delivery.
 
+This file is a shared copy. Keep it in sync with the other citation checkers; see docs/MAINTENANCE.md.
+
 Checks:
 1. Every `path:line` citation resolves to a real file and line. File paths in
    `**Read:**` or `**Evidence:**` must exist too. If a line moved, the script

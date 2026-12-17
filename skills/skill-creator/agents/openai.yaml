@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Creator"
+  short_description: "Create, improve and measure skills with evals"
+policy:
+  allow_implicit_invocation: true

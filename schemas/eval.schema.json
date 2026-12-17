@@ -23,6 +23,15 @@
           "name": {
             "type": "string"
           },
+          "type": {
+            "type": "string",
+            "enum": ["positive", "near_miss", "negative"],
+            "description": "positive = should trigger the skill; near_miss or negative = should not trigger it."
+          },
+          "should_trigger": {
+            "type": "boolean",
+            "description": "True for positive evals; false for near-miss and negative evals."
+          },
           "prompt": {
             "type": "string",
             "minLength": 1

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only repository summary for the universal audit skill. It gives the
-same result every time.
+same result every time. It is one of two sweep scripts; keep shared bug fixes in both (see docs/MAINTENANCE.md).
 
 It profiles every file (size, language, tier, anomalies), counts mechanical
 signals, maps tests to modules, finds duplicate content and reads git churn.

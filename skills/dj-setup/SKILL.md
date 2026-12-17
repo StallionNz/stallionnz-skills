@@ -1,11 +1,12 @@
 ---
 name: dj-setup
 description: Set up the DJ spec-driven framework in a repository. Use when the user wants to init, bootstrap or set up DJ, or wants `dj/` files created.
+license: MIT
 ---
 
 # Set up DJ
 
-Create the DJ folders and starter docs in a project.
+Create the DJ folders and starter docs in a project. Use DJ for a long multi-phase plan with manual checks. For one spec and tickets, use the issue flow (`to-spec`, `to-tickets`, `implement`).
 
 ## Steps
 
@@ -13,7 +14,8 @@ Create the DJ folders and starter docs in a project.
    ```bash
    python <skill-dir>/scripts/init_dj.py --project-dir .
    ```
-   Add `--name "<Project name>"` or `--description "<One line>"` if needed.
+   Add `--name "<Project name>"` or `--description "<One line>"` if needed. Add `--dry-run` to see the files it would write.
+   The starter text comes from `assets/templates/`.
 2. Check what was made:
    - `dj/product.md`
    - `dj/product-guidelines.md`

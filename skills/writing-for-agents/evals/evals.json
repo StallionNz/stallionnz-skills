@@ -10,7 +10,9 @@
         "Does not invent commands or paths",
         "Uses progressive disclosure/references where appropriate",
         "Keeps AGENTS.md and SKILL.md scoped to their different purposes"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -20,6 +22,19 @@
         "Recommends progressive disclosure and removing duplication",
         "Checks claims against the repo rather than copying blindly",
         "Keeps the doc focused on what an agent needs to act correctly"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Create a new skill with evals and a validator run.",
+      "expected_output": "This is skill creation. Use skill-creator.",
+      "expectations": [
+        "Does not load the writing-for-agents skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

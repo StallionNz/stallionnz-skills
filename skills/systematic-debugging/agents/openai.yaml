@@ -1,0 +1,5 @@
+interface:
+  display_name: "Systematic Debugging"
+  short_description: "Find the root cause before you change code"
+policy:
+  allow_implicit_invocation: true

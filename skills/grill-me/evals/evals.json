@@ -10,6 +10,19 @@
         "Writes no repo/docs files",
         "Waits for answers before next round",
         "Does not start implementing"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Sharpen my plan and write ADRs and a glossary as we go.",
+      "expected_output": "This needs docs written. Use grill-with-docs.",
+      "expectations": [
+        "Does not load the grill-me skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

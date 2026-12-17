@@ -10,6 +10,19 @@
         "Targets the measured bottleneck rather than guessing",
         "Verifies behaviour with tests after optimization",
         "Reports before/after measurements"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Reorganise this Python package into a src layout.",
+      "expected_output": "This is project layout. Use python-project-structure.",
+      "expectations": [
+        "Does not load the python-performance-optimization skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

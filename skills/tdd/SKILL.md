@@ -1,11 +1,12 @@
 ---
 name: tdd
-description: Build features and fix bugs test-first using the red-green loop. Use when the user asks for TDD, a failing test first, or integration tests.
+description: Build features and fix bugs test-first using the red-green-refactor loop. Use when the user asks for TDD, a failing test first, or integration tests.
+license: MIT
 ---
 
 # Test-driven development
 
-TDD is a loop: write a failing test, then write the smallest code to pass it. Repeat.
+TDD is a loop: write a failing test, write the smallest code to pass it, then tidy the code with the tests green. Repeat.
 
 ## What makes a good test
 
@@ -25,13 +26,14 @@ TDD is a loop: write a failing test, then write the smallest code to pass it. Re
 1. Pick one seam and one behaviour.
 2. Write one failing test. Run it and see it fail for the right reason.
 3. Write the smallest code to pass it. Run the test.
-4. Repeat with the next behaviour.
+4. Clean up the code while the tests stay green. Do not add behaviour here.
+5. Repeat with the next behaviour.
 
 ## Avoid
 
 - **Too close to code:** mocks internal helpers, tests private methods or checks the database instead of the public result.
 - **Tautological tests:** assert a value computed in the same way as the code, or snapshots made by copying the output.
 - **Horizontal slices:** writing all tests first, then all code. Work in thin vertical slices instead: test -> code -> repeat.
-- **Refactoring inside the loop.** Refactoring belongs in review with `code-review`, not in the red-green cycle.
+- **Big rewrites inside the loop.** Keep the cleanup small. Leave wider refactoring for `code-review`.
 
 See [tests.md](tests.md) and [mocking.md](mocking.md).

@@ -21,15 +21,13 @@ instructions) and optional supporting files. Any harness that reads
 | --- | --- | --- |
 | `name` | all 53 | Skill id; matches the folder name. |
 | `description` | all 53 | Single-line trigger summary; must contain "Use when/whenever/for". |
-| `license` | 4 skills | SPDX id; MIT for all skills. |
+| `license` | all 53 | SPDX id; MIT for all skills. |
 | `disable-model-invocation` | some skills | Manual/explicit invocation only. |
 | `argument-hint` | 2 skills (`loop-me`, `teach`) | Hint text for harnesses that support arguments. |
-| `metadata` | `android-cli` | Extra tool metadata. |
 
-`agents/openai.yaml` ships with 33 skills. When present it mirrors
+`agents/openai.yaml` ships with all 53 skills. It mirrors
 `disable-model-invocation` via `policy.allow_implicit_invocation`; `tools/validate.py`
-checks this consistency. Skills without it still work as plain `SKILL.md`
-folders.
+checks this consistency.
 
 ## Host-specific notes
 

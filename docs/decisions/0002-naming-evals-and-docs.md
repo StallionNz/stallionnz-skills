@@ -11,7 +11,7 @@ and one consistent licence.
 ## Decisions
 
 1. **Skill ids and licences use StallionNz branding** (`ask-stallionnz`,
-   `setup-stallionnz-skills`, MIT © 2026 StallionNz). `LICENSES.md` and
+   `setup-stallionnz-skills`, MIT © 2026 StallionNz). `LICENCES.md` and
    `provenance.json` record the same in-house licence.
 2. **Renames/removals are recorded in `docs/DEPRECATIONS.md`** and `CHANGELOG.md`;
    old ids are not reused.
@@ -24,9 +24,9 @@ and one consistent licence.
 5. **Per-skill READMEs include Invocation metadata** derived from frontmatter
    (`disable-model-invocation`, `argument-hint`) and a Local changes line that must
    match `provenance.json` (enforced by validation).
-6. **Oversized skills are explicit exceptions**: `emil-design-eng` and
-   `skill-creator` exceed the 400-line soft budget because they are long-form
-   references; they must keep clear headings and references where practical.
+6. **`SKILL.md` files stay under 400 lines.** `tools/validate.py` keeps an
+   exception list, which is currently empty. Long detail goes in linked
+   reference files.
 7. **Repo-owned docs use British spelling and sentence-case table rows**; validation
    checks README table purposes end with a full stop and warns on American spellings
    in repo-owned docs/tools.

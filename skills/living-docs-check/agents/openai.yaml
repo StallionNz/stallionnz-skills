@@ -1,0 +1,5 @@
+interface:
+  display_name: "Living Docs Check"
+  short_description: "Keep project docs honest against the code"
+policy:
+  allow_implicit_invocation: true

@@ -1,26 +1,47 @@
-.PHONY: check index validate plain evals links search
+PYTHON ?= python3
+
+.PHONY: check index validate plain evals links files triggers rules docs search test
 
 index:
-	python3 tools/build_index.py
+	$(PYTHON) tools/build_index.py
 
 validate:
-	python3 tools/validate.py
+	$(PYTHON) tools/validate.py
 
 plain:
-	python3 tools/check_plain_english.py
+	$(PYTHON) tools/check_plain_english.py
 
 evals:
-	python3 tools/run_evals.py
+	$(PYTHON) tools/run_evals.py
 
 links:
-	python3 tools/check_links.py
+	$(PYTHON) tools/check_links.py
+
+files:
+	$(PYTHON) tools/check_skill_files.py
+
+triggers:
+	$(PYTHON) tools/check_triggers.py
+
+rules:
+	$(PYTHON) tools/check_rules.py
+
+docs:
+	$(PYTHON) tools/check_docs.py
 
 search:
-	python3 tools/search.py "$(Q)"
+	$(PYTHON) tools/search.py "$(Q)"
+
+test:
+	$(PYTHON) -m unittest discover -s tests -v
 
 check: index
-	python3 tools/build_index.py --check --strict
-	python3 tools/validate.py
-	python3 tools/check_plain_english.py
-	python3 tools/check_links.py
-	python3 tools/run_evals.py
+	$(PYTHON) tools/build_index.py --check --strict
+	$(PYTHON) tools/validate.py
+	$(PYTHON) tools/check_plain_english.py
+	$(PYTHON) tools/check_links.py
+	$(PYTHON) tools/check_skill_files.py
+	$(PYTHON) tools/check_triggers.py
+	$(PYTHON) tools/check_rules.py
+	$(PYTHON) tools/check_docs.py
+	$(PYTHON) tools/run_evals.py

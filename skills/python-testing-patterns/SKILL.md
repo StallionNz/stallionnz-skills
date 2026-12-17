@@ -1,6 +1,7 @@
 ---
 name: python-testing-patterns
 description: Write and organise Python tests with pytest, fixtures, mocks and TDD. Use when writing Python tests, setting up a test suite or improving test quality.
+license: MIT
 ---
 
 # Python testing
@@ -15,7 +16,7 @@ description: Write and organise Python tests with pytest, fixtures, mocks and TD
 
 ## pytest patterns
 
-- Use fixtures in `conftest.py` for shared setup. Keep fixtures small.
+- Use fixtures in `conftest.py` for shared setup. Keep fixtures small and independent.
 - Use `tmp_path` for temporary files.
 - Use `monkeypatch` for environment variables and simple patches.
 - Mock only outside services you cannot run. Do not mock the thing you are testing.
@@ -29,7 +30,7 @@ description: Write and organise Python tests with pytest, fixtures, mocks and TD
   def test_unix_specific():
       pass
   ```
-  Register custom markers in pytest config to avoid warnings.
+  Register custom markers under `[tool.pytest.ini_options]` in `pyproject.toml` to avoid warnings.
 - Use `pytest.raises` with a clear message check for errors.
 - For retries, test success after temporary failures, giving up after the retry limit, and no retry on permanent errors.
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Improvement Advisor"
+  short_description: "Ranked, evidence-backed advice on what to improve"
+policy:
+  allow_implicit_invocation: true

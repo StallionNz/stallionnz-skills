@@ -1,11 +1,12 @@
 ---
 name: dj-archive-track
 description: Finish and archive a completed DJ track. Use when the user asks to archive, complete, finish or close a DJ track.
+license: MIT
 ---
 
 # Archive a DJ track
 
-Use this when all work in a DJ track is done and the user wants to close it.
+Use this when all work in a DJ track is done and the user wants to close it. For one spec split into tickets, use the issue flow (`to-spec`, `to-tickets`, `implement`) instead.
 
 ## Steps
 
@@ -13,7 +14,7 @@ Use this when all work in a DJ track is done and the user wants to close it.
    ```bash
    python <skill-dir>/scripts/archive_track.py <track_id_or_name> --check --project-dir .
    ```
-   It must exit 0. All tasks, manual checks and acceptance criteria in `plan.md` and `spec.md` must be checked. No `{{PLACEHOLDER}}` may remain. Every `path:line` citation must resolve.
+   It must exit 0. All tasks, manual checks and acceptance criteria in `plan.md` and `spec.md` must be checked. No `{{PLACEHOLDER}}` may remain. Every `path:line` citation must resolve. Add `--dry-run` to see what would change without moving files.
 2. Run the project's tests. They must pass.
 3. Confirm any manual or UI checks in `plan.md` were really done.
 4. Archive the track and update the registry files:
@@ -27,8 +28,8 @@ Use this when all work in a DJ track is done and the user wants to close it.
    ```
    If `CHANGELOG.md` is missing, create it with `## [Unreleased]` first.
 6. Update version numbers if the project has them.
-7. Run `verify_dj.py --project-dir .` from `dj-setup`. It must exit 0.
-8. Commit the result:
+7. Run `python <dj-setup-skill-dir>/scripts/verify_dj.py --project-dir .` from the `dj-setup` skill. It must exit 0.
+8. Ask the user before you commit (`rule:ask-before-commit`). If they agree, commit the result:
    ```bash
    git add dj/ CHANGELOG.md
    git commit -m "docs(dj): mark <Track Name> track complete"

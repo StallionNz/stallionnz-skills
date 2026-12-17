@@ -8,7 +8,7 @@
 
 **Invocation:** model- or user-invoked as needed.
 
-**In the folder:** `SKILL.md`, `CREATION-LOG.md`, `LICENSE`, `condition-based-waiting-example.ts`, `condition-based-waiting.md`, `defense-in-depth.md`, `find-polluter.sh`, `root-cause-tracing.md`, `test-academic.md`, `test-pressure-1.md`, `test-pressure-2.md`, `test-pressure-3.md`.
+**In the folder:** `SKILL.md`, `LICENSE`, `references/` (5 files).
 
 **Licence:** MIT (`LICENSE`) — source: in-house (StallionNz) (Copyright (c) 2026 StallionNz).
 

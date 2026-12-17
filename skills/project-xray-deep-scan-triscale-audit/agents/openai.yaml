@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project X-ray"
+  short_description: "Whole-project audit with a dated report"
+policy:
+  allow_implicit_invocation: true

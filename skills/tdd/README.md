@@ -2,7 +2,7 @@
 
 **What it does:** Test-driven development
 
-**When to load it:** Build features and fix bugs test-first using the red-green loop. Use when the user asks for TDD, a failing test first, or integration tests.
+**When to load it:** Build features and fix bugs test-first using the red-green-refactor loop. Use when the user asks for TDD, a failing test first, or integration tests.
 
 **Category:** Review, testing and debugging · **Install:** `npx skills add StallionNz/stallionnz-skills --skill tdd`
 

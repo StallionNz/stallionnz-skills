@@ -1,6 +1,7 @@
 ---
 name: code-review
 description: Review a change from a fixed point on two axes: code standards and the original spec. Use when the user wants a branch, PR or working change reviewed.
+license: MIT
 ---
 
 # Code review
@@ -16,10 +17,10 @@ Run both checks as separate sub-agents when you can, so one does not bias the ot
 
 1. Pin the fixed point. If the user did not give one, ask. Confirm it exists with `git rev-parse <fixed-point>`.
 2. Get the diff with `git diff <fixed-point>...HEAD` and list commits with `git log <fixed-point>..HEAD --oneline`. Stop if the diff is empty.
-3. Find the spec. Use the issue tracker configured in `docs/agents/issue-tracker.md`. If that is missing, ask the user to run `/setup-stallionnz-skills`.
+3. Find the spec. Use the issue tracker configured in `docs/agents/issue-tracker.md`. If that is missing, use local markdown under `.scratch/` or ask the user to run the `setup-stallionnz-skills` skill.
 4. Run the Standards review against the repo's docs and conventions. Ignore style that a formatter or linter already enforces.
 5. Run the Spec review against the issue or spec. Check missing requirements and extra scope.
-6. Report both axes side by side. Each finding needs `path:line`, the problem, why it matters, and a suggested fix.
+6. Report both axes side by side. Use a table with the columns Axis, Finding, Evidence and Fix. Each finding needs `path:line`, the problem, why it matters, and a suggested fix.
 
 ## Guardrails
 

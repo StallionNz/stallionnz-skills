@@ -1,0 +1,5 @@
+interface:
+  display_name: "Python Performance"
+  short_description: "Profile and speed up Python code"
+policy:
+  allow_implicit_invocation: true

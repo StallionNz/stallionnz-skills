@@ -10,7 +10,9 @@
         "Replaces transition: all with explicit properties",
         "Avoids scale(0) and explains entry-state alternative",
         "Considers frequency and reduced-motion/accessibility"
-      ]
+      ],
+      "type": "positive",
+      "should_trigger": true
     },
     {
       "id": 2,
@@ -20,6 +22,19 @@
         "Applies the animation-frequency decision framework",
         "Recommends no/instant animation for high-frequency keyboard actions",
         "Explains the trade-off briefly"
+      ],
+      "type": "positive",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "type": "near_miss",
+      "should_trigger": false,
+      "prompt": "Choose the brand direction and type for a brand-new site.",
+      "expected_output": "This sets visual direction. Use frontend-design.",
+      "expectations": [
+        "Does not load the emil-design-eng skill for this request",
+        "Points to the skill that fits the request"
       ]
     }
   ]

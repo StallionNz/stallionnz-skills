@@ -1,6 +1,7 @@
 ---
 name: living-docs-check
 description: Build and run a checker that keeps project docs honest against the code. Use when docs, plans or feature lists go stale, or when asked for a doc check or linter.
+license: MIT
 ---
 
 # Living docs check
@@ -20,13 +21,13 @@ Keep docs that describe a moving codebase from drifting.
 3. Copy `scripts/check_docs.py` into the target project, for example `tools/check_docs.py`. Put the config at `tools/docs_check.json`. See `references/checks.md`.
 4. Prove each rule by breaking it. Make the drift the rule should catch, confirm exit 1 and a clear message, then restore it. The small fixture is here:
    ```bash
-   python scripts/check_docs.py --root evals/fixtures/drift --config evals/fixtures/drift/docs_check.json
+   python <skill-dir>/scripts/check_docs.py --root <skill-dir>/evals/fixtures/drift --config <skill-dir>/evals/fixtures/drift/docs_check.json
    ```
-5. Ask the user before installing the commit hook:
+5. Ask the user before installing the commit hook. The hook template is [scripts/git-hooks/pre-commit](scripts/git-hooks/pre-commit):
    ```sh
-   sh scripts/install_git_hooks.sh
+   sh <skill-dir>/scripts/install_git_hooks.sh
    ```
-   Also add the check to CI when the project has CI.
+   On Windows, run this in Git Bash or WSL. Also add the check to CI when the project has CI.
 6. When a check fires on purpose, skip that line or path in the config. Do not weaken the rule for everything.
 
 ## Checks you can build
@@ -44,4 +45,4 @@ Keep docs that describe a moving codebase from drifting.
 - Ask before installing a hook or changing CI. Mention `git commit --no-verify` for a one-off bypass.
 - Do not overwrite an existing config or hook without showing the change.
 - Do not change docs to match a broken check. Decide which side is wrong with evidence.
-- Do not print secrets from build files or env content.
+- Do not print secrets from build files or env content (`rule:no-secrets-in-output`).

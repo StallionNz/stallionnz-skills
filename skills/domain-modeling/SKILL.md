@@ -1,6 +1,7 @@
 ---
 name: domain-modeling
 description: Keep the project's domain language clear and record important decisions. Use when terms are vague or overloaded, an architecture decision needs recording, or the domain docs have drifted.
+license: MIT
 ---
 
 # Domain modeling
@@ -22,3 +23,5 @@ Keep one shared vocabulary and a record of important design decisions.
 - Do not invent meanings. Ask the user or check code, issues and history.
 - Do not re-open a recorded ADR without new facts.
 - Keep definitions short and concrete.
+- Search code usages before a rename.
+- Example: `order` means a customer request in checkout and a database row in billing. Give each meaning its own name.
